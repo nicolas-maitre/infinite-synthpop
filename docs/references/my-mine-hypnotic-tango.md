@@ -30,19 +30,19 @@ How it was measured:
 
 ## 1. Fact sheet (measured)
 
-|                    | 12″ ("Original 12 Version")                                                                                     | 7″ ("Original 7 Version")                | Instrumental              |
-| ------------------ | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------- |
-| Length             | 6:09.1; 8 intro bars, 170 bars and a fade                                                                       | 3:46.1; 8 intro bars, 98 bars and a fade | 5:22.1; 160 bars, no fade |
-| Tempo              | **119.36 BPM**, beat scatter 9 ms; 119.25–119.44 per 64 beats                                                   | 119.36, scatter 8 ms                     | 119.27, scatter 9 ms      |
-| Tuning             | about **−10 to −15 cents** (A4 ≈ 436–437 Hz)                                                                    | same                                     | same                      |
-| Tonal centre       | **B♭ minor**; the refrain in the parallel **B♭ major** (§3)                                                     | same                                     | same                      |
-| Whole-song key fit | "F minor" (r 0.63)                                                                                              | "F minor" (0.66)                         | "A♭ major" (0.51)         |
-| Harmony            | three blocks: riff **i–VII**, refrain **IV–V7 │ vi7 │ IV–V7 │ iii7** in B♭ major, hook **i │ VII │ i–VI │ VII** | same                                     | same                      |
-| Kick               | on every beat, nothing in between                                                                               | same                                     | same                      |
-| Bass               | **a two-bar octave riff with rests**, A♭1–B♭2 (§4)                                                              | same                                     | same                      |
+|                    | 12″ ("Original 12 Version")                                                                                    | 7″ ("Original 7 Version")                | Instrumental              |
+| ------------------ | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------- |
+| Length             | 6:09.1; 8 intro bars, 170 bars and a fade                                                                      | 3:46.1; 8 intro bars, 98 bars and a fade | 5:22.1; 160 bars, no fade |
+| Tempo              | **119.36 BPM**, beat scatter 9 ms; 119.25–119.44 per 64 beats                                                  | 119.36, scatter 8 ms                     | 119.27, scatter 9 ms      |
+| Tuning             | about **−10 to −15 cents** (A4 ≈ 436–437 Hz)                                                                   | same                                     | same                      |
+| Tonal centre       | **B♭ minor**; the chorus in the parallel **B♭ major** (§3)                                                     | same                                     | same                      |
+| Whole-song key fit | "F minor" (r 0.63)                                                                                             | "F minor" (0.66)                         | "A♭ major" (0.51)         |
+| Harmony            | three blocks: riff **i–VII**, chorus **IV–V7 │ vi7 │ IV–V7 │ iii7** in B♭ major, hook **i │ VII │ i–VI │ VII** | same                                     | same                      |
+| Kick               | on every beat, nothing in between                                                                              | same                                     | same                      |
+| Bass               | **a two-bar octave riff with rests**, A♭1–B♭2 (§4)                                                             | same                                     | same                      |
 
 The automatic key readings are wrong (§3.1). F is the loudest pitch class: it's the fifth of B♭m,
-the root of F7 and the third of Dm7, and the refrain's bass sits on it for a quarter of every
+the root of F7 and the third of Dm7, and the chorus's bass sits on it for a quarter of every
 bar.
 
 ### 1.1 The three files
@@ -66,7 +66,7 @@ The record is built from **three blocks**, told apart by the bass, which changes
 boundaries (§4):
 
 - **A, the riff:** B♭m–A♭, two bars, under the intro, the verses and the interludes.
-- **B, the refrain:** E♭–F7 │ Gm7 │ E♭–F7 │ Dm7, 16 bars, in the parallel major. It has the song's
+- **B, the chorus:** E♭–F7 │ Gm7 │ E♭–F7 │ Dm7, 16 bars, in the parallel major. It has the song's
   highest and longest sung line.
 - **C, the hook:** B♭m │ A♭ │ B♭m–G♭ │ A♭, in blocks of 8. **The title is chanted here** (§10,
   check 1). Its first two passes are instrumental.
@@ -76,46 +76,46 @@ boundaries (§4):
 | 0:00 | −8 – −1 | 8    | Intro                       | A     | the bass riff and the sequencer, **no kit**: a few hats and open hats, and a spoken phrase at 0:07–0:09 and 0:12–0:15 |
 | 0:17 | 0–15    | 16   | Riff with drums             | A     | the kick on every beat and 16th hats; **no snare for 8 bars**, then the snare on 2 and 4 from bar 8                   |
 | 0:49 | 16–23   | 8    | Verse 1                     | A     | the voice, low and half-spoken (B♭2–G3)                                                                               |
-| 1:05 | 24–39   | 16   | Refrain 1                   | B     | the high sung line (B♭3–F4); thinner for 8 bars (the "other" stem 3–5 dB down), then a part joins                     |
+| 1:05 | 24–39   | 16   | Chorus 1                    | B     | the high sung line (B♭3–F4); thinner for 8 bars (the "other" stem 3–5 dB down), then a part joins                     |
 | 1:37 | 40–47   | 8    | Hook 1                      | C     | **the snare drops out**, the hats thin to the beats with open hats; a short high vocal phrase (unchecked)             |
 | 1:53 | 48–55   | 8    | Interlude                   | A     | the full kit again; vocal fragments in bars 48–49                                                                     |
 | 2:09 | 56–63   | 8    | Verse 2                     | A     | as verse 1                                                                                                            |
-| 2:25 | 64–79   | 16   | Refrain 2                   | B     | as refrain 1                                                                                                          |
+| 2:25 | 64–79   | 16   | Chorus 2                    | B     | as chorus 1                                                                                                           |
 | 2:57 | 80–87   | 8    | Hook 2                      | C     | as hook 1, no voice                                                                                                   |
 | 3:14 | 88–103  | 16   | Riff instrumental           | A     | a lead part on top (the "other" stem 3 dB up); a faint voice in bars 100–103                                          |
 | 3:46 | 104–119 | 16   | Hook 3, **the title chant** | C     | the full kit; a high line around B♭4 (bars 108–111), then the chant on B♭3 (bars 112–119)                             |
-| 4:18 | 120–135 | 16   | Refrain, instrumental       | B     | no voice after bar 121; the "other" stem louder in its second half                                                    |
+| 4:18 | 120–135 | 16   | Chorus, instrumental        | B     | no voice after bar 121; the "other" stem louder in its second half                                                    |
 | 4:50 | 136–143 | 8    | Verse 3 (half)              | A     | 4 bars of voice, then 4 of riff; the snare on 2, sparse 8th hats                                                      |
 | 5:06 | 144–151 | 8    | Hook 4, chant               | C     | the full kit and the chant                                                                                            |
-| 5:22 | 152–169 | 16+  | Refrain 3 to the fade       | B     | the voice; the fade runs from about 5:58 to 6:08                                                                      |
+| 5:22 | 152–169 | 16+  | Chorus 3 to the fade        | B     | the voice; the fade runs from about 5:58 to 6:08                                                                      |
 
 - **The drums enter in stages.** Bars −8 to −1 have no kit, bars 0–7 have the kick and hats
   without the snare, and the snare comes in at bar 8. Every 8th bar closes with a snare fill on 3,
   4 and 4& (§5).
-- **Verses are short (8 bars), refrains long (16).** The verse is half-spoken over the riff, and
-  the refrain carries the melody.
+- **Verses are short (8 bars), choruses long (16).** The verse is half-spoken over the riff, and
+  the chorus carries the melody.
 - **The title arrives late.** The first two hooks are instrumental. The chant first comes at 3:46,
-  in a 16-bar hook, and comes back once before the last refrain.
-- **The record ends on the refrain**, fading, without returning to B♭ minor.
+  in a 16-bar hook, and comes back once before the last chorus.
+- **The record ends on the chorus**, fading, without returning to B♭ minor.
 
 ### 2.2 The 7″ edit, against the 12″
 
 The 7″ keeps the 12″'s order and cuts whole blocks. Its bar 0 also falls where the drums come in
 (16.55 s).
 
-| 7″ time | 7″ bars | 12″ bars | Section                      | Difference                                                 |
-| ------- | ------- | -------- | ---------------------------- | ---------------------------------------------------------- |
-| 0:00    | −8 – −1 | −8 – −1  | Intro                        | same                                                       |
-| 0:17    | 0–7     | 0–7      | Riff with drums              | **−8 bars**: it cuts the 12″'s bars 8–15                   |
-| 0:33    | 8–15    | 16–23    | Verse 1                      | same                                                       |
-| 0:49    | 16–23   | 24–31    | Refrain 1                    | **half length**: it cuts the 12″'s bars 32–39              |
-| 1:05    | 24–31   | 40–47    | Hook 1                       | same                                                       |
-| 1:21    | 32–39   | 56–63    | Verse 2                      | **cuts the interlude** (the 12″'s bars 48–55)              |
-| 1:37    | 40–55   | 64–79    | Refrain 2                    | same                                                       |
-| 2:09    | 56–63   | 80–87    | Hook 2                       | same                                                       |
-| 2:25    | 64–79   | 104–119  | Hook 3, title chant          | **cuts the riff instrumental** (88–103)                    |
-| 2:57    | 80–87   | 120–127  | Refrain, instrumental (half) | then it jumps to the 12″'s last refrain                    |
-| 3:13    | 88–97+  | 160–169+ | Refrain 3, fade (3:33–3:43)  | **cuts** 128–159 (verse 3, hook 4, refrain 3's first half) |
+| 7″ time | 7″ bars | 12″ bars | Section                     | Difference                                                |
+| ------- | ------- | -------- | --------------------------- | --------------------------------------------------------- |
+| 0:00    | −8 – −1 | −8 – −1  | Intro                       | same                                                      |
+| 0:17    | 0–7     | 0–7      | Riff with drums             | **−8 bars**: it cuts the 12″'s bars 8–15                  |
+| 0:33    | 8–15    | 16–23    | Verse 1                     | same                                                      |
+| 0:49    | 16–23   | 24–31    | Chorus 1                    | **half length**: it cuts the 12″'s bars 32–39             |
+| 1:05    | 24–31   | 40–47    | Hook 1                      | same                                                      |
+| 1:21    | 32–39   | 56–63    | Verse 2                     | **cuts the interlude** (the 12″'s bars 48–55)             |
+| 1:37    | 40–55   | 64–79    | Chorus 2                    | same                                                      |
+| 2:09    | 56–63   | 80–87    | Hook 2                      | same                                                      |
+| 2:25    | 64–79   | 104–119  | Hook 3, title chant         | **cuts the riff instrumental** (88–103)                   |
+| 2:57    | 80–87   | 120–127  | Chorus, instrumental (half) | then it jumps to the 12″'s last chorus                    |
+| 3:13    | 88–97+  | 160–169+ | Chorus 3, fade (3:33–3:43)  | **cuts** 128–159 (verse 3, hook 4, chorus 3's first half) |
 
 So the 7″ plays two hook blocks back to back (2:09–2:57: hook 2, then the 16-bar hook 3), and
 the title chant arrives at 2:35.
@@ -127,10 +127,10 @@ the title chant arrives at 2:35.
 | 0:00 | −12 – −5 | 8    | quiet percussion only (the drum stem 15 dB under the groove), a faint synth |
 | 0:17 | −4 – 3   | 8    | the full kit, no bass                                                       |
 | 0:33 | 4–35     | 32   | riff (the bass enters)                                                      |
-| 1:37 | 36–51    | 16   | refrain                                                                     |
+| 1:37 | 36–51    | 16   | chorus                                                                      |
 | 2:09 | 52–59    | 8    | hook; a voice in bars 53–56, probably the spoken phrase (not checked)       |
 | 2:25 | 60–75    | 16   | riff                                                                        |
-| 2:57 | 76–91    | 16   | refrain                                                                     |
+| 2:57 | 76–91    | 16   | chorus                                                                      |
 | 3:30 | 92–99    | 8    | hook                                                                        |
 | 3:46 | 100–115  | 16   | riff                                                                        |
 | 4:18 | 116–139  | 24   | hook ×3; the synths drop out at 4:58, leaving drums and bass for 4 bars     |
@@ -142,25 +142,24 @@ percussion coda instead of a fade.
 
 ## 3. Harmony
 
-### 3.1 Tonal centre: B♭ minor, with a B♭-major refrain
+### 3.1 Tonal centre: B♭ minor, with a B♭-major chorus
 
 - **The riff and the hook are B♭ minor.** The riff alternates B♭m and A♭ (i–VII), and the hook
   adds G♭ (VI). Every note is in B♭ natural minor. The B♭ chord is minor by ear (§10, check 4),
   though the backing plays it thin: B♭ and F, with D♭ at 0.2–0.45 of the root's level.
-- **The refrain is B♭ major.** Its chords are E♭, F7, Gm7 and Dm7: D and G natural, A natural in
+- **The chorus is B♭ major.** Its chords are E♭, F7, Gm7 and Dm7: D and G natural, A natural in
   F7 and Dm7. None of them fits B♭ minor. As B♭ major they are IV, V7, vi7 and iii7. The sung line
   centres on B♭–C–D and a long F.
-- **The refrain never reaches its tonic.** Each 2-bar phrase climbs IV–V7 and then turns aside, to
+- **The chorus never reaches its tonic.** Each 2-bar phrase climbs IV–V7 and then turns aside, to
   vi7 the first time and iii7 the second. B♭ major is implied but never played. The hook then
   returns to B♭ minor.
 - **Why the profile says F minor:** F is in most of the chords (the fifth of B♭m, the root of F7,
-  the seventh of Gm7, the third of Dm7), and the refrain's bass plays F in every other half bar.
+  the seventh of Gm7, the third of Dm7), and the chorus's bass plays F in every other half bar.
   The instrumental's "A♭ major" comes from its long riff and hook passages (A♭ is half the riff).
-  AcousticBrainz's automatic "A♯ major" (§8) names the refrain's key.
+  AcousticBrainz's automatic "A♯ major" (§8) names the chorus's key.
 
 This is the device of Clio's "Faces", a minor verse with a parallel-major chorus, in another form.
-In "Faces" the major section is the chorus, and it lands on its I. Here the major section is the
-refrain, and it doesn't.
+Both put the major mode in the chorus, but Faces' chorus lands on its I, and this one doesn't.
 
 ### 3.2 The blocks, bar by bar
 
@@ -175,7 +174,7 @@ Roots come from the bass stem. Qualities come from the "other" stem of the instr
 | Chord   | B♭m | A♭  |
 | Numeral | i   | VII |
 
-**B, the refrain** (4 bars, four times in 16 bars):
+**B, the chorus** (4 bars, four times in 16 bars):
 
 | Bar     | 1        | 2   | 3        | 4    |
 | ------- | -------- | --- | -------- | ---- |
@@ -225,9 +224,9 @@ VII       Ab1  -    -    -    Ab2  -    .    .    Ab2  -    Ab1  -    -    -    
 - **It sits on the kick's beats 1 and 2, and avoids beat 3 in the first bar.** Against
   four-on-the-floor, the held 2& note is what makes it swing.
 
-### 4.2 The refrain
+### 4.2 The chorus
 
-The refrain keeps the octave idea but walks, with ties across the bar line:
+The chorus keeps the octave idea but walks, with ties across the bar line:
 
 ```
           1    e    &    a    2    e    &    a    3    e    &    a    4    e    &    a
@@ -239,7 +238,7 @@ iii7      ~    ~    D2   -    D2   -    -    -    D3   -    F2   -    F2   -    
 ```
 
 - **The vi7 and iii7 bars start on "1&".** The F3 on 4& is held over the bar line, and the new
-  root comes in an 8th late. The whole refrain leans forward.
+  root comes in an 8th late. The whole chorus leans forward.
 - **Every bar has its octave:** E♭3 on 2&, F3 on 4&, G3 or D3 on 3.
 - The Gm7 bar walks back down through F2 and E♭2 to the next bar's E♭; the Dm7 bar sits on F2 for
   its second half.
@@ -254,7 +253,7 @@ The hook's bass is more legato than the riff's:
 
 ### 4.4 Register and sound
 
-- **Register G♭1–G3 (46–196 Hz):** the riff A♭1–B♭2, the hook down to G♭1, the refrain D2–G3.
+- **Register G♭1–G3 (46–196 Hz):** the riff A♭1–B♭2, the hook down to G♭1, the chorus D2–G3.
   That is about half an octave above Self Control's C♯1–B1. The octave notes read 10 cents sharp of the roots, perhaps a
   pitch-estimation effect of their brighter attack.
 - **A synthesizer.** The notes have fixed lengths, the figure never varies, and the octave jumps
@@ -268,7 +267,7 @@ bars with a hit on that 16th.
 
 ```
             1    e    &    a    2    e    &    a    3    e    &    a    4    e    &    a
-groove (verses, refrains, interludes, hooks 3–4)
+groove (verses, choruses, interludes, hooks 3–4)
 kick        x    .    .    .    x    .    .    .    x    .    .    .    x    .    .    .
 snare       .    .    .    .    x    .    .    .    .    .    .    .    x    .    .    .
 hat         x    x    x    x    x    .    x    x    x    x    x    x    x    .    x    x
@@ -307,7 +306,7 @@ couldn't be transcribed: the "other" stem is too dense for pYIN.
 | ----------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | Intro, riff, interludes | a sequencer doubling the bass riff an octave up (B♭3, A♭3), with 16th figures above it       | a spoken phrase in the intro (§10, check 3)              |
 | Verse                   | as the riff                                                                                  | **half-spoken** (§10, check 2), low: B♭2–G3              |
-| Refrain                 | chords; 3–5 dB down for its first 8 bars, then a part joins                                  | the high sung line, B♭3–D4 opening onto a long F4        |
+| Chorus                  | chords; 3–5 dB down for its first 8 bars, then a part joins                                  | the high sung line, B♭3–D4 opening onto a long F4        |
 | Hooks 1 and 2           | the loudest synth passage (the stem at −21 to −23 dB against −26 in the riff): the hook part | none, or a short high phrase (hook 1, unchecked)         |
 | Riff instrumental       | a lead part on top (3 dB up)                                                                 | faint                                                    |
 | Hooks 3 and 4           | as hooks 1 and 2                                                                             | **the title chant**: one note, B♭3, dipping to G3 and F3 |
@@ -348,29 +347,29 @@ couldn't be transcribed: the "other" stem is too dense for pYIN.
 
 ### 8.1 Corrections
 
-| Claim                                               | Measured                                                                                            |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Key F minor (`analyze_reference.py`, 12″ and 7″)    | **B♭ minor** (riff and hook), with the refrain in **B♭ major**. F is the loudest pitch class (§3.1) |
-| Key A♭ major (`analyze_reference.py`, instrumental) | B♭ minor: A♭ is half of the riff, which fills most of that file                                     |
-| "A♯ major", 120 BPM (AcousticBrainz, automatic)     | **119.36 BPM**. A♯ (B♭) major is the refrain's key only                                             |
-| E♭m in alternate refrain bars (automatic chords)    | **E♭ major** in every refrain bar                                                                   |
-| 7″ length 3:44, 12″ 6:10 (Wikipedia)                | 3:46 and 6:09 for these files, within the usual pressing differences                                |
-| Automatic form: segments starting at 0:09 (12″)     | The bar grid starts at 0:16.6, where the drums come in; the intro is 8 drumless bars before it      |
+| Claim                                               | Measured                                                                                           |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Key F minor (`analyze_reference.py`, 12″ and 7″)    | **B♭ minor** (riff and hook), with the chorus in **B♭ major**. F is the loudest pitch class (§3.1) |
+| Key A♭ major (`analyze_reference.py`, instrumental) | B♭ minor: A♭ is half of the riff, which fills most of that file                                    |
+| "A♯ major", 120 BPM (AcousticBrainz, automatic)     | **119.36 BPM**. A♯ (B♭) major is the chorus's key only                                             |
+| E♭m in alternate chorus bars (automatic chords)     | **E♭ major** in every chorus bar                                                                   |
+| 7″ length 3:44, 12″ 6:10 (Wikipedia)                | 3:46 and 6:09 for these files, within the usual pressing differences                               |
+| Automatic form: segments starting at 0:09 (12″)     | The bar grid starts at 0:16.6, where the drums come in; the intro is 8 drumless bars before it     |
 
 ## 9. Placement
 
 ### 9.1 Against the Italo references
 
-| Axis         | The Night (TN)             | Get Closer (GC)      | Faces (FC)                       | Self Control (SC)                       | **Hypnotic Tango (HT)**                                                                    |
-| ------------ | -------------------------- | -------------------- | -------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Year         | 1984                       | 1985                 | 1985                             | 1984                                    | **1983**                                                                                   |
-| Tempo        | 110.3                      | 111.8                | 120.1                            | 106.7                                   | **119.4**                                                                                  |
-| Key          | F minor                    | E minor              | A minor, A major chorus          | F♯ minor                                | **B♭ minor, B♭ major refrain**                                                             |
-| Kick         | every beat                 | every beat           | every beat                       | every beat (1 and 3 by the MIDI)        | every beat                                                                                 |
-| Hats         | 8ths, open off-beat chorus | 8ths                 | 8ths, 16th gallop in the chorus  | quiet 8ths, 16ths from the pre-chorus   | **16ths throughout**, skipping the 16th after the snare                                    |
-| Bass         | root 8ths, octave lifts    | root 8ths            | staccato on/off-beat figure      | root–octave 8ths                        | **a two-bar octave riff with rests and held notes**; a tied, walking refrain               |
-| Form devices | tonic-pedal intro, reprise | 16th-line hook intro | three-step build, parallel major | title pre-chorus, stab breaks, i–v vamp | **drumless intro**, 8-bar verses, 16-bar refrain, **instrumental hooks**, title chant late |
-| Ending       | fade                       | fade                 | fade                             | fade                                    | fade (12″, 7″)                                                                             |
+| Axis         | The Night (TN)             | Get Closer (GC)      | Faces (FC)                       | Self Control (SC)                       | **Hypnotic Tango (HT)**                                                                   |
+| ------------ | -------------------------- | -------------------- | -------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Year         | 1984                       | 1985                 | 1985                             | 1984                                    | **1983**                                                                                  |
+| Tempo        | 110.3                      | 111.8                | 120.1                            | 106.7                                   | **119.4**                                                                                 |
+| Key          | F minor                    | E minor              | A minor, A major chorus          | F♯ minor                                | **B♭ minor, B♭ major chorus**                                                             |
+| Kick         | every beat                 | every beat           | every beat                       | every beat (1 and 3 by the MIDI)        | every beat                                                                                |
+| Hats         | 8ths, open off-beat chorus | 8ths                 | 8ths, 16th gallop in the chorus  | quiet 8ths, 16ths from the pre-chorus   | **16ths throughout**, skipping the 16th after the snare                                   |
+| Bass         | root 8ths, octave lifts    | root 8ths            | staccato on/off-beat figure      | root–octave 8ths                        | **a two-bar octave riff with rests and held notes**; a tied, walking line in the chorus   |
+| Form devices | tonic-pedal intro, reprise | 16th-line hook intro | three-step build, parallel major | title pre-chorus, stab breaks, i–v vamp | **drumless intro**, 8-bar verses, 16-bar chorus, **instrumental hooks**, title chant late |
+| Ending       | fade                       | fade                 | fade                             | fade                                    | fade (12″, 7″)                                                                            |
 
 ### 9.2 Verdict: Italo, its fifth corner
 
@@ -393,28 +392,28 @@ couldn't be transcribed: the "other" stem is too dense for pYIN.
 1. **Key:** B♭ minor among the Italo keys. The tempo (119.4) is inside the genre's 108–122 range.
 2. **Progressions:**
    - a **2-bar riff vamp i–VII** for the verses, the intro and the interludes;
-   - a **refrain in the parallel major that never reaches I**: IV–V7 │ vi7 │ IV–V7 │ iii7 (as
+   - a **chorus in the parallel major that never reaches I**: IV–V7 │ vi7 │ IV–V7 │ iii7 (as
      the bank has no phrase that climbs to V7 and then sidesteps to vi or iii);
    - a **hook loop i │ VII │ i–VI │ VII**, with VI arriving mid-bar.
 3. **Form:**
    - an **8-bar drumless intro** (bass riff and sequencer, a spoken phrase), then **16 bars of riff
      with drums**, the snare coming in after 8;
-   - **8-bar verses** (half-spoken, low) and **16-bar refrains**, the refrain's first 8 bars
+   - **8-bar verses** (half-spoken, low) and **16-bar choruses**, the chorus's first 8 bars
      thinner;
-   - an **8-bar hook after each refrain**. The first ones are instrumental, without the snare;
+   - an **8-bar hook after each chorus**. The first ones are instrumental, without the snare;
    - a **16-bar title-chant hook** late in the song, on one note, with the full kit;
    - riff interludes of 8 or 16 bars;
-   - the last refrain to the fade.
-   - The 7″ is the same form with interludes cut and the first refrain halved: a natural single
+   - the last chorus to the fade.
+   - The 7″ is the same form with interludes cut and the first chorus halved: a natural single
      form for the generator, with the 12″ as its 12″ mode.
 4. **A bass style:** the riff in §4.1 (root on 1, octave on 2, root held from 2&, root on 4, octave
-   on 4&; then root held, octave on 2 and 3, root held from 3&), A♭1–B♭2. For the refrain, the
+   on 4&; then root held, octave on 2 and 3, root held from 3&), A♭1–B♭2. For the chorus, the
    walking octave figure with the root tied over the bar line and re-entering on "1&" (§4.2). For
    the hook, the riff bar, a held root, and the mid-bar move to VI (§4.3).
 5. **Drum traits:** 16th hats that skip the 16th after each snare; an open hat on 1; the snare
    entering 8 bars after the kick; hooks without the snare, hats on the beats and open hats on 1,
    3& and 4&; a snare fill on 3–4–4& every 8 bars; no toms.
-6. **Voice roles:** a half-spoken low verse (B♭2–G3), a high refrain line (B♭3–F4), and a
+6. **Voice roles:** a half-spoken low verse (B♭2–G3), a high chorus line (B♭3–F4), and a
    **one-note title chant** (B♭3) in the hook.
 7. **Polygon order:** TN, GC, FC, **HT**, SC, so that Hypnotic Tango neighbours Faces and Self
    Control. Old Italo links would decode with its weight 0, as was done for Self Control.
@@ -425,15 +424,16 @@ Clips were rendered offline to `inspiration/stems/hypnotic-tango/earcheck/` (loc
 and sent to the user. Nothing was played through the speakers. For the chord check, a quiet sine
 pad with each candidate third was laid over 4 bars of the instrumental's riff.
 
-| #   | Where                                         | Question                                                      | Stems said                                                    | Ear (user)                            |
-| --- | --------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------- |
-| 1   | 1:01–1:21 (ht-01) and 3:52–4:22 (ht-02)       | where is the title sung?                                      | the refrain (ht-01): the highest, longest, most repeated line | **the low chant in the hook (ht-02)** |
-| 2   | 0:48–1:04, voice stem (ht-03)                 | is the verse sung on pitches, or half-spoken?                 | scattered pitches, B♭2–G3                                     | **half-spoken**                       |
-| 3   | 0:07–0:15, mix and voice stem (ht-04, ht-04b) | what are the sounds in the drumless intro?                    | short vocal-stem bursts                                       | **a voice saying words**              |
-| 4   | instrumental 0:41–0:49 (ht-05a, ht-05b)       | the riff's B♭ chord: D♭ (minor, ht-05a) or D (major, ht-05b)? | a thin fifth, D♭ faintly                                      | **D♭, B♭ minor** (ht-05a)             |
+| #   | Where                                         | Question                                                      | Stems said                                   | Ear (user)                            |
+| --- | --------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------- | ------------------------------------- |
+| 1   | 1:01–1:21 (ht-01) and 3:52–4:22 (ht-02)       | where is the title sung?                                      | no reading (the voice stem can't tell words) | **the low chant in the hook (ht-02)** |
+| 2   | 0:48–1:04, voice stem (ht-03)                 | is the verse sung on pitches, or half-spoken?                 | scattered pitches, B♭2–G3                    | **half-spoken**                       |
+| 3   | 0:07–0:15, mix and voice stem (ht-04, ht-04b) | what are the sounds in the drumless intro?                    | short vocal-stem bursts                      | **a voice saying words**              |
+| 4   | instrumental 0:41–0:49 (ht-05a, ht-05b)       | the riff's B♭ chord: D♭ (minor, ht-05a) or D (major, ht-05b)? | a thin fifth, D♭ faintly                     | **D♭, B♭ minor** (ht-05a)             |
 
-Check 1 reversed the stems' reading: the refrain is the melodic peak, but the title is the hook's.
-So the form is verse → refrain → title hook, not verse → chorus → instrumental.
+Check 1 placed the title, not the chorus. The user hears the E♭–F–Gm–Dm block (ht-01) as the
+chorus, and doesn't call the hook (ht-02) one. The title is chanted in a hook block outside the
+chorus.
 
 **Still unchecked by ear:**
 
