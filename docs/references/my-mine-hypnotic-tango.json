@@ -1,0 +1,7788 @@
+[
+  {
+    "file": "Hypnotic Tango - Original 7 Version.mp3",
+    "duration_s": 226.0,
+    "bpm": 119.36,
+    "bpm_librosa": 117.45,
+    "tempo_stability_ms": 10.8,
+    "key": {
+      "tonic": 5,
+      "mode": "minor",
+      "name": "F minor",
+      "r": 0.6602313583258028
+    },
+    "downbeat_phase": 3,
+    "n_bars": 106,
+    "segments": [
+      {
+        "start_bar": 0,
+        "bars": 4,
+        "time": 9.03,
+        "rms_db": -22.2,
+        "chords": ["Bb", "Ab", "Bbm", "Ab"]
+      },
+      {
+        "start_bar": 4,
+        "bars": 7,
+        "time": 17.07,
+        "rms_db": -18.5,
+        "chords": ["Bbm / Bb", "Ab", "Bbm", "Ab", "Bbm / Bb", "Ab", "Bbm"]
+      },
+      {
+        "start_bar": 11,
+        "bars": 9,
+        "time": 31.14,
+        "rms_db": -17.4,
+        "chords": ["Ab", "Bbm", "Ab / Abm", "Bbm", "Abm", "Bbm", "Ab", "Bbm / Bb", "Abm / Ab"]
+      },
+      {
+        "start_bar": 20,
+        "bars": 8,
+        "time": 49.23,
+        "rms_db": -17.6,
+        "chords": [
+          "Eb / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / Dm",
+          "Ebm / F",
+          "Dm / F"
+        ]
+      },
+      {
+        "start_bar": 28,
+        "bars": 4,
+        "time": 65.34,
+        "rms_db": -17.3,
+        "chords": ["Bb / Bbm", "Ab", "F#", "Abm"]
+      },
+      {
+        "start_bar": 32,
+        "bars": 3,
+        "time": 73.38,
+        "rms_db": -17.6,
+        "chords": ["Bbm", "Ab", "F#"]
+      },
+      {
+        "start_bar": 35,
+        "bars": 9,
+        "time": 79.41,
+        "rms_db": -17.3,
+        "chords": [
+          "Abm / Ab",
+          "Bb / Bbm",
+          "Ab",
+          "Bb / Bbm",
+          "Ab",
+          "Bb / Bbm",
+          "Ab / Abm",
+          "Bbm / Bb",
+          "Abm"
+        ]
+      },
+      {
+        "start_bar": 44,
+        "bars": 16,
+        "time": 97.52,
+        "rms_db": -17.2,
+        "chords": [
+          "Eb / F",
+          "Gm / Cm",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / Cm",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Eb / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F"
+        ]
+      },
+      {
+        "start_bar": 60,
+        "bars": 3,
+        "time": 129.68,
+        "rms_db": -17.2,
+        "chords": ["Bbm", "Abm / Ab", "F#"]
+      },
+      {
+        "start_bar": 63,
+        "bars": 13,
+        "time": 135.7,
+        "rms_db": -15.6,
+        "chords": [
+          "Ab",
+          "Bbm",
+          "Abm / Ab",
+          "F#",
+          "Ab",
+          "Bbm",
+          "Ab",
+          "F#",
+          "Ab",
+          "Bbm",
+          "Ab",
+          "F#",
+          "Ab"
+        ]
+      },
+      {
+        "start_bar": 76,
+        "bars": 7,
+        "time": 161.84,
+        "rms_db": -15.1,
+        "chords": ["Bbm", "Ab / Abm", "F#", "Ab", "Bbm", "Ab / Abm", "F#"]
+      },
+      {
+        "start_bar": 83,
+        "bars": 2,
+        "time": 175.91,
+        "rms_db": -16.2,
+        "chords": ["Ab", "Eb / F"]
+      },
+      {
+        "start_bar": 85,
+        "bars": 21,
+        "time": 179.93,
+        "rms_db": -19.9,
+        "chords": [
+          "Gm / Cm",
+          "Eb / F",
+          "Dm / F",
+          "Eb / F",
+          "Gm / Cm",
+          "Eb / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Eb / F",
+          "Gm / F"
+        ]
+      }
+    ],
+    "drum_profiles": {
+      "kick (40\u2013120 Hz)": [
+        1.0, 0.19, 0.41, 0.28, 0.72, 0.17, 0.35, 0.23, 0.74, 0.19, 0.27, 0.31, 0.47, 0.23, 0.26,
+        0.33
+      ],
+      "snare (150\u2013400 Hz + 1\u20134 kHz)": [
+        1.0, 0.56, 0.66, 0.65, 0.62, 0.61, 0.64, 0.7, 0.65, 0.57, 0.54, 0.65, 0.62, 0.65, 0.55, 0.7
+      ],
+      "hats (7\u201311 kHz)": [
+        1.0, 0.5, 0.71, 0.56, 0.56, 0.54, 0.6, 0.59, 0.76, 0.53, 0.55, 0.66, 0.59, 0.57, 0.43, 0.69
+      ]
+    },
+    "bass_octave_up_profile": [
+      0.38, 0.14, 0.34, 0.2, 0.31, 0.08, 0.09, 0.07, 0.14, 0.21, 0.33, 0.3, 0.09, 0.06, 0.09, 0.16
+    ],
+    "bars": [
+      {
+        "time": 9.03,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.692588261128714
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6964734145727158
+          }
+        ],
+        "rms_db": -23.1
+      },
+      {
+        "time": 11.05,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7033992669665485
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7279353465236147
+          }
+        ],
+        "rms_db": -22.5
+      },
+      {
+        "time": 13.05,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6972755962100199
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7082359741685254
+          }
+        ],
+        "rms_db": -22.9
+      },
+      {
+        "time": 15.07,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7273234302426442
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7437749098064936
+          }
+        ],
+        "rms_db": -20.2
+      },
+      {
+        "time": 17.07,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6670049543397835
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7154518746505881
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 19.09,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7244586813521605
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.739567479612399
+          }
+        ],
+        "rms_db": -18.5
+      },
+      {
+        "time": 21.08,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7098533362775403
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7441568694830404
+          }
+        ],
+        "rms_db": -18.5
+      },
+      {
+        "time": 23.1,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7229238873024493
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7272711427963788
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 25.1,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6897599883175913
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7261086846278046
+          }
+        ],
+        "rms_db": -18.8
+      },
+      {
+        "time": 27.12,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7318773881249361
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7167853032157083
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 29.12,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7177077191370076
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.738564078544823
+          }
+        ],
+        "rms_db": -18.7
+      },
+      {
+        "time": 31.14,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7310906606135665
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6754396386412402
+          }
+        ],
+        "rms_db": -16.5
+      },
+      {
+        "time": 33.16,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6708812793923031
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6303417201846867
+          }
+        ],
+        "rms_db": -17.0
+      },
+      {
+        "time": 35.16,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7355192723106919
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7344609074501369
+          }
+        ],
+        "rms_db": -17.4
+      },
+      {
+        "time": 37.18,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.675710794405914
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6439930187093708
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 39.17,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7068222157278576
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7068390356590472
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 41.19,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6182120984528863
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6557460768796058
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 43.21,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7390144982229236
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7270425954187646
+          }
+        ],
+        "rms_db": -17.0
+      },
+      {
+        "time": 45.21,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6915318719488818
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6460801822993826
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 47.21,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.699787706815385
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7123573388944842
+          }
+        ],
+        "rms_db": -17.1
+      },
+      {
+        "time": 49.23,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.6866577866834376
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7596515511493732
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 51.25,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7538406103221015
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6012839212757266
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 53.27,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.5867426979946391
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.736954046783665
+          }
+        ],
+        "rms_db": -17.1
+      },
+      {
+        "time": 55.26,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7192508185458419
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7229422033035569
+          }
+        ],
+        "rms_db": -18.5
+      },
+      {
+        "time": 57.28,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.6199468566552075
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7563369628506516
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 59.28,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.6969793822610721
+          },
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.5792191479051786
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 61.3,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.6238154289865687
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7643311946944382
+          }
+        ],
+        "rms_db": -16.6
+      },
+      {
+        "time": 63.32,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7123874418738908
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6809662788151125
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 65.34,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7236677064232928
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7155756971339382
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 67.34,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7371637807860036
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7342003307550684
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 69.33,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7158931718548612
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7395568215945131
+          }
+        ],
+        "rms_db": -17.0
+      },
+      {
+        "time": 71.35,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7325917990112427
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7462956968279006
+          }
+        ],
+        "rms_db": -16.6
+      },
+      {
+        "time": 73.38,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6742895911423822
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6938901360397709
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 75.4,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7401179149198238
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7131887432378659
+          }
+        ],
+        "rms_db": -17.4
+      },
+      {
+        "time": 77.39,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.64052545232726
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7787705667986765
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 79.41,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7150741229173991
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.669429519196751
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 81.41,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7018827454963903
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7460256937081242
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 83.43,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.8036462542271422
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7414165351880116
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 85.43,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7217793898677198
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.686115317257529
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 87.42,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7172026790909486
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6994374369786857
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 89.44,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6497354482187063
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6877068988055022
+          }
+        ],
+        "rms_db": -15.9
+      },
+      {
+        "time": 91.46,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7853341255326689
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7059735493429148
+          }
+        ],
+        "rms_db": -17.4
+      },
+      {
+        "time": 93.48,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6435557202355119
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6699792597593062
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 95.48,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7097679773965162
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.6891036359968646
+          }
+        ],
+        "rms_db": -17.1
+      },
+      {
+        "time": 97.52,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7042108473966623
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7563812291516046
+          }
+        ],
+        "rms_db": -17.6
+      },
+      {
+        "time": 99.52,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7460487623957262
+          },
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.6025964324938922
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 101.54,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.5873546340126797
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7332442276024217
+          }
+        ],
+        "rms_db": -16.7
+      },
+      {
+        "time": 103.56,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7156768377762613
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7178207888645349
+          }
+        ],
+        "rms_db": -18.5
+      },
+      {
+        "time": 105.56,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.614042148955024
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7470304605809553
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 107.58,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7156843141784377
+          },
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.5856183067132809
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 109.57,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.6194609418301328
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7595568803186482
+          }
+        ],
+        "rms_db": -16.5
+      },
+      {
+        "time": 111.6,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7273074274261593
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6943074171770744
+          }
+        ],
+        "rms_db": -17.4
+      },
+      {
+        "time": 113.59,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.7109049865868273
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8076186474949543
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 115.59,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.774580986810834
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6195088081726826
+          }
+        ],
+        "rms_db": -16.9
+      },
+      {
+        "time": 117.61,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.583991776735177
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7837311320107299
+          }
+        ],
+        "rms_db": -16.3
+      },
+      {
+        "time": 119.63,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.8167984456690571
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7426850998457609
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 121.63,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7070660514400171
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8128459868421058
+          }
+        ],
+        "rms_db": -17.1
+      },
+      {
+        "time": 123.65,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7824539619903911
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6547927527064374
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 125.64,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.6368329978203424
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8194779108397153
+          }
+        ],
+        "rms_db": -16.2
+      },
+      {
+        "time": 127.66,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7838675467448414
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7009210725425447
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 129.68,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7436711875553934
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.691234394827444
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 131.66,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7200524199132834
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7180039015066431
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 133.68,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.6887678294851778
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7439838148518855
+          }
+        ],
+        "rms_db": -16.9
+      },
+      {
+        "time": 135.7,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7001046525828278
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7543820692100179
+          }
+        ],
+        "rms_db": -15.4
+      },
+      {
+        "time": 137.72,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6736202439346628
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7425502719720902
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 139.71,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7204547324565783
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7588656604897784
+          }
+        ],
+        "rms_db": -16.6
+      },
+      {
+        "time": 141.73,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7392028096093115
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7871184553604017
+          }
+        ],
+        "rms_db": -16.9
+      },
+      {
+        "time": 143.73,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7267405235073937
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7333400550254581
+          }
+        ],
+        "rms_db": -14.9
+      },
+      {
+        "time": 145.75,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7252242428294915
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7473215981554581
+          }
+        ],
+        "rms_db": -16.5
+      },
+      {
+        "time": 147.75,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7259471327611384
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7571197508428174
+          }
+        ],
+        "rms_db": -16.0
+      },
+      {
+        "time": 149.77,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7668121996772326
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7480202509649496
+          }
+        ],
+        "rms_db": -15.2
+      },
+      {
+        "time": 151.79,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7191558042900961
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.766752206878777
+          }
+        ],
+        "rms_db": -14.0
+      },
+      {
+        "time": 153.79,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7146186781812359
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7370241607516983
+          }
+        ],
+        "rms_db": -15.5
+      },
+      {
+        "time": 155.81,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7495428475053028
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7782760663480826
+          }
+        ],
+        "rms_db": -15.8
+      },
+      {
+        "time": 157.83,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7373783622127734
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7812430453671624
+          }
+        ],
+        "rms_db": -15.4
+      },
+      {
+        "time": 159.82,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6424179728787769
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7558971103999141
+          }
+        ],
+        "rms_db": -13.9
+      },
+      {
+        "time": 161.84,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7008722430309711
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6914484473007334
+          }
+        ],
+        "rms_db": -15.9
+      },
+      {
+        "time": 163.84,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7303474099203434
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7186233455061721
+          }
+        ],
+        "rms_db": -14.9
+      },
+      {
+        "time": 165.86,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7273711307938048
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7934314914628648
+          }
+        ],
+        "rms_db": -15.4
+      },
+      {
+        "time": 167.88,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7153492497805889
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7546792147486772
+          }
+        ],
+        "rms_db": -14.1
+      },
+      {
+        "time": 169.88,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6479674527902373
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7007848235998224
+          }
+        ],
+        "rms_db": -16.2
+      },
+      {
+        "time": 171.9,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7009726257698002
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7401346914294591
+          }
+        ],
+        "rms_db": -15.3
+      },
+      {
+        "time": 173.92,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.780155880173831
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7853298346936164
+          }
+        ],
+        "rms_db": -14.0
+      },
+      {
+        "time": 175.91,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7090307662467619
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7531543523926698
+          }
+        ],
+        "rms_db": -14.6
+      },
+      {
+        "time": 177.93,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7323573226177525
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7742146352093688
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 179.93,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7708101090293463
+          },
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.5976518937828081
+          }
+        ],
+        "rms_db": -18.5
+      },
+      {
+        "time": 181.95,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7196568495531549
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8241530148586436
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 183.95,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7799203932423489
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7415485288184074
+          }
+        ],
+        "rms_db": -18.5
+      },
+      {
+        "time": 185.97,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.6941631707735237
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8158282265638326
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 187.97,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.783923315810283
+          },
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.5834682035802388
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 189.99,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7518577689901226
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8061042694706154
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 191.98,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7919475795800235
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6864889636801248
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 194.0,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.7077983322696457
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8091752470597775
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 196.02,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7900768605962043
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6362281513579031
+          }
+        ],
+        "rms_db": -16.7
+      },
+      {
+        "time": 198.04,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.5830230181731442
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7893919447875436
+          }
+        ],
+        "rms_db": -16.5
+      },
+      {
+        "time": 200.04,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.8010571532585005
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7380397909079449
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 202.06,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.7069870636852403
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8231090343748204
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 204.06,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.8000671181348361
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6637971751699348
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 206.08,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.6466581902938198
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8215249529135078
+          }
+        ],
+        "rms_db": -16.5
+      },
+      {
+        "time": 208.07,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7796272661711741
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6982681734683205
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 210.09,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.7079666144772362
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8093705414215876
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 212.11,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7928048236956575
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6368822378629754
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 214.11,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.5774282377382548
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7778764222566732
+          }
+        ],
+        "rms_db": -20.9
+      },
+      {
+        "time": 216.13,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7990133954331824
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7356786294151564
+          }
+        ],
+        "rms_db": -28.2
+      },
+      {
+        "time": 218.13,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7071203046984704
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8041502600507249
+          }
+        ],
+        "rms_db": -35.4
+      },
+      {
+        "time": 220.15,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.8225663517885541
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6399359968321306
+          }
+        ],
+        "rms_db": -35.4
+      }
+    ]
+  },
+  {
+    "file": "Hypnotic Tango - Original 12 Version.mp3",
+    "duration_s": 369.1,
+    "bpm": 119.36,
+    "bpm_librosa": 117.45,
+    "tempo_stability_ms": 10.5,
+    "key": {
+      "tonic": 5,
+      "mode": "minor",
+      "name": "F minor",
+      "r": 0.6324151334003582
+    },
+    "downbeat_phase": 3,
+    "n_bars": 178,
+    "segments": [
+      {
+        "start_bar": 0,
+        "bars": 4,
+        "time": 9.08,
+        "rms_db": -22.1,
+        "chords": ["Bb", "Ab", "Bbm", "Ab"]
+      },
+      {
+        "start_bar": 4,
+        "bars": 8,
+        "time": 17.11,
+        "rms_db": -18.2,
+        "chords": ["Bb", "Ab", "Bbm", "Ab", "Bbm / Bb", "Ab", "Bbm", "Ab"]
+      },
+      {
+        "start_bar": 12,
+        "bars": 16,
+        "time": 33.18,
+        "rms_db": -17.8,
+        "chords": [
+          "Bb / Bbm",
+          "Ab",
+          "Bb",
+          "Abm / Ab",
+          "Bb",
+          "Ab",
+          "Bb",
+          "Ab / Abm",
+          "Bbm",
+          "Ab",
+          "Bbm",
+          "Abm",
+          "Bbm",
+          "Ab",
+          "Bbm / Bb",
+          "Abm"
+        ]
+      },
+      {
+        "start_bar": 28,
+        "bars": 16,
+        "time": 65.36,
+        "rms_db": -17.3,
+        "chords": [
+          "Eb / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / Dm",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F"
+        ]
+      },
+      {
+        "start_bar": 44,
+        "bars": 4,
+        "time": 97.55,
+        "rms_db": -17.3,
+        "chords": ["Bb / Bbm", "Ab", "F#", "Abm"]
+      },
+      {
+        "start_bar": 48,
+        "bars": 4,
+        "time": 105.58,
+        "rms_db": -17.4,
+        "chords": ["Bbm", "Ab", "F#", "Abm / Ab"]
+      },
+      {
+        "start_bar": 52,
+        "bars": 4,
+        "time": 113.62,
+        "rms_db": -18.4,
+        "chords": ["Bb", "Ab / Abm", "Bb", "Abm"]
+      },
+      {
+        "start_bar": 56,
+        "bars": 4,
+        "time": 121.67,
+        "rms_db": -17.0,
+        "chords": ["Bbm", "Ab", "F#", "Ab"]
+      },
+      {
+        "start_bar": 60,
+        "bars": 8,
+        "time": 129.71,
+        "rms_db": -17.4,
+        "chords": ["Bbm", "Ab", "Bb / Bbm", "Ab", "Bb / Bbm", "Ab / Abm", "Bb", "Abm"]
+      },
+      {
+        "start_bar": 68,
+        "bars": 16,
+        "time": 145.8,
+        "rms_db": -17.2,
+        "chords": [
+          "Eb / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / Cm",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Eb / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F"
+        ]
+      },
+      {
+        "start_bar": 84,
+        "bars": 3,
+        "time": 177.96,
+        "rms_db": -17.2,
+        "chords": ["Bbm", "Abm / Ab", "F#"]
+      },
+      {
+        "start_bar": 87,
+        "bars": 5,
+        "time": 183.99,
+        "rms_db": -16.2,
+        "chords": ["Ab", "Bbm", "Abm / Ab", "F#", "Ab"]
+      },
+      {
+        "start_bar": 92,
+        "bars": 7,
+        "time": 194.03,
+        "rms_db": -18.3,
+        "chords": ["Bbm / Bb", "Ab", "Bbm", "Ab", "Bbm / Bb", "Ab", "Bbm"]
+      },
+      {
+        "start_bar": 99,
+        "bars": 9,
+        "time": 208.1,
+        "rms_db": -17.6,
+        "chords": ["Ab", "Bbm", "Ab", "Bbm", "Ab", "Bbm", "Ab", "Bbm", "Ab"]
+      },
+      {
+        "start_bar": 108,
+        "bars": 15,
+        "time": 226.21,
+        "rms_db": -15.2,
+        "chords": [
+          "Bbm",
+          "Ab",
+          "F#",
+          "Ab",
+          "Bbm",
+          "Ab",
+          "F#",
+          "Ab",
+          "Bbm",
+          "Ab / Abm",
+          "F#",
+          "Ab",
+          "Bbm",
+          "Ab / Abm",
+          "F#"
+        ]
+      },
+      {
+        "start_bar": 123,
+        "bars": 2,
+        "time": 256.37,
+        "rms_db": -16.1,
+        "chords": ["Ab", "Eb / F"]
+      },
+      {
+        "start_bar": 125,
+        "bars": 15,
+        "time": 260.39,
+        "rms_db": -17.8,
+        "chords": [
+          "Gm / Cm",
+          "Eb / F",
+          "Dm / F",
+          "Eb / F",
+          "Gm / Dm",
+          "Eb / F",
+          "Dm / F",
+          "Eb / F",
+          "Gm / F",
+          "Eb / F",
+          "Dm / F",
+          "Eb / F",
+          "Gm / F",
+          "Eb / F",
+          "Dm / F"
+        ]
+      },
+      {
+        "start_bar": 140,
+        "bars": 4,
+        "time": 290.55,
+        "rms_db": -18.5,
+        "chords": ["Bb", "Abm", "Bb", "Abm / Ab"]
+      },
+      {
+        "start_bar": 144,
+        "bars": 4,
+        "time": 298.61,
+        "rms_db": -18.0,
+        "chords": ["Bbm / Bb", "Ab", "Bbm", "Ab"]
+      },
+      {
+        "start_bar": 148,
+        "bars": 8,
+        "time": 306.64,
+        "rms_db": -15.9,
+        "chords": ["Bbm", "Ab", "F#", "Ab", "Bbm", "Abm / Ab", "F#", "Ab"]
+      },
+      {
+        "start_bar": 156,
+        "bars": 19,
+        "time": 322.73,
+        "rms_db": -17.5,
+        "chords": [
+          "Eb / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / Dm",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / F",
+          "Ebm / F",
+          "Dm / F",
+          "Cm / F",
+          "Gm / F",
+          "Ebm / F"
+        ]
+      },
+      {
+        "start_bar": 175,
+        "bars": 3,
+        "time": 360.95,
+        "rms_db": -33.0,
+        "chords": ["Dm / F", "Cm / F", "Gm / F"]
+      }
+    ],
+    "drum_profiles": {
+      "kick (40\u2013120 Hz)": [
+        1.0, 0.17, 0.44, 0.26, 0.72, 0.17, 0.36, 0.21, 0.76, 0.17, 0.25, 0.31, 0.49, 0.21, 0.22,
+        0.35
+      ],
+      "snare (150\u2013400 Hz + 1\u20134 kHz)": [
+        1.0, 0.53, 0.64, 0.6, 0.59, 0.57, 0.59, 0.69, 0.69, 0.54, 0.53, 0.62, 0.57, 0.6, 0.54, 0.66
+      ],
+      "hats (7\u201311 kHz)": [
+        1.0, 0.41, 0.67, 0.45, 0.55, 0.46, 0.52, 0.55, 0.78, 0.44, 0.52, 0.59, 0.51, 0.51, 0.38, 0.6
+      ]
+    },
+    "bass_octave_up_profile": [
+      0.46, 0.16, 0.35, 0.24, 0.33, 0.08, 0.07, 0.07, 0.2, 0.25, 0.34, 0.3, 0.08, 0.07, 0.08, 0.15
+    ],
+    "bars": [
+      {
+        "time": 9.08,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6904456541349182
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6930984347867213
+          }
+        ],
+        "rms_db": -23.1
+      },
+      {
+        "time": 11.1,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7028536948732108
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.731016393965972
+          }
+        ],
+        "rms_db": -22.5
+      },
+      {
+        "time": 13.07,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6949708708956444
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7111936609749742
+          }
+        ],
+        "rms_db": -22.9
+      },
+      {
+        "time": 15.12,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.723291450760022
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7401528653236616
+          }
+        ],
+        "rms_db": -20.1
+      },
+      {
+        "time": 17.11,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6682922376348717
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7195707604005348
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 19.13,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7259580434135224
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7395284554772805
+          }
+        ],
+        "rms_db": -18.5
+      },
+      {
+        "time": 21.13,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7141568425817553
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7559047446986517
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 23.15,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.718720341363762
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7287225674617381
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 25.15,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6860838445254533
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7081744102992851
+          }
+        ],
+        "rms_db": -18.8
+      },
+      {
+        "time": 27.17,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7318435193125431
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7318456982850886
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 29.16,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7199809796141355
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.737221768298131
+          }
+        ],
+        "rms_db": -18.7
+      },
+      {
+        "time": 31.18,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7279915142778735
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6843910868084306
+          }
+        ],
+        "rms_db": -16.6
+      },
+      {
+        "time": 33.18,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6768992581381297
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7208433593154249
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 35.2,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7487920888305912
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6870251093487545
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 37.2,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6758085244825138
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7008553086247746
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 39.22,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.6911245225052822
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7290767886598835
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 41.22,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6847687122243704
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7187224098087146
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 43.26,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7410665732496067
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7251026743195537
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 45.26,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.674390688363151
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6966548732483444
+          }
+        ],
+        "rms_db": -19.0
+      },
+      {
+        "time": 47.25,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7013187705588364
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7288309871355361
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 49.27,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6723377804321073
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.624618001417862
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 51.29,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7231126131673105
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7371598017926596
+          }
+        ],
+        "rms_db": -17.4
+      },
+      {
+        "time": 53.31,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6744658984426993
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6313049326300048
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 55.31,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7006416508928883
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.696183524381047
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 57.33,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6180125487787498
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6586416234943657
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 59.33,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7328288333290253
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.719493726615704
+          }
+        ],
+        "rms_db": -16.9
+      },
+      {
+        "time": 61.35,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6969341685807517
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6379782610533941
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 63.34,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.693898094026459
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7151773951632996
+          }
+        ],
+        "rms_db": -17.1
+      },
+      {
+        "time": 65.36,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.6850158282375903
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7519218236776167
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 67.38,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.75752227654647
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6026968744439318
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 69.38,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.59780272052555
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7379831573588304
+          }
+        ],
+        "rms_db": -16.9
+      },
+      {
+        "time": 71.4,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7191960915977048
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7097615352168164
+          }
+        ],
+        "rms_db": -18.7
+      },
+      {
+        "time": 73.4,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.63209161671982
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7466530838520994
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 75.42,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7025754574477641
+          },
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.5818480782814015
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 77.44,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.6163993906656787
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7616481886933933
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 79.44,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7181427004788298
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6901526533809924
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 81.46,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.7183965705174582
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8093113460007665
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 83.45,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7849123009218149
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6303125330053354
+          }
+        ],
+        "rms_db": -16.7
+      },
+      {
+        "time": 85.47,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.5752453019890029
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7829898550245227
+          }
+        ],
+        "rms_db": -16.4
+      },
+      {
+        "time": 87.49,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.812367512892481
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7505610829548104
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 89.49,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.7212047292803817
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8188891856161817
+          }
+        ],
+        "rms_db": -17.1
+      },
+      {
+        "time": 91.51,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7954487463503732
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6557420505172934
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 93.51,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.6451408596037851
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8229870750708934
+          }
+        ],
+        "rms_db": -16.2
+      },
+      {
+        "time": 95.53,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7715319015798923
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6795849996970985
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 97.55,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7183726491884254
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7136859752989697
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 99.54,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7364092799627899
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7309997990373821
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 101.54,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.713102918561986
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7427237766084447
+          }
+        ],
+        "rms_db": -17.0
+      },
+      {
+        "time": 103.56,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7345071079839653
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7448974517243779
+          }
+        ],
+        "rms_db": -16.6
+      },
+      {
+        "time": 105.58,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6756555069249843
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6968569808467735
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 107.6,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7459082502458496
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7071056913717246
+          }
+        ],
+        "rms_db": -17.4
+      },
+      {
+        "time": 109.6,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.6334069266545342
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7819029424656895
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 111.62,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7146512127676863
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6688254306378056
+          }
+        ],
+        "rms_db": -16.6
+      },
+      {
+        "time": 113.62,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6729657942674996
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7102606383521715
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 115.61,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6377490110360821
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7026233158954859
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 117.63,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6748422804232193
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7165282476139563
+          }
+        ],
+        "rms_db": -18.8
+      },
+      {
+        "time": 119.63,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.6810939737116277
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7001432740817151
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 121.67,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.755581743598084
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7547073361262397
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 123.67,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7340441947404539
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7201857082954818
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 125.69,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7735085770511536
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.8144141562774563
+          }
+        ],
+        "rms_db": -16.4
+      },
+      {
+        "time": 127.69,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7552622399063487
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7185960688752122
+          }
+        ],
+        "rms_db": -15.9
+      },
+      {
+        "time": 129.71,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6945407843472216
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7423525302135803
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 131.73,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.8011660624116383
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.743287285751143
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 133.72,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7182302067530872
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6907815395948856
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 135.72,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7096401482879239
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6888750767770083
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 137.74,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6466252728082084
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6720238939105393
+          }
+        ],
+        "rms_db": -15.9
+      },
+      {
+        "time": 139.76,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7741749794880052
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7024785168539707
+          }
+        ],
+        "rms_db": -17.6
+      },
+      {
+        "time": 141.76,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6358689445758356
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.667342710874002
+          }
+        ],
+        "rms_db": -17.1
+      },
+      {
+        "time": 143.78,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7065961986426377
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.6869082816830687
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 145.8,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.6854452200411436
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7641264857501621
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 147.82,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7532473139931191
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.599841165131581
+          }
+        ],
+        "rms_db": -17.4
+      },
+      {
+        "time": 149.84,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.5718853342185715
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7298745807727842
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 151.84,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7256966930253037
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7174782322748537
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 153.86,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.6205422016920724
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7565601693770807
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 155.88,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7097950803412587
+          },
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.5738772249972184
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 157.87,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.6170131819683142
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7502112315439983
+          }
+        ],
+        "rms_db": -16.5
+      },
+      {
+        "time": 159.89,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7278819024850379
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6915693486976999
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 161.89,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.7130608272861647
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8046265629226321
+          }
+        ],
+        "rms_db": -16.7
+      },
+      {
+        "time": 163.89,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7809300154344391
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6195549929168549
+          }
+        ],
+        "rms_db": -16.9
+      },
+      {
+        "time": 165.91,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.5815884489657006
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7839546740673518
+          }
+        ],
+        "rms_db": -16.4
+      },
+      {
+        "time": 167.9,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.8008321664483429
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7364385855645622
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 169.92,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.697738114712128
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8161026113131843
+          }
+        ],
+        "rms_db": -17.1
+      },
+      {
+        "time": 171.94,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7823735215872506
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6643378208905607
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 173.94,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.6351426993422616
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8222759642227174
+          }
+        ],
+        "rms_db": -16.2
+      },
+      {
+        "time": 175.96,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7839836007173769
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7109716781468949
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 177.96,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7368484455634859
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6881074981711072
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 179.95,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7230956787611139
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7196596995860858
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 181.97,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.6908320901789772
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7431261128362238
+          }
+        ],
+        "rms_db": -16.9
+      },
+      {
+        "time": 183.99,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7035010076158045
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7524083069303121
+          }
+        ],
+        "rms_db": -15.4
+      },
+      {
+        "time": 185.99,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6624926811496676
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7452408609554901
+          }
+        ],
+        "rms_db": -16.7
+      },
+      {
+        "time": 188.01,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7201970057944408
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7644544092760273
+          }
+        ],
+        "rms_db": -16.6
+      },
+      {
+        "time": 190.03,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7339895230561132
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7931893334016689
+          }
+        ],
+        "rms_db": -16.9
+      },
+      {
+        "time": 192.03,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7283864688414131
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.749203448846847
+          }
+        ],
+        "rms_db": -15.4
+      },
+      {
+        "time": 194.03,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7140354319683787
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7334116690108233
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 196.05,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7509788140973135
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6826701721871189
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 198.07,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7122632720181059
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7401047384517856
+          }
+        ],
+        "rms_db": -18.5
+      },
+      {
+        "time": 200.06,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7344156937698164
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7321562176624876
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 202.08,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7033334872591223
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7138239532090379
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 204.08,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7174351186187983
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7081895565269252
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 206.1,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7324339498189383
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7456327365360848
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 208.1,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7170319376444164
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7268114743272016
+          }
+        ],
+        "rms_db": -17.4
+      },
+      {
+        "time": 210.12,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7467794761019843
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7998370075812653
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 212.14,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7086708094560284
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7137561366359714
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 214.13,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7517941129914454
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.8230840946129674
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 216.15,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7631480757608214
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7301801895671275
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 218.17,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7504981059113467
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7626632385797774
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 220.17,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7323827281744614
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7686587841716611
+          }
+        ],
+        "rms_db": -17.4
+      },
+      {
+        "time": 222.19,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7473657776133023
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7835174505943594
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 224.19,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7448473511454861
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7299231339653756
+          }
+        ],
+        "rms_db": -16.2
+      },
+      {
+        "time": 226.21,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7257294881410801
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7522504261586955
+          }
+        ],
+        "rms_db": -16.4
+      },
+      {
+        "time": 228.23,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7301287310778087
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7649058039653939
+          }
+        ],
+        "rms_db": -16.0
+      },
+      {
+        "time": 230.25,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7759063784409854
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7496992519440715
+          }
+        ],
+        "rms_db": -15.2
+      },
+      {
+        "time": 232.25,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.720713232811866
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7676128220859941
+          }
+        ],
+        "rms_db": -14.0
+      },
+      {
+        "time": 234.27,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7222982695473743
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7354048288830813
+          }
+        ],
+        "rms_db": -15.6
+      },
+      {
+        "time": 236.26,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.74593707426311
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7775371341258104
+          }
+        ],
+        "rms_db": -15.8
+      },
+      {
+        "time": 238.28,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7446881282530986
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7863715967307536
+          }
+        ],
+        "rms_db": -15.4
+      },
+      {
+        "time": 240.28,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6475600638724974
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7547491234511806
+          }
+        ],
+        "rms_db": -13.9
+      },
+      {
+        "time": 242.3,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7058647901915102
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6980185626894326
+          }
+        ],
+        "rms_db": -15.8
+      },
+      {
+        "time": 244.32,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7287514941117633
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7198239751684339
+          }
+        ],
+        "rms_db": -15.0
+      },
+      {
+        "time": 246.32,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7281425383913167
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7932954004167038
+          }
+        ],
+        "rms_db": -15.4
+      },
+      {
+        "time": 248.34,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.721697654712777
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7538904582664951
+          }
+        ],
+        "rms_db": -14.1
+      },
+      {
+        "time": 250.36,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6485007800052481
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7016991394275284
+          }
+        ],
+        "rms_db": -16.3
+      },
+      {
+        "time": 252.35,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7027490015582589
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7348658173918647
+          }
+        ],
+        "rms_db": -15.3
+      },
+      {
+        "time": 254.37,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7838701599329304
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7786240387898155
+          }
+        ],
+        "rms_db": -14.0
+      },
+      {
+        "time": 256.37,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7096376574696698
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7493557795543349
+          }
+        ],
+        "rms_db": -14.5
+      },
+      {
+        "time": 258.39,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7416801198125722
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7751905701701116
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 260.39,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7626609806589512
+          },
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.5993974363202643
+          }
+        ],
+        "rms_db": -18.5
+      },
+      {
+        "time": 262.41,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.720495896090102
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8129284325315744
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 264.41,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7880720716422085
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7389003587461935
+          }
+        ],
+        "rms_db": -18.5
+      },
+      {
+        "time": 266.43,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.6796340028948895
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8100517071869181
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 268.45,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7776175271599823
+          },
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.5879171128803157
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 270.44,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7513195154023998
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8191975812848318
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 272.46,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7849477723843047
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7139368018813796
+          }
+        ],
+        "rms_db": -17.4
+      },
+      {
+        "time": 274.48,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7147569955689109
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8004526225891836
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 276.48,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.8103782767497706
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.630840854899354
+          }
+        ],
+        "rms_db": -17.6
+      },
+      {
+        "time": 278.5,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7789104078881678
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8042281504244007
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 280.5,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7661623526948305
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7956774595193767
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 282.52,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7687305165794475
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8037654740257312
+          }
+        ],
+        "rms_db": -17.6
+      },
+      {
+        "time": 284.54,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.8149419452705806
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.641663701005577
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 286.53,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.7590633785638042
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8306908640850468
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 288.55,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7671555378548922
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7263963405831314
+          }
+        ],
+        "rms_db": -17.0
+      },
+      {
+        "time": 290.55,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7175706491321667
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7222682613059044
+          }
+        ],
+        "rms_db": -18.5
+      },
+      {
+        "time": 292.57,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.633357907667087
+          },
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7049165187083024
+          }
+        ],
+        "rms_db": -18.7
+      },
+      {
+        "time": 294.57,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.6672205739364435
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.7101140945536542
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 296.59,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.6686308547053492
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6744219163555568
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 298.61,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7149239040764183
+          },
+          {
+            "name": "Bb",
+            "numeral": "IV",
+            "score": 0.724589498653175
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 300.61,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.6980418524322204
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7239023801874844
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 302.63,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6896264946698633
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6746375714789431
+          }
+        ],
+        "rms_db": -18.7
+      },
+      {
+        "time": 304.62,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.692216708809262
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.681939719010187
+          }
+        ],
+        "rms_db": -16.7
+      },
+      {
+        "time": 306.64,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6970581805399754
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6994394896339822
+          }
+        ],
+        "rms_db": -16.4
+      },
+      {
+        "time": 308.64,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7631786761143962
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7507085267637269
+          }
+        ],
+        "rms_db": -15.9
+      },
+      {
+        "time": 310.66,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.6147029815906767
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7579331312937297
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 312.66,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7091184383124085
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7467452520223283
+          }
+        ],
+        "rms_db": -16.0
+      },
+      {
+        "time": 314.68,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.6802269597462651
+          },
+          {
+            "name": "Bbm",
+            "numeral": "iv",
+            "score": 0.7002632912579385
+          }
+        ],
+        "rms_db": -15.6
+      },
+      {
+        "time": 316.7,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "iii",
+            "score": 0.7476211674063328
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7469663940512189
+          }
+        ],
+        "rms_db": -15.2
+      },
+      {
+        "time": 318.72,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.6163383281180205
+          },
+          {
+            "name": "F#",
+            "numeral": "?1",
+            "score": 0.7793653315656787
+          }
+        ],
+        "rms_db": -15.8
+      },
+      {
+        "time": 320.71,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7339901388527021
+          },
+          {
+            "name": "Ab",
+            "numeral": "III",
+            "score": 0.7484874037311312
+          }
+        ],
+        "rms_db": -15.4
+      },
+      {
+        "time": 322.73,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "VII",
+            "score": 0.6782707160900325
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7656195477387291
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 324.75,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7555439510561435
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6058665215942332
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 326.77,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.5776319558816089
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7366246785042642
+          }
+        ],
+        "rms_db": -17.0
+      },
+      {
+        "time": 328.77,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.713305381427678
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7159034667106562
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 330.79,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.6204354991433784
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7497076954626856
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 332.79,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7067824218470029
+          },
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.5722228144338077
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 334.81,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.6207641805727377
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7561876992838665
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 336.83,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7006198769570888
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6755025367364232
+          }
+        ],
+        "rms_db": -17.6
+      },
+      {
+        "time": 338.83,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.7119716015427089
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8067831141564953
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 340.85,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7971671741008448
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6376832392234839
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 342.87,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.5773900030859426
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7913120696053849
+          }
+        ],
+        "rms_db": -16.5
+      },
+      {
+        "time": 344.86,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7974563932321281
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.738293388575005
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 346.88,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.7083387253557736
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8159025484752237
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 348.88,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7979561595330404
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6635803358223389
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 350.9,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.6423714012880295
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.824616670215993
+          }
+        ],
+        "rms_db": -16.5
+      },
+      {
+        "time": 352.9,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.785808040219087
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6925662839010919
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 354.92,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.709573796205463
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8103735872219007
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 356.94,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.7913006694736611
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6238254869975217
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 358.93,
+        "chords": [
+          {
+            "name": "Ebm",
+            "numeral": "vii",
+            "score": 0.5711252754364009
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.7823990771456926
+          }
+        ],
+        "rms_db": -20.8
+      },
+      {
+        "time": 360.95,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?9",
+            "score": 0.7930888480300748
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.736526526054363
+          }
+        ],
+        "rms_db": -28.2
+      },
+      {
+        "time": 362.95,
+        "chords": [
+          {
+            "name": "Cm",
+            "numeral": "v",
+            "score": 0.6938897057716414
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.8134924864174091
+          }
+        ],
+        "rms_db": -35.4
+      },
+      {
+        "time": 364.97,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "ii",
+            "score": 0.8247682667044709
+          },
+          {
+            "name": "F",
+            "numeral": "I",
+            "score": 0.6437359867921029
+          }
+        ],
+        "rms_db": -35.4
+      }
+    ]
+  },
+  {
+    "file": "Hypnotic Tango - Instrumental Version.mp3",
+    "duration_s": 322.1,
+    "bpm": 119.27,
+    "bpm_librosa": 117.45,
+    "tempo_stability_ms": 10.5,
+    "key": {
+      "tonic": 8,
+      "mode": "major",
+      "name": "Ab major",
+      "r": 0.5059544824037134
+    },
+    "downbeat_phase": 1,
+    "n_bars": 158,
+    "segments": [
+      {
+        "start_bar": 0,
+        "bars": 8,
+        "time": 1.0,
+        "rms_db": -29.6,
+        "chords": ["A / Eb", "A", "Am / Ebm", "A / Ab", "Ab", "Am / Ebm", "A / Am", "A / Ab"]
+      },
+      {
+        "start_bar": 8,
+        "bars": 7,
+        "time": 17.07,
+        "rms_db": -21.1,
+        "chords": ["C#m / Eb", "D / Dm", "A", "A / Ab", "A / Dm", "F / Dm", "F#m / C#m"]
+      },
+      {
+        "start_bar": 15,
+        "bars": 9,
+        "time": 31.14,
+        "rms_db": -18.4,
+        "chords": ["A / Ebm", "Bbm", "Ab", "Bbm", "Ab", "Bbm / Bb", "Ab", "Bbm", "Ab"]
+      },
+      {
+        "start_bar": 24,
+        "bars": 16,
+        "time": 49.25,
+        "rms_db": -17.8,
+        "chords": [
+          "Bbm",
+          "Ab",
+          "Bbm",
+          "Ab",
+          "Bbm",
+          "Ab",
+          "Bbm",
+          "Ab",
+          "Bbm",
+          "Ab",
+          "Bbm",
+          "Ab",
+          "Bbm",
+          "Ab",
+          "Bbm",
+          "Ab"
+        ]
+      },
+      {
+        "start_bar": 40,
+        "bars": 8,
+        "time": 81.43,
+        "rms_db": -17.6,
+        "chords": ["Bbm / Bb", "Ab / Abm", "Bb", "Abm / Ab", "Bb", "Ab", "Bb", "Abm / Ab"]
+      },
+      {
+        "start_bar": 48,
+        "bars": 7,
+        "time": 97.55,
+        "rms_db": -18.7,
+        "chords": ["Eb / F", "Gm / Cm", "Eb / F", "Dm", "Eb / F", "Gm / Cm", "Eb / F"]
+      },
+      {
+        "start_bar": 55,
+        "bars": 9,
+        "time": 111.62,
+        "rms_db": -17.9,
+        "chords": ["Dm", "Eb / F", "Gm / Cm", "Eb / F", "Dm", "Eb / F", "Gm / Cm", "Eb / F", "Dm"]
+      },
+      {
+        "start_bar": 64,
+        "bars": 3,
+        "time": 129.75,
+        "rms_db": -16.8,
+        "chords": ["Bb / Bbm", "Abm / Ab", "F#"]
+      },
+      {
+        "start_bar": 67,
+        "bars": 8,
+        "time": 135.79,
+        "rms_db": -17.1,
+        "chords": ["Abm", "Bbm", "Ab", "Bbm / F#", "Abm / Ab", "Bbm", "Abm", "Bbm / Bb"]
+      },
+      {
+        "start_bar": 75,
+        "bars": 5,
+        "time": 151.88,
+        "rms_db": -16.5,
+        "chords": ["Abm", "Bbm", "Ab", "Bbm / F#", "Ab"]
+      },
+      {
+        "start_bar": 80,
+        "bars": 7,
+        "time": 161.96,
+        "rms_db": -17.7,
+        "chords": ["Bbm / Bb", "Abm / Ab", "Bb", "Abm", "Bb", "Ab / Abm", "Bb"]
+      },
+      {
+        "start_bar": 87,
+        "bars": 17,
+        "time": 176.03,
+        "rms_db": -17.9,
+        "chords": [
+          "Abm",
+          "Eb / F",
+          "Gm / Dm",
+          "Eb / F",
+          "Dm / F",
+          "Eb / F",
+          "Gm / Cm",
+          "Eb / F",
+          "Dm / F",
+          "Eb / F",
+          "Gm / Dm",
+          "Eb / F",
+          "Dm",
+          "Eb / F",
+          "Gm / Cm",
+          "Eb / F",
+          "Dm"
+        ]
+      },
+      {
+        "start_bar": 104,
+        "bars": 3,
+        "time": 210.26,
+        "rms_db": -16.7,
+        "chords": ["Bbm", "Abm", "F#"]
+      },
+      {
+        "start_bar": 107,
+        "bars": 5,
+        "time": 216.27,
+        "rms_db": -15.7,
+        "chords": ["Abm / Ab", "Bbm", "Abm / Ab", "F#", "Ab"]
+      },
+      {
+        "start_bar": 112,
+        "bars": 7,
+        "time": 226.32,
+        "rms_db": -17.6,
+        "chords": ["Bbm / Bb", "Ab", "Bbm", "Ab", "Bbm / Bb", "Ab", "Bbm"]
+      },
+      {
+        "start_bar": 119,
+        "bars": 9,
+        "time": 240.4,
+        "rms_db": -17.1,
+        "chords": ["Ab", "Bbm", "Ab", "Bbm", "Ab", "Bbm", "Ab", "Bbm", "Ab"]
+      },
+      {
+        "start_bar": 128,
+        "bars": 16,
+        "time": 258.53,
+        "rms_db": -15.2,
+        "chords": [
+          "Bbm",
+          "Ab",
+          "F#",
+          "Ab",
+          "Bbm",
+          "Ab",
+          "F#",
+          "Ab",
+          "Bbm",
+          "Ab / Abm",
+          "F#",
+          "Ab",
+          "Bbm",
+          "Ab",
+          "F#",
+          "Ab"
+        ]
+      },
+      {
+        "start_bar": 144,
+        "bars": 2,
+        "time": 290.71,
+        "rms_db": -18.1,
+        "chords": ["Bbm", "Ab"]
+      },
+      {
+        "start_bar": 146,
+        "bars": 6,
+        "time": 294.73,
+        "rms_db": -17.1,
+        "chords": ["F#", "Ab", "Bbm", "Abm", "F#", "Ab"]
+      },
+      {
+        "start_bar": 152,
+        "bars": 6,
+        "time": 306.78,
+        "rms_db": -32.4,
+        "chords": ["Abm / Eb", "A / F#m", "Eb / A", "Eb / Abm", "A / Abm", "Abm / Eb"]
+      }
+    ],
+    "drum_profiles": {
+      "kick (40\u2013120 Hz)": [
+        1.0, 0.17, 0.45, 0.28, 0.74, 0.17, 0.39, 0.21, 0.73, 0.2, 0.28, 0.28, 0.55, 0.21, 0.25, 0.34
+      ],
+      "snare (150\u2013400 Hz + 1\u20134 kHz)": [
+        1.0, 0.46, 0.48, 0.48, 0.61, 0.54, 0.58, 0.51, 0.66, 0.48, 0.45, 0.48, 0.55, 0.53, 0.42,
+        0.55
+      ],
+      "hats (7\u201311 kHz)": [
+        1.0, 0.32, 0.67, 0.31, 0.56, 0.35, 0.56, 0.4, 0.67, 0.38, 0.49, 0.42, 0.5, 0.49, 0.33, 0.41
+      ]
+    },
+    "bass_octave_up_profile": [
+      0.5, 0.11, 0.32, 0.26, 0.33, 0.07, 0.07, 0.09, 0.21, 0.16, 0.36, 0.16, 0.05, 0.03, 0.05, 0.09
+    ],
+    "bars": [
+      {
+        "time": 1.0,
+        "chords": [
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.6242972029743241
+          },
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.5848063966740954
+          }
+        ],
+        "rms_db": -29.9
+      },
+      {
+        "time": 3.02,
+        "chords": [
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.5760437651622891
+          },
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.5696317002840098
+          }
+        ],
+        "rms_db": -30.4
+      },
+      {
+        "time": 5.02,
+        "chords": [
+          {
+            "name": "Am",
+            "numeral": "?1",
+            "score": 0.6203909841553414
+          },
+          {
+            "name": "Ebm",
+            "numeral": "v",
+            "score": 0.5643423589046603
+          }
+        ],
+        "rms_db": -31.6
+      },
+      {
+        "time": 7.01,
+        "chords": [
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.5809039634251694
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.5743770366933921
+          }
+        ],
+        "rms_db": -27.6
+      },
+      {
+        "time": 9.01,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.5524526649451279
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.5529108965555976
+          }
+        ],
+        "rms_db": -31.6
+      },
+      {
+        "time": 11.03,
+        "chords": [
+          {
+            "name": "Am",
+            "numeral": "?1",
+            "score": 0.6023928011936468
+          },
+          {
+            "name": "Ebm",
+            "numeral": "v",
+            "score": 0.6085646146117075
+          }
+        ],
+        "rms_db": -31.3
+      },
+      {
+        "time": 13.03,
+        "chords": [
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.5765116560948945
+          },
+          {
+            "name": "Am",
+            "numeral": "?1",
+            "score": 0.5761566730458412
+          }
+        ],
+        "rms_db": -31.7
+      },
+      {
+        "time": 15.05,
+        "chords": [
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.5830737582331093
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.5507011026012733
+          }
+        ],
+        "rms_db": -22.3
+      },
+      {
+        "time": 17.07,
+        "chords": [
+          {
+            "name": "C#m",
+            "numeral": "iv",
+            "score": 0.5499080908067651
+          },
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.5641856663046673
+          }
+        ],
+        "rms_db": -21.2
+      },
+      {
+        "time": 19.09,
+        "chords": [
+          {
+            "name": "D",
+            "numeral": "?6",
+            "score": 0.6313892572885524
+          },
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.6175911544360251
+          }
+        ],
+        "rms_db": -21.0
+      },
+      {
+        "time": 21.11,
+        "chords": [
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.5628095740886911
+          },
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.5746525188238447
+          }
+        ],
+        "rms_db": -21.3
+      },
+      {
+        "time": 23.1,
+        "chords": [
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.6385985340098698
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.5603366928839741
+          }
+        ],
+        "rms_db": -20.7
+      },
+      {
+        "time": 25.1,
+        "chords": [
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.55688581616839
+          },
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.5691418814664575
+          }
+        ],
+        "rms_db": -21.0
+      },
+      {
+        "time": 27.12,
+        "chords": [
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.5741076454227907
+          },
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.5676211402106994
+          }
+        ],
+        "rms_db": -21.2
+      },
+      {
+        "time": 29.14,
+        "chords": [
+          {
+            "name": "F#m",
+            "numeral": "?10",
+            "score": 0.5811842140317723
+          },
+          {
+            "name": "C#m",
+            "numeral": "iv",
+            "score": 0.5976888889471144
+          }
+        ],
+        "rms_db": -21.1
+      },
+      {
+        "time": 31.14,
+        "chords": [
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.5854010232816065
+          },
+          {
+            "name": "Ebm",
+            "numeral": "v",
+            "score": 0.5282852107000091
+          }
+        ],
+        "rms_db": -17.6
+      },
+      {
+        "time": 33.16,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7694095191618886
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.703550058182564
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 35.18,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7403583124343617
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.688299524074099
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 37.2,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7610823150496902
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.721108858435791
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 39.2,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7519821835855773
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6675784662296382
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 41.22,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7228016753640241
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6749529698600855
+          }
+        ],
+        "rms_db": -19.0
+      },
+      {
+        "time": 43.21,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7515529575734134
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7127006691773157
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 45.23,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7418486822865589
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7060584582187392
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 47.25,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7356895005934
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6670072201554378
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 49.25,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7118557646779451
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7159566107457666
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 51.27,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.707583991635132
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6992999643376134
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 53.29,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.71103309990923
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7376920000472574
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 55.29,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.720509893620259
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7290435948552898
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 57.31,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6964556472621586
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7094760503392071
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 59.3,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7076615662156852
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7325239350692075
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 61.32,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7244690156820959
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7456631868879262
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 63.34,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7069121022927761
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6959048408978148
+          }
+        ],
+        "rms_db": -16.6
+      },
+      {
+        "time": 65.34,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7197128001996418
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.736139947903399
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 67.36,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7164212490092099
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7036297406822102
+          }
+        ],
+        "rms_db": -17.6
+      },
+      {
+        "time": 69.38,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7227123374896559
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7478064906002986
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 71.38,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7360245728860769
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7272281238782601
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 73.4,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6995367420734842
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7277367560710879
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 75.42,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7278693102342764
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7463546238245676
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 77.42,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7178179783057443
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.740393089151982
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 79.44,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7061389223063638
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6909097831819514
+          }
+        ],
+        "rms_db": -16.5
+      },
+      {
+        "time": 81.43,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6971953018611986
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6773547502432613
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 83.48,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7149012222353914
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7432529471964803
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 85.47,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6898008282631646
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.7124474267775184
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 87.49,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7010232631970004
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7091309634571316
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 89.49,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.693721676198549
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6951689323946908
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 91.51,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7160497381376052
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.746846803195711
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 93.53,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.700329465706768
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6989342837965339
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 95.53,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.6836133199269133
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6965040030840484
+          }
+        ],
+        "rms_db": -16.5
+      },
+      {
+        "time": 97.55,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.699679768726099
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.7209600369793773
+          }
+        ],
+        "rms_db": -18.7
+      },
+      {
+        "time": 99.57,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "vii",
+            "score": 0.6813306882888738
+          },
+          {
+            "name": "Cm",
+            "numeral": "iii",
+            "score": 0.6001307395301272
+          }
+        ],
+        "rms_db": -18.8
+      },
+      {
+        "time": 101.56,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.6832840187535509
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.7441039820298421
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 103.58,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.7033587112347857
+          },
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.711230620612554
+          }
+        ],
+        "rms_db": -18.7
+      },
+      {
+        "time": 105.6,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.6256236880381624
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.71888957095072
+          }
+        ],
+        "rms_db": -18.9
+      },
+      {
+        "time": 107.6,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "vii",
+            "score": 0.6637359073567468
+          },
+          {
+            "name": "Cm",
+            "numeral": "iii",
+            "score": 0.6114180956088374
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 109.62,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.6366241914603014
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.7354363213522273
+          }
+        ],
+        "rms_db": -18.7
+      },
+      {
+        "time": 111.62,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.6915562748624265
+          },
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.6754483268995244
+          }
+        ],
+        "rms_db": -17.0
+      },
+      {
+        "time": 113.64,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.7275586013810039
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.8024510167324478
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 115.66,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "vii",
+            "score": 0.7866863556308228
+          },
+          {
+            "name": "Cm",
+            "numeral": "iii",
+            "score": 0.5870659004133224
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 117.68,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.7065894406698152
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.8122052978602574
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 119.68,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.7925077334207947
+          },
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.7228411652939984
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 121.7,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.7202046637776625
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.7863826258055586
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 123.69,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "vii",
+            "score": 0.7515933001448187
+          },
+          {
+            "name": "Cm",
+            "numeral": "iii",
+            "score": 0.6004535472074073
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 125.71,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.7320973064554768
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.8064432970721521
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 127.73,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.7618918428245074
+          },
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.6806756188777077
+          }
+        ],
+        "rms_db": -17.0
+      },
+      {
+        "time": 129.75,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.7224847374914094
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7106622245712845
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 131.75,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.717720666655032
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7169024782538288
+          }
+        ],
+        "rms_db": -16.6
+      },
+      {
+        "time": 133.77,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.6948371048763481
+          },
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7106100871267521
+          }
+        ],
+        "rms_db": -16.2
+      },
+      {
+        "time": 135.79,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7200191037388548
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7423698593611799
+          }
+        ],
+        "rms_db": -15.5
+      },
+      {
+        "time": 137.81,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6836023540107329
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6991775155543465
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 139.83,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7218035480415945
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7034001353976355
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 141.83,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6402329134207759
+          },
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7555307864303473
+          }
+        ],
+        "rms_db": -16.8
+      },
+      {
+        "time": 143.85,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7110927137559384
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.668305177258068
+          }
+        ],
+        "rms_db": -16.4
+      },
+      {
+        "time": 145.84,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6989939923811792
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6937770584174154
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 147.86,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.6704296754899928
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7204636772967744
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 149.86,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6883162255828676
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6920760703421364
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 151.88,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.6734570420489313
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.6798477316802283
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 153.9,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7509292266822458
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.692701901257569
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 155.92,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.711176280510992
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7222335477469086
+          }
+        ],
+        "rms_db": -16.9
+      },
+      {
+        "time": 157.94,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.769577418470318
+          },
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7624327609167016
+          }
+        ],
+        "rms_db": -16.0
+      },
+      {
+        "time": 159.96,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.727694084525404
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7415632447779181
+          }
+        ],
+        "rms_db": -14.9
+      },
+      {
+        "time": 161.96,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7120526774795084
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6929143589755895
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 163.96,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7345887247164871
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7406705844635907
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 165.98,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6868777800148449
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6883082399642814
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 167.97,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.6891159045596755
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7092355186125923
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 169.99,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6913795017672536
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6740747255018023
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 172.01,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6847925151309823
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7226697488396666
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 174.01,
+        "chords": [
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6762059896013777
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6830740794856827
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 176.03,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.6958431901854658
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.6800919897656892
+          }
+        ],
+        "rms_db": -16.0
+      },
+      {
+        "time": 178.05,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.720435966450271
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.7891733764726017
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 180.05,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "vii",
+            "score": 0.7645247364044182
+          },
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.6001006878671029
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 182.07,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.7464749725835698
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.8198397702840122
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 184.09,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.7855114473183923
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.7304223555231516
+          }
+        ],
+        "rms_db": -18.7
+      },
+      {
+        "time": 186.08,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.7010796085848905
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.7648082238905273
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 188.1,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "vii",
+            "score": 0.766132897091325
+          },
+          {
+            "name": "Cm",
+            "numeral": "iii",
+            "score": 0.6293150056898388
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 190.12,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.728644392874252
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.7849295195418216
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 192.12,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.76810755938143
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.689087056857931
+          }
+        ],
+        "rms_db": -17.0
+      },
+      {
+        "time": 194.14,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.745158865271221
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.79817693839984
+          }
+        ],
+        "rms_db": -18.1
+      },
+      {
+        "time": 196.16,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "vii",
+            "score": 0.7567003696812489
+          },
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.6114403925769961
+          }
+        ],
+        "rms_db": -18.6
+      },
+      {
+        "time": 198.16,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.6954997888491817
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.8247550744467765
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 200.18,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.7726803622183096
+          },
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.7503019075917232
+          }
+        ],
+        "rms_db": -18.3
+      },
+      {
+        "time": 202.2,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.7347756189812376
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.8141736837620519
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 204.2,
+        "chords": [
+          {
+            "name": "Gm",
+            "numeral": "vii",
+            "score": 0.7830324239374418
+          },
+          {
+            "name": "Cm",
+            "numeral": "iii",
+            "score": 0.5898610998159795
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 206.22,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.7108751007151924
+          },
+          {
+            "name": "F",
+            "numeral": "VI",
+            "score": 0.7976425216985563
+          }
+        ],
+        "rms_db": -18.2
+      },
+      {
+        "time": 208.21,
+        "chords": [
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.7723240765226258
+          },
+          {
+            "name": "Dm",
+            "numeral": "?6",
+            "score": 0.6921497882991805
+          }
+        ],
+        "rms_db": -16.7
+      },
+      {
+        "time": 210.26,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7470453975956517
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6966713576493413
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 212.25,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7161479379564747
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7129883172378142
+          }
+        ],
+        "rms_db": -16.4
+      },
+      {
+        "time": 214.25,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.6672353491071645
+          },
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7358831133568327
+          }
+        ],
+        "rms_db": -16.5
+      },
+      {
+        "time": 216.27,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.699667618585709
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7482770697218598
+          }
+        ],
+        "rms_db": -15.1
+      },
+      {
+        "time": 218.29,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6632358923687504
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7449447970082756
+          }
+        ],
+        "rms_db": -16.2
+      },
+      {
+        "time": 220.31,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7056758985352596
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7466554641427606
+          }
+        ],
+        "rms_db": -16.1
+      },
+      {
+        "time": 222.31,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.741716830763068
+          },
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.793339090395208
+          }
+        ],
+        "rms_db": -16.3
+      },
+      {
+        "time": 224.33,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.715311180919666
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7445607452022919
+          }
+        ],
+        "rms_db": -15.0
+      },
+      {
+        "time": 226.32,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7019132116378879
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.7031282533087799
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 228.35,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7095954832981539
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6882052835115033
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 230.34,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7118312670264637
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.722734916697918
+          }
+        ],
+        "rms_db": -17.6
+      },
+      {
+        "time": 232.36,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6982559522744781
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.724828932998689
+          }
+        ],
+        "rms_db": -17.4
+      },
+      {
+        "time": 234.38,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6958613127632858
+          },
+          {
+            "name": "Bb",
+            "numeral": "II",
+            "score": 0.6988839779521123
+          }
+        ],
+        "rms_db": -17.7
+      },
+      {
+        "time": 236.38,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6878678032962672
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7192811110011221
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 238.4,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7334728934024568
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.721391106433894
+          }
+        ],
+        "rms_db": -17.8
+      },
+      {
+        "time": 240.4,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6727339231672705
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7340965453453439
+          }
+        ],
+        "rms_db": -16.6
+      },
+      {
+        "time": 242.42,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7500837379655987
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7537693121298588
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 244.44,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6937096286909239
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6885081054315403
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 246.43,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7404230658141395
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.782868811520651
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 248.45,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7359550826094609
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6976964852837484
+          }
+        ],
+        "rms_db": -17.2
+      },
+      {
+        "time": 250.47,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.73455385326093
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7361295030458708
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 252.49,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7249946138604325
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7382695382994248
+          }
+        ],
+        "rms_db": -16.9
+      },
+      {
+        "time": 254.49,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7701295353761204
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7666976536168573
+          }
+        ],
+        "rms_db": -17.5
+      },
+      {
+        "time": 256.51,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7040770063764995
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.715569476009424
+          }
+        ],
+        "rms_db": -16.0
+      },
+      {
+        "time": 258.53,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7257462725455435
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7449319205437037
+          }
+        ],
+        "rms_db": -16.0
+      },
+      {
+        "time": 260.53,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7090160660769074
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7565107280163322
+          }
+        ],
+        "rms_db": -15.6
+      },
+      {
+        "time": 262.55,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7652408762580707
+          },
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.750563254032528
+          }
+        ],
+        "rms_db": -14.9
+      },
+      {
+        "time": 264.57,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.709338948755054
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7577775873912199
+          }
+        ],
+        "rms_db": -13.7
+      },
+      {
+        "time": 266.57,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7200618779173036
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7296485597401502
+          }
+        ],
+        "rms_db": -15.2
+      },
+      {
+        "time": 268.59,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.744927854707251
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7682517742056685
+          }
+        ],
+        "rms_db": -15.6
+      },
+      {
+        "time": 270.61,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.738527991285744
+          },
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7880828480825154
+          }
+        ],
+        "rms_db": -15.2
+      },
+      {
+        "time": 272.6,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6234209086385726
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.748445316402724
+          }
+        ],
+        "rms_db": -13.9
+      },
+      {
+        "time": 274.62,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7034612729461602
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6972238140327505
+          }
+        ],
+        "rms_db": -16.2
+      },
+      {
+        "time": 276.62,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7279146265473617
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7271535809116831
+          }
+        ],
+        "rms_db": -15.4
+      },
+      {
+        "time": 278.64,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7267524407503558
+          },
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7875906371320598
+          }
+        ],
+        "rms_db": -15.6
+      },
+      {
+        "time": 280.66,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7094373735765234
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7585997705754233
+          }
+        ],
+        "rms_db": -14.2
+      },
+      {
+        "time": 282.68,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6442513256413709
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7060752031490622
+          }
+        ],
+        "rms_db": -16.3
+      },
+      {
+        "time": 284.68,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6933872433869452
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.733843602949013
+          }
+        ],
+        "rms_db": -15.4
+      },
+      {
+        "time": 286.7,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7785517537440647
+          },
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7700638583014591
+          }
+        ],
+        "rms_db": -14.0
+      },
+      {
+        "time": 288.69,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.704809275363886
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6800323206551842
+          }
+        ],
+        "rms_db": -15.9
+      },
+      {
+        "time": 290.71,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7059576570540227
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7403424280402975
+          }
+        ],
+        "rms_db": -18.4
+      },
+      {
+        "time": 292.71,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6737316794327811
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7393205609698806
+          }
+        ],
+        "rms_db": -17.9
+      },
+      {
+        "time": 294.73,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.6913875781763628
+          },
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7220458639993519
+          }
+        ],
+        "rms_db": -16.3
+      },
+      {
+        "time": 296.75,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.6864779188156638
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7678608144251291
+          }
+        ],
+        "rms_db": -14.7
+      },
+      {
+        "time": 298.75,
+        "chords": [
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.6933780538070792
+          },
+          {
+            "name": "Bbm",
+            "numeral": "ii",
+            "score": 0.7016275570214754
+          }
+        ],
+        "rms_db": -17.3
+      },
+      {
+        "time": 300.77,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7258117759339875
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.7446375697741792
+          }
+        ],
+        "rms_db": -18.0
+      },
+      {
+        "time": 302.79,
+        "chords": [
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.6878157526948435
+          },
+          {
+            "name": "F#",
+            "numeral": "?10",
+            "score": 0.7242277418416431
+          }
+        ],
+        "rms_db": -17.1
+      },
+      {
+        "time": 304.79,
+        "chords": [
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.5976249368923848
+          },
+          {
+            "name": "Ab",
+            "numeral": "I",
+            "score": 0.7422555659353026
+          }
+        ],
+        "rms_db": -19.1
+      },
+      {
+        "time": 306.78,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.5691677409757799
+          },
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.5869978391005858
+          }
+        ],
+        "rms_db": -31.8
+      },
+      {
+        "time": 308.83,
+        "chords": [
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.5733683224065294
+          },
+          {
+            "name": "F#m",
+            "numeral": "?10",
+            "score": 0.5788378198148769
+          }
+        ],
+        "rms_db": -32.1
+      },
+      {
+        "time": 310.85,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.5903976204889421
+          },
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.5758481510599422
+          }
+        ],
+        "rms_db": -32.0
+      },
+      {
+        "time": 312.84,
+        "chords": [
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.579097982031472
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.5605446781818966
+          }
+        ],
+        "rms_db": -32.1
+      },
+      {
+        "time": 314.84,
+        "chords": [
+          {
+            "name": "A",
+            "numeral": "?1",
+            "score": 0.5850659391466875
+          },
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.5553968279111038
+          }
+        ],
+        "rms_db": -33.2
+      },
+      {
+        "time": 316.86,
+        "chords": [
+          {
+            "name": "Abm",
+            "numeral": "i",
+            "score": 0.5466774087407037
+          },
+          {
+            "name": "Eb",
+            "numeral": "V",
+            "score": 0.5999766048544268
+          }
+        ],
+        "rms_db": -33.2
+      }
+    ]
+  }
+]
