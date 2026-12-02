@@ -138,6 +138,36 @@ play it under the original, and an analysis script reads it for step 4.
 1. **Core, drum grid, note roll.** The page, task and answer files, the reference player on the
    grid, A/B, solo/mute, slow-down, the transcription file, and the first two task kinds. Tried
    first on Hypnotic Tango's drums (its drum stem is clean) and its riff.
+   **Built** (2026-12-02): how to use it and the file formats are in
+   [`../workbench.md`](../workbench.md), the code in `src/workbench/`, the drafts from
+   `scripts/workbench_draft.py`. Hypnotic Tango's first tasks are ready: its drums in the intro
+   (bars −8 to −1), the riff with drums (0–7), verse 1 (8–15) and chorus 1 (16–23), and its bass
+   riff (0–3). Built differently from the plan above:
+   - **Slow-down is a time stretch of its own, not `preservesPitch`.** An audio element can't
+     loop gaplessly or start on the engine's clock. The page cuts the record's bars out of a WAV,
+     stretches them (WSOLA, pitch kept), and loops them as a buffer on the same clock as ours.
+     They stay within 1 ms at full speed and a few ms slowed down (WSOLA's jitter).
+   - **The reference is a WAV in mix time, not the MP3.** The page reads the samples itself, so no
+     decoder's handling of the encoder delay can shift it. The record's path through the page
+     copies ours's lookahead and oversampling delays (two neutral compressors and a 2×
+     oversampled shaper), so ours lands on it to the sample.
+   - **Ours is the engine's instruments and `arrangeBar`, not the `Engine` class.** The task
+     becomes a one-section song whose parts are all imported (as Follow MIDI does), so
+     `arrangeBar` and the piano roll read the draft unchanged. The sound is a song composed in
+     the task's genre. The engine's render-ahead, DJ and song logic aren't needed for a loop.
+   - **The piano roll's editor can now edit any track** (`LeadEditor.track`, with `height` and
+     amber `marks`); creator mode's Lead editing is unchanged.
+   - **The drum draft adds two rules to the trial's.** Hats whose high band still rings 90 ms on
+     are drafted open (−12 dB or more) or flagged as maybe open. Bars where ADTOF hears next to
+     nothing take their hits from the drum stem's high band (Hypnotic Tango's intro). Hypnotic
+     Tango keeps the kicks under the snare: its analysis hears a kick on every beat, and they're
+     flagged.
+   - **The bass cleanup keeps the longest note per onset, then the lowest** (the trial kept the
+     lowest), so an octave note struck with a short low blip stays the octave. Odd 16ths that
+     recur in a chord's bars are flagged: B♭2 on 1a and B♭1 on 3e in the B♭ bars, A♭1 on 3e and
+     A♭2 on 2a in the A♭ bars.
+   - **Castanets** still have no voice: the drum grid offers the kit's twelve. An unknown sound
+     goes in the answer's comment for now.
 2. **Sound tuning.** The patches of the voices a task tunes become data with named parameters,
    the way `BassTone` and `LeadTone` already are (most other voices are fixed in
    `src/instruments.ts` today); the sound task kind and the spectrum view.

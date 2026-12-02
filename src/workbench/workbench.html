@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workbench · Infinite Synthpop</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23141428'/><path d='M6 22 L11 10 L16 22 L21 10 L26 22' stroke='%23ffb02e' stroke-width='3' fill='none'/></svg>"
+    />
+    <link rel="stylesheet" href="/src/workbench/workbench.css" />
+  </head>
+  <body>
+    <aside>
+      <h1>Workbench</h1>
+      <p class="hint">Correct Claude's draft against the record, a few bars at a time.</p>
+      <nav id="tasks">Loading tasks…</nav>
+    </aside>
+    <main>
+      <p id="empty">Pick a task on the left.</p>
+      <section id="bench" hidden>
+        <header>
+          <h2 id="title"></h2>
+          <p id="meta"></p>
+          <p id="note" class="note"></p>
+        </header>
+
+        <div class="transport">
+          <button id="play" class="primary" title="Space">▶ Play</button>
+          <div class="group" role="group" aria-label="What plays">
+            <button data-side="ref" class="on" title="1: the record only">Record</button>
+            <button data-side="ours" title="2: ours only">Ours</button>
+            <button data-side="both" title="3: the record left, ours right">Both (L/R)</button>
+          </div>
+          <label
+            >Record
+            <select id="source"></select
+          ></label>
+          <label
+            >Loop bars
+            <select id="loop-from"></select>
+            to
+            <select id="loop-to"></select
+          ></label>
+          <label
+            >Speed
+            <select id="speed">
+              <option value="1">100 %</option>
+              <option value="0.75">75 %</option>
+              <option value="0.66">66 %</option>
+              <option value="0.5">50 %</option>
+            </select>
+          </label>
+        </div>
+        <div class="transport levels">
+          <label
+            >Record level
+            <input id="ref-level" type="range" min="-24" max="12" value="0" step="1" />
+            <span id="ref-db">0 dB</span></label
+          >
+          <label
+            >Ours level <input id="ours-level" type="range" min="-24" max="12" value="0" step="1" />
+            <span id="ours-db">0 dB</span></label
+          >
+          <label
+            >Kit
+            <select id="kit"></select
+          ></label>
+          <div id="mixer" class="mixer"></div>
+        </div>
+
+        <div id="octave" class="transport" hidden>
+          <button id="octave-down">− octave</button>
+          <button id="octave-up">+ octave</button>
+          <span id="octave-shift">as drafted</span>
+          <span class="hint"
+            >Click an empty spot for a note and drag its length; drag a note to move it; drag its
+            right edge to stretch; double-click or right-click to delete. Shift: any semitone.</span
+          >
+        </div>
+
+        <div id="editor" class="editor"></div>
+
+        <div id="flags-box" class="flags">
+          <h3>⚑ Check these (amber in the grid)</h3>
+          <ul id="flags"></ul>
+        </div>
+
+        <div class="save">
+          <textarea
+            id="comment"
+            rows="2"
+            placeholder="Anything to tell Claude about these bars…"
+          ></textarea>
+          <div>
+            <button id="save" class="primary">Save</button>
+            <button id="reset">Back to the draft</button>
+            <span id="status"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/workbench/main.ts"></script>
+  </body>
+</html>

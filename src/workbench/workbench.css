@@ -1,0 +1,357 @@
+:root {
+  --bg: #141428;
+  --panel: #1c1c36;
+  --line: #2a2a4a;
+  --text: #e8e6ff;
+  --dim: #9a97b8;
+  --pink: #ff3d8b;
+  --cyan: #39d0ff;
+  --amber: #ffb02e;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 17rem 1fr;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    14px/1.45 "Avenir Next",
+    "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+
+aside {
+  border-right: 1px solid var(--line);
+  padding: 1rem;
+  background: var(--panel);
+}
+
+aside h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+  color: var(--amber);
+}
+
+aside h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+.hint {
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+
+.task {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  margin-bottom: 0.2rem;
+}
+
+.task:hover {
+  background: #ffffff0d;
+}
+
+.task.current {
+  background: #ffffff18;
+}
+
+.task .kind {
+  display: inline-block;
+  min-width: 3.2rem;
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+
+.task.saved::after {
+  content: " ✓";
+  color: #3dffb0;
+}
+
+main {
+  padding: 1rem 1.5rem 3rem;
+  min-width: 0;
+}
+
+header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+#meta {
+  margin: 0.2rem 0;
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+
+.note {
+  max-width: 60rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--amber);
+  background: #ffb02e12;
+}
+
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  margin: 0.7rem 0;
+}
+
+button,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: #26264a;
+  border: 1px solid #3a3a64;
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+button.on {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #0b0b1e;
+}
+
+button.primary {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: white;
+  font-weight: 600;
+}
+
+.group {
+  display: inline-flex;
+}
+
+.group button {
+  border-radius: 0;
+}
+
+.group button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.group button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.levels input[type="range"] {
+  width: 8rem;
+  vertical-align: middle;
+}
+
+.mixer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.mixer .track {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.mixer button {
+  padding: 0.1rem 0.45rem;
+  font-size: 0.8rem;
+}
+
+.mixer button.on {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.editor {
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+canvas.roll {
+  display: block;
+  width: 100%;
+  min-width: 900px;
+  background: #101022;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* ── Drum grid ─────────────────────────────────────────────────────────────── */
+
+.dg-line {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 1rem;
+  user-select: none;
+}
+
+.dg-bar {
+  font-size: 0.75rem;
+  color: var(--dim);
+  border-bottom: 1px solid var(--line);
+  padding-left: 2px;
+}
+
+.dg-bar.flagged {
+  color: var(--amber);
+}
+
+.dg-bar.flagged::after {
+  content: " ⚑";
+}
+
+.dg-step {
+  font-size: 0.65rem;
+  color: #5d5a80;
+  text-align: center;
+}
+
+.dg-step.beat {
+  color: var(--dim);
+}
+
+.dg-voice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  padding-right: 0.4rem;
+}
+
+.dg-voice.flagged span::after {
+  content: " ⚑";
+  color: var(--amber);
+}
+
+.dg-mute {
+  padding: 0 0.35rem;
+  font-size: 0.7rem;
+}
+
+.dg-mute.on {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0b0b1e;
+}
+
+.dg-cell {
+  height: 1.6rem;
+  border-radius: 3px;
+  background: #ffffff0c;
+  cursor: pointer;
+  position: relative;
+}
+
+.dg-cell.beat {
+  background: #ffffff16;
+}
+
+.dg-cell.bar {
+  margin-left: 4px;
+}
+
+.dg-cell.full {
+  background: var(--pink);
+}
+
+.dg-cell.accent {
+  background: #ff3d8b9c;
+}
+
+.dg-cell.ghost {
+  background: #ff3d8b4a;
+}
+
+.dg-cell.muted.full,
+.dg-cell.muted.accent,
+.dg-cell.muted.ghost {
+  background: #8886a8;
+}
+
+.dg-cell.flagged {
+  outline: 2px solid var(--amber);
+  outline-offset: -2px;
+}
+
+.dg-cell.flagged-row {
+  box-shadow: inset 0 -3px 0 var(--amber);
+}
+
+.dg-cell.now {
+  filter: brightness(1.7);
+  box-shadow: inset 0 0 0 1px var(--cyan);
+}
+
+.dg-add {
+  margin-bottom: 1rem;
+}
+
+/* ── Flags and saving ──────────────────────────────────────────────────────── */
+
+.flags {
+  max-width: 70rem;
+}
+
+.flags h3 {
+  font-size: 0.95rem;
+  color: var(--amber);
+  margin: 0.5rem 0;
+}
+
+.flags ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.flags .where {
+  color: var(--dim);
+}
+
+.save {
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 60rem;
+}
+
+.save textarea {
+  width: 100%;
+}
+
+#status {
+  margin-left: 0.8rem;
+  color: var(--dim);
+}
+
+#status.error {
+  color: var(--pink);
+}
+
+[hidden] {
+  display: none !important;
+}

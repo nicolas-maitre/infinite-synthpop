@@ -19,6 +19,12 @@ export interface LeadEditor {
   /** Pitch classes notes snap to (hold Shift for any semitone). */
   scale: readonly number[];
   commit(bars: Note[][]): void;
+  /** The track whose lane becomes the editor (the workbench edits any part); unset: the lead. */
+  track?: MelodicTrack;
+  /** The editor lane's height in CSS pixels; unset: 170. */
+  height?: number;
+  /** "Check this" spots (melody bar, 16th, pitch), outlined in amber; a note on one is amber. */
+  marks?: readonly { bar: number; step: number; midi: number }[];
 }
 
 /** A lane's instrument: the section layer that turns it on. */
@@ -196,7 +202,7 @@ export class PianoRoll {
       this.hasDrums = this.bars.some((ev) => ev.drums.length > 0);
       this.lanes = LANES.filter(
         (lane) =>
-          (this.editor && lane.label === "Lead") ||
+          this.isEditLane(lane) ||
           this.bars.some((ev) => lane.tracks.some((t) => ev.notes[t].length > 0)),
       );
     }
@@ -214,7 +220,7 @@ export class PianoRoll {
     }
     let y = HEADER_H + (this.hasDrums ? DRUM_H : 0);
     for (const lane of this.lanes) {
-      if (this.editor && lane.label === "Lead") this.leadTop = y;
+      if (this.isEditLane(lane)) this.leadTop = y;
       layout.push({
         id: lane.id,
         label: lane.label,
@@ -287,10 +293,10 @@ export class PianoRoll {
     }
 
     for (const lane of this.lanes) {
-      if (this.editor && lane.label === "Lead") {
-        label("Lead ✎", lane.color, LEAD_EDIT_H);
+      if (this.isEditLane(lane)) {
+        label(`${lane.label} ✎`, lane.color, this.editHeight());
         this.drawEditor(ctx, y, w, xAt, stepW);
-        y += LEAD_EDIT_H;
+        y += this.editHeight();
         continue;
       }
       label(lane.label, lane.color, LANE_H);
@@ -366,7 +372,16 @@ export class PianoRoll {
   }
 
   private laneHeight(lane: Lane): number {
-    return this.editor && lane.label === "Lead" ? LEAD_EDIT_H : LANE_H;
+    return this.isEditLane(lane) ? this.editHeight() : LANE_H;
+  }
+
+  /** Whether `lane` is the one the editor edits (the Lead lane unless it names a track). */
+  private isEditLane(lane: Lane): boolean {
+    return !!this.editor && lane.tracks.includes(this.editor.track ?? "lead");
+  }
+
+  private editHeight(): number {
+    return this.editor?.height ?? LEAD_EDIT_H;
   }
 
   private geometry(): RollGeometry | null {
@@ -377,12 +392,15 @@ export class PianoRoll {
 
   private inLead(y: number): boolean {
     return (
-      !!this.editor && this.leadTop >= 0 && y >= this.leadTop && y < this.leadTop + LEAD_EDIT_H
+      !!this.editor &&
+      this.leadTop >= 0 &&
+      y >= this.leadTop &&
+      y < this.leadTop + this.editHeight()
     );
   }
 
   private rowH(): number {
-    return this.editor ? LEAD_EDIT_H / laneRows(this.editor) : 1;
+    return this.editor ? this.editHeight() / laneRows(this.editor) : 1;
   }
 
   private rowY(midi: number): number {
@@ -570,9 +588,11 @@ export class PianoRoll {
     for (let b = 0; b < section.bars; b++) {
       const m = b % Math.max(1, this.edit.length);
       const first = b < this.edit.length;
+      const marks = editor.marks?.filter((k) => k.bar === m) ?? [];
       for (const n of this.edit[m] ?? []) {
         ctx.globalAlpha = (first ? 0.45 : 0.25) + (first ? 0.55 : 0.3) * Math.min(1, n.vel);
-        ctx.fillStyle = "#f4f2ff";
+        const marked = marks.some((k) => k.step === n.step && k.midi === n.midi);
+        ctx.fillStyle = marked ? "#ffb02e" : "#f4f2ff";
         const x = xAt(b, n.step);
         ctx.fillRect(
           x,
@@ -581,6 +601,19 @@ export class PianoRoll {
           rowH - 1.5,
         );
       }
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = "#ffb02e";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 2]);
+      for (const k of marks) {
+        ctx.strokeRect(
+          xAt(b, k.step) + 0.75,
+          top + (editor.range[1] - k.midi) * rowH + 0.75,
+          Math.max(3, stepW - 1.5),
+          rowH - 1.5,
+        );
+      }
+      ctx.setLineDash([]);
     }
     ctx.globalAlpha = 1;
   }
