@@ -39,6 +39,14 @@ that the normal path: Claude drafts, the user corrects the draft directly agains
 5. **Build the generator and the original** on that analysis, as before.
 6. **Ear-check** what's left: generated songs at the corner and in blends, and the sounds.
 
+**Which tools draft the tasks** was tried on Self Control and Hypnotic Tango in
+[`transcription-trial.md`](../references/transcription-trial.md). In short: BS-RoFormer stems;
+ADTOF for the drum grid; Basic Pitch for the bass and a riff with its own stem; stem chroma for
+the chords; YourMT3+ for the voice's rhythm and register; the other parts only as sketches. Its §6
+is the draft pipeline. Two findings change the task files: the grid must be **per-bar times**
+(records are edited together, ±18 ms between sections), and **in mix time**, since the Demucs
+stems run 25 ms late (MP3 encoder delay).
+
 A side effect worth having: the transcription played through our instruments, against the
 record, isolates the **sound**. The notes are right by construction, so what still differs is the
 patch or the mix. Today the two are tangled in every ear check.
