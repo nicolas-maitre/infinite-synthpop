@@ -72,10 +72,13 @@ transcription. The formats are TypeScript types in
 inspiration/tools/amt-venv/bin/python -I scripts/workbench_draft.py inspiration/workbench/<song>/song.json
 ```
 
-It runs ADTOF on the mix and Basic Pitch on the bass stem when their output is missing
-(`--rerun` to redo them), fits the grid and writes every task in the config. The pipeline is the
-transcription trial's ([`references/transcription-trial.md`](references/transcription-trial.md)
-§6); the script's docstring lists its rules and what it flags.
+It runs ADTOF on the mix, and MuScriptor (large, about 3 minutes) and Basic Pitch (seconds) on
+the bass stem, when their output is missing (`--rerun` to redo them). Then it fits the grid and
+writes every task in the config, or only those named with `--only <id> …`. MuScriptor drafts
+the bass; Basic Pitch is its second opinion on the recurring extra 16ths, and drafts it instead
+with `--fast` or when MuScriptor isn't installed. The pipeline is the transcription trial's
+([`references/transcription-trial.md`](references/transcription-trial.md) §6); the script's
+docstring lists its rules and what it flags.
 
 `song.json`:
 
@@ -88,5 +91,5 @@ transcription trial's ([`references/transcription-trial.md`](references/transcri
 | `harmony` | blocks of bars, each with a `key` and its `cycle` of numerals per bar                                                   |
 | `sound`   | the genre (or original) ours sounds like, and the kit                                                                   |
 | `drums`   | the ADTOF output, the drum stem, `kickUnderSnare` (`keep` or `drop`, flagged either way), extra `flags`, `notes`        |
-| `bass`    | the Basic Pitch output, the bass stem, the `top` note, `recurring` (bars and period to look for repeated 16ths)         |
+| `bass`    | the MuScriptor and Basic Pitch outputs, the bass stem, Basic Pitch's `top` note, `recurring` (bars, period, share)      |
 | `tasks`   | `id`, `kind` (`drums` or `notes`), `firstBar`, `bars`, `title`, `note`; for notes `track`, `range`, `scale`; a `source` |

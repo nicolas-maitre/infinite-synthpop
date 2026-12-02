@@ -163,10 +163,16 @@ play it under the original, and an analysis script reads it for step 4.
      nothing take their hits from the drum stem's high band (Hypnotic Tango's intro). Hypnotic
      Tango keeps the kicks under the snare: its analysis hears a kick on every beat, and they're
      flagged.
-   - **The bass cleanup keeps the longest note per onset, then the lowest** (the trial kept the
-     lowest), so an octave note struck with a short low blip stays the octave. Odd 16ths that
-     recur in a chord's bars are flagged: B♭2 on 1a and B♭1 on 3e in the B♭ bars, A♭1 on 3e and
-     A♭2 on 2a in the A♭ bars.
+   - **The bass is drafted by MuScriptor** (the trial's §6 step 4, added after the first
+     draft): its bass notes on the BS-RoFormer stem within 19 semitones of the bar's lowest.
+     Hypnotic Tango's riff draft went from Basic Pitch's 30 notes to 21, the analysis's riff
+     note for note. Flagged: odd 16ths that recur in a chord's bars (MuScriptor: B♭1 on 1a in
+     the B♭ bars), the ones Basic Pitch hears recurring where MuScriptor doesn't, as dashed
+     outlines (B♭2 on 1a and B♭1 on 3e in the B♭ bars, A♭1 on 3e and A♭2 on 2a in the A♭ bars),
+     and each bar's lowest note, for its octave. Basic Pitch still drafts with `--fast`, keeping
+     the longest note per onset, then the lowest (the trial kept the lowest), so an octave note
+     struck with a short low blip stays the octave. The drum tasks' context bass is still Basic
+     Pitch's until they're redrafted.
    - **Castanets** still have no voice: the drum grid offers the kit's twelve. An unknown sound
      goes in the answer's comment for now.
 2. **Sound tuning.** The patches of the voices a task tunes become data with named parameters,

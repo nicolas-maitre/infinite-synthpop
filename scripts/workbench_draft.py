@@ -12,11 +12,16 @@ The pipeline is the transcription trial's (docs/references/transcription-trial.m
   flagged either way. Hats whose high band still rings 90 ms on are drafted open (or flagged as
   maybe open); bars where ADTOF hears next to nothing get their hits from the drum stem's high
   band. Claps, toms, crashes, percussion and fill bars are flagged.
-- bass: Basic Pitch on the BS-RoFormer bass stem, one note per onset (the longest, then the
-  lowest), under the config's top note. Odd 16ths that recur in the same place in the same chord's
-  bars are flagged: a sequencer echo, ghost notes, or an artefact, for the ear.
+- bass: MuScriptor (large) on the BS-RoFormer bass stem, its bass-labelled notes within 19
+  semitones of the bar's lowest (that drops bleed from the parts above). Flagged: odd 16ths that
+  recur in the same place in the same chord's bars (a sequencer echo, ghost notes, or an
+  artefact), the ones Basic Pitch hears recurring where MuScriptor doesn't, and each bar's lowest
+  note, whose octave the tools can get wrong.
+  With --fast, or when MuScriptor isn't installed, Basic Pitch drafts instead: one note per onset
+  (the longest, then the lowest), under the config's top note.
 
-ADTOF and Basic Pitch run only when their output is missing (or with --rerun). Everything written
+The tools run only when their output is missing (or with --rerun): ADTOF in seconds, Basic Pitch
+in seconds, MuScriptor in about 3 minutes. --only writes just the named tasks. Everything written
 stays in the gitignored inspiration/.
 """
 
@@ -62,6 +67,35 @@ def run_basic_pitch(audio, out):
                          frame_threshold=0.3, minimum_note_length=58.0, minimum_frequency=27.0,
                          maximum_frequency=400.0)
     midi.write(str(out))
+
+
+def run_muscriptor(audio, out):
+    """MuScriptor large, CFG 2, raw times (as the trial's inspiration/tools/trial-scripts/run_mus.py).
+    About 3 minutes for a stem on the M1 Pro."""
+    import torch
+    from muscriptor import TranscriptionModel
+    print(f"MuScriptor on {audio.name} (about 3 minutes) …", flush=True)
+    # Load on the CPU in fp16, then move: loading straight to MPS holds the fp32 weights and the
+    # fp32 model on the GPU at once (11 GB for large), which runs out of memory on 16 GB.
+    dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    model = TranscriptionModel.load_model(
+        "large", device="cpu", dtype=torch.float16 if dev.type == "mps" else torch.float32)
+    if dev.type == "mps":
+        model._model.to(dev)
+        for m in model._model.modules():
+            if hasattr(m, "device") and isinstance(getattr(m, "device"), (torch.device, str)):
+                m.device = dev
+        model._device = dev
+    events = model.transcribe(str(audio), cfg_coef=2.0)
+    out.write_bytes(model.events_to_midi_bytes(iter(list(events))))
+
+
+def have_muscriptor():
+    try:
+        import muscriptor  # noqa: F401
+        return True
+    except ImportError:
+        return False
 
 
 # ── The grid ────────────────────────────────────────────────────────────────────────────────────
@@ -248,10 +282,24 @@ def draft_drums(cfg, ins, grid, adtof_notes):
 
 # ── Bass ────────────────────────────────────────────────────────────────────────────────────────
 
-def draft_bass(cfg, grid, bp_notes):
-    bcfg = cfg["bass"]
-    top = bcfg.get("top", 50)
-    notes = sorted((n for n in bp_notes if n["pitch"] <= top), key=lambda n: n["start"])
+BASS_PROGRAMS = range(32, 40)  # General MIDI's basses: MuScriptor's "bass" label
+CEILING = 19  # semitones over the bar's lowest note (the trial's rule against bleed from above)
+
+
+def muscriptor_bass(notes, grid):
+    """MuScriptor's bass-labelled notes within CEILING semitones of their bar's lowest."""
+    notes = [n for n in notes if not n["drum"] and n["program"] in BASS_PROGRAMS]
+    bar_of = [(grid.place(n["start"]) or (None,))[0] for n in notes]
+    low = {}
+    for n, b in zip(notes, bar_of):
+        if b is not None:
+            low[b] = min(low.get(b, 999), n["pitch"])
+    return [n for n, b in zip(notes, bar_of) if b is not None and n["pitch"] - low[b] <= CEILING]
+
+
+def basic_pitch_bass(notes, top):
+    """Basic Pitch's notes under `top`, one per onset: the longest, then the lowest."""
+    notes = sorted((n for n in notes if n["pitch"] <= top), key=lambda n: n["start"])
     kept, i = [], 0
     while i < len(notes):
         j = i
@@ -262,30 +310,77 @@ def draft_bass(cfg, grid, bp_notes):
         # and a short harmonic blip (the trial kept the lowest).
         kept.append(max(group, key=lambda n: (round((n["end"] - n["start"]) / 0.06), -n["pitch"])))
         i = j + 1
-    bars = defaultdict(list)
-    for n in kept:
+    return kept
+
+
+def bass_bars(notes, grid):
+    """Notes on the grid by bar, a note struck twice on one 16th kept once (the longer)."""
+    bars = defaultdict(dict)
+    for n in notes:
         placed = grid.place(n["start"])
         if not placed:
             continue
         bar, step = placed
         dur = max(1, int(round((n["end"] - n["start"]) / grid.sixteenth(bar))))
-        bars[bar].append(dict(step=step, dur=dur, midi=n["pitch"], vel=0.85))
-    flags = []
-    # Odd 16ths recurring in the same place among the bars of one chord.
+        old = bars[bar].get((step, n["pitch"]))
+        if not old or old["dur"] < dur:
+            bars[bar][(step, n["pitch"])] = dict(step=step, dur=dur, midi=n["pitch"], vel=0.85)
+    return defaultdict(list, {b: sorted(v.values(), key=lambda n: (n["step"], n["midi"]))
+                              for b, v in bars.items()})
+
+
+def recurring(bcfg, bars):
+    """Odd 16ths struck short in the same place among the bars of one chord:
+    {(step, midi, bars of that chord): how many of them have it}."""
+    found = {}
     for block in bcfg.get("recurring", []):
         lo, hi = block["bars"]
         period = block.get("period", 2)
         for phase in range(period):
-            group = [b for b in range(lo, hi + 1) if (b - lo) % period == phase]
+            group = tuple(b for b in range(lo, hi + 1) if (b - lo) % period == phase)
             count = Counter((n["step"], n["midi"]) for b in group for n in bars[b]
                             if n["step"] % 2 == 1 and n["dur"] <= 1)
             for (step, midi), c in count.items():
                 if c >= max(3, block.get("share", 0.25) * len(group)):
-                    for b in group:
-                        flags.append(dict(bar=b, step=step, midi=midi, why=(
-                            f"{note_name(midi)} on {STEP_NAMES[step]}: a short extra 16th in "
-                            f"{c} of these {len(group)} bars. Real (a sequencer echo, ghost notes) "
-                            "or an artefact? Listen on the bass stem.")))
+                    found[(step, midi, group)] = c
+    return found
+
+
+def draft_bass(cfg, grid, notes, drafter, second=None):
+    """The bass by bar and its flags. `drafter` names the tool that heard `notes`; `second` is
+    (name, bars) of another tool's draft, whose recurring extra 16ths are flagged where the
+    draft hasn't got them."""
+    bcfg = cfg["bass"]
+    bars = bass_bars(notes, grid)
+    flags = []
+    mine = recurring(bcfg, bars)
+    for (step, midi, group), c in mine.items():
+        for b in group:
+            flags.append(dict(bar=b, step=step, midi=midi, why=(
+                f"{note_name(midi)} on {STEP_NAMES[step]}: a short extra 16th in {c} of these "
+                f"{len(group)} bars. Real (a sequencer echo, ghost notes) or an artefact? Listen on "
+                "the bass stem.")))
+    if second:
+        name, other = second
+        for (step, midi, group), c in recurring(bcfg, other).items():
+            if (step, midi, group) in mine:
+                continue
+            here = sum(any(n["step"] == step and n["midi"] == midi for n in bars[b]) for b in group)
+            for b in group:
+                flags.append(dict(bar=b, step=step, midi=midi, why=(
+                    f"{note_name(midi)} on {STEP_NAMES[step]}: {name} hears a short extra 16th "
+                    f"here in {c} of these {len(group)} bars, {drafter} in {here}. Real or an "
+                    "artefact of the stem? Listen on the bass stem.")))
+    # The octave of the lowest notes: the tools can hear a low note's 2nd harmonic louder than
+    # its fundamental (Self Control's iv chord: every tool heard B1 where the MIDI has B0).
+    for b, ns in bars.items():
+        if not ns:
+            continue
+        low = min(n["midi"] for n in ns)
+        first = min((n for n in ns if n["midi"] == low), key=lambda n: n["step"])
+        flags.append(dict(bar=b, step=first["step"], midi=low, why=(
+            f"{note_name(low)}, the bar's lowest note: this octave on the record, or "
+            f"{note_name(low - 12)}? Tools can take a low note's 2nd harmonic for the note.")))
     return bars, flags
 
 
@@ -309,7 +404,9 @@ def grid_hits(hits, bar):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("config")
-    ap.add_argument("--rerun", action="store_true", help="run ADTOF and Basic Pitch again")
+    ap.add_argument("--rerun", action="store_true", help="run the transcription tools again")
+    ap.add_argument("--fast", action="store_true", help="draft the bass with Basic Pitch, not MuScriptor")
+    ap.add_argument("--only", nargs="+", metavar="TASK", help="write only these tasks")
     args = ap.parse_args()
     cfg_path = Path(args.config).resolve()
     cfg = json.loads(cfg_path.read_text())
@@ -322,10 +419,20 @@ def main():
     if args.rerun or not adtof_mid.exists():
         adtof_mid.parent.mkdir(parents=True, exist_ok=True)
         run_adtof(mix, adtof_mid)
-    bp_mid = ins / cfg["bass"]["basicPitch"]
+    bcfg = cfg["bass"]
+    bp_mid = ins / bcfg["basicPitch"]
     if args.rerun or not bp_mid.exists():
         bp_mid.parent.mkdir(parents=True, exist_ok=True)
-        run_basic_pitch(ins / cfg["bass"]["stem"], bp_mid)
+        run_basic_pitch(ins / bcfg["stem"], bp_mid)
+    mus_mid = ins / bcfg["muscriptor"] if bcfg.get("muscriptor") else None
+    use_mus = mus_mid is not None and not args.fast
+    if use_mus and (args.rerun or not mus_mid.exists()):
+        if have_muscriptor():
+            mus_mid.parent.mkdir(parents=True, exist_ok=True)
+            run_muscriptor(ins / bcfg["stem"], mus_mid)
+        elif not mus_mid.exists():
+            print("MuScriptor isn't installed: Basic Pitch drafts the bass", flush=True)
+            use_mus = False
 
     adtof_notes = st.read_midi(str(adtof_mid))
     g = cfg["grid"]
@@ -340,7 +447,13 @@ def main():
             f"ADTOF's kicks on the mix (residual {resid * 1000:.1f} ms)"), indent=1))
 
     drum_hits, drum_flags = draft_drums(cfg, ins, grid, adtof_notes)
-    bass_bars, bass_flags = draft_bass(cfg, grid, st.read_midi(str(bp_mid)))
+    bp_bass = basic_pitch_bass(st.read_midi(str(bp_mid)), bcfg.get("top", 50))
+    if use_mus:
+        bass_by_bar, bass_flags = draft_bass(
+            cfg, grid, muscriptor_bass(st.read_midi(str(mus_mid)), grid), "MuScriptor",
+            second=("Basic Pitch", bass_bars(bp_bass, grid)))
+    else:
+        bass_by_bar, bass_flags = draft_bass(cfg, grid, bp_bass, "Basic Pitch")
 
     sources = cfg["sources"]
     for s in sources:
@@ -348,6 +461,8 @@ def main():
             sys.exit(f"missing source {s['path']}")
     (here / "tasks").mkdir(exist_ok=True)
     for t in cfg["tasks"]:
+        if args.only and t["id"] not in args.only:
+            continue
         first, count = t["firstBar"], t["bars"]
         in_task = lambda f: "bar" not in f or first <= f["bar"] < first + count  # noqa: E731
         base = dict(version=VERSION, id=t["id"], song=song, title=t["title"], note=t["note"],
@@ -367,9 +482,9 @@ def main():
             voices = [v for v in order if v in used or v in t.get("voices", [])]
             flags = [f for f in drum_flags if in_task(f)] + [dict(why=w) for w in cfg["drums"].get("notes", [])]
             task = dict(base, kind="drums", voices=voices, hits=hits, flags=flags,
-                        context=dict(notes=dict(bass=[sorted(bass_bars[b], key=lambda n: n["step"]) for b in bars])))
+                        context=dict(notes=dict(bass=[bass_by_bar[b] for b in bars])))
         else:
-            notes = [sorted(bass_bars[b], key=lambda n: n["step"]) for b in bars]
+            notes = [bass_by_bar[b] for b in bars]
             flags = [f for f in bass_flags if in_task(f)]
             task = dict(base, kind="notes", track=t.get("track", "bass"), range=t["range"],
                         notes=notes, flags=flags, context=dict(drums=[grid_hits(drum_hits, b) for b in bars]))
