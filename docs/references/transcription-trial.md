@@ -10,51 +10,56 @@ user's MIDI transcription, then checked them on the parts of My Mine's "Hypnotic
 user has already confirmed by ear.
 
 **Verdict.** Drums, the bass and the chords can be drafted automatically, well enough that the
-user corrects rather than writes them. The riff gets a fair draft when it has a stem of its own;
-the voice, comps, pads and backing parts only a sketch. The user listened to the full automatic
-draft of Self Control: "not super accurate, many off notes and extra notes … but better than
-nothing to start".
+user corrects rather than writes them. The bass now comes out mostly right note for note. The
+riff gets a good draft when it has a stem of its own, and the voice, comps and pads a usable
+sketch. The user listened to the first automatic draft of Self Control (before MuScriptor): "not
+super accurate, many off notes and extra notes … but better than nothing to start".
 
 - **Drums: ADTOF** on the full mix, plus one rule (drop a kick that lands with a snare). On Self
   Control it finds 97% of the MIDI's hits with 2% extras. It gets 70% of bars identical across
   every voice and 81% for the hats alone. It has no open-hat or clap class, and toms and cymbals
-  are weak.
-- **Bass: Basic Pitch on the BS-RoFormer bass stem**, cleaned to one note per onset. On Hypnotic
-  Tango it finds every note of the riff and the chorus walk at the right octave, plus extra 16ths.
-  On Self Control it can't hear the roots below about D1, and the repo's pYIN script fills those
-  in. Either way, under a quarter of the bars come out exactly right, so the bass stays a draft
-  to correct, mostly by deleting.
+  are weak. MuScriptor's drums come close (F 0.94) but get fewer bars right (46%).
+- **Bass: MuScriptor (large) on the BS-RoFormer bass stem**, keeping notes within 19 semitones of
+  the bar's lowest. On Self Control, 77% of bars come out identical (Basic Pitch with pYIN: 22%).
+  Nearly all its errors are on the iv chord, where it hears B1/B2 against the MIDI's B0/B1. With
+  that octave settled, 84% of bars are identical. On Hypnotic Tango it finds 332 of the 334 notes
+  with 33 extras, and 77% of bars are identical (Basic Pitch: under a quarter). It hears the low
+  roots Basic Pitch can't, so the pYIN fill-in is no longer needed.
 - **Chords: chroma of the separated "other" stem**, the analyses' existing method. It reads
   Hypnotic Tango's whole chorus right and errs only where the analysis already needed the ear (a
-  thin minor third). Notes from Basic Pitch or YourMT3+ don't do better.
-- **Riff: Basic Pitch on its own stem.** BS-RoFormer's guitar stem held Self Control's riff, and
-  Basic Pitch found 71% of its notes.
-- **Voice: YourMT3+ on the BS-RoFormer vocal stem.** It finds about half the guide melody's notes.
-  That's enough for the line's rhythm and register, but not its pitches.
-- **Comps, arpeggios, pads, backing vocals: sketches.** Basic Pitch on the "other" stem finds
-  15–50% of their notes, among as many extras.
+  thin minor third). Notes from Basic Pitch, YourMT3+ or MuScriptor don't do better overall.
+  MuScriptor's notes on the full mix tie it on roots and are a useful second opinion on the
+  riff's thin chords.
+- **Riff: MuScriptor on its own stem.** BS-RoFormer's guitar stem held Self Control's riff.
+  MuScriptor found 82% of its notes there, and Basic Pitch 71%.
+- **Voice: MuScriptor on the full mix, its "voice" notes.** They match 57% of the guide melody's
+  notes (F 0.60), against YourMT3+'s 55% (F 0.47) on the vocal stem. That's enough for the line's
+  rhythm and register, but not yet its pitches. On the vocal stem MuScriptor does worse (F 0.43).
+- **Comps, arpeggios, pads, backing vocals: sketches, but fuller ones.** MuScriptor on the full
+  mix finds 78% of the chorus comps' notes and 63% of the pad's, at 0.60 precision overall (Basic
+  Pitch on "other": 49–70% and 0.38). Its instrument labels split off the bass, the voice (lead
+  and backing together) and mostly the riff, but not comp from pad from arpeggio.
 - **Separation: BS-RoFormer (the 6-stem "SW" model) replaces Demucs** as the stems that the
   tools read. Basic Pitch found 64% of Self Control's bass on its bass stem against 28% on
   Demucs's, and ADTOF scored better on its drums too.
-- **YourMT3+ only for the voice** (the user's call after listening). On both records it hears
-  almost none of the bass, and it reads Self Control's drums as toms.
-- **MuScriptor**, the newest multi-instrument model, couldn't be tried: its weights need a
-  Hugging Face account that accepts its terms (§7).
+- **MuScriptor replaces Basic Pitch and YourMT3+ for every part drafted as notes** (§6).
+  Basic Pitch stays only as a fast fallback (seconds against minutes). YourMT3+ is dropped: on
+  both records it hears almost none of the bass, and it reads Self Control's drums as toms.
 
 How it was scored, the per-part numbers, and where the MIDI and the record disagree are in §2–§4.
 The draft pipeline the workbench should use is in §6.
 
 ## 1. What was tried
 
-| Tool                                                                                              | Job                                                       | Run on                                     | Result                          |
-| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------ | ------------------------------- |
-| [audio-separator](https://github.com/nomadkaraoke/python-audio-separator) with **BS-RoFormer-SW** | separation into bass, drums, guitar, piano, vocals, other | the single, the 7″                         | used                            |
-| [Basic Pitch](https://github.com/spotify/basic-pitch) 0.4.0                                       | notes, any instrument, polyphonic                         | each stem, the mix                         | used                            |
-| [ADTOF-pytorch](https://github.com/xavriley/ADTOF-pytorch)                                        | drums: kick, snare, toms, hats, cymbals                   | Demucs and BS-RoFormer drum stems, the mix | used                            |
-| [YourMT3+](https://huggingface.co/spaces/mimbres/YourMT3) (YPTF.MoE+Multi, noPS)                  | multi-instrument notes with instruments                   | the mix, each BS-RoFormer stem             | used                            |
-| The repo's hand method: `transcribe_bass.py`, `transcribe_drums.py`                               | pYIN bass on a beat grid; band-energy drums               | the Demucs stems                           | baseline                        |
-| [MuScriptor](https://github.com/muscriptor/muscriptor)                                            | multi-instrument notes                                    | —                                          | **skipped**: weights gated (§7) |
-| [Beat This!](https://github.com/CPJKU/beat_this)                                                  | beats and downbeats                                       | —                                          | **skipped**: not needed (§2.1)  |
+| Tool                                                                                              | Job                                                       | Run on                                     | Result                         |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------ | ------------------------------ |
+| [audio-separator](https://github.com/nomadkaraoke/python-audio-separator) with **BS-RoFormer-SW** | separation into bass, drums, guitar, piano, vocals, other | the single, the 7″                         | used                           |
+| [Basic Pitch](https://github.com/spotify/basic-pitch) 0.4.0                                       | notes, any instrument, polyphonic                         | each stem, the mix                         | used                           |
+| [ADTOF-pytorch](https://github.com/xavriley/ADTOF-pytorch)                                        | drums: kick, snare, toms, hats, cymbals                   | Demucs and BS-RoFormer drum stems, the mix | used                           |
+| [YourMT3+](https://huggingface.co/spaces/mimbres/YourMT3) (YPTF.MoE+Multi, noPS)                  | multi-instrument notes with instruments                   | the mix, each BS-RoFormer stem             | used                           |
+| The repo's hand method: `transcribe_bass.py`, `transcribe_drums.py`                               | pYIN bass on a beat grid; band-energy drums               | the Demucs stems                           | baseline                       |
+| [MuScriptor](https://github.com/muscriptor/muscriptor) 0.4.0, large (1.3B), CFG 2                 | multi-instrument notes with instruments, drums            | the mix, each BS-RoFormer stem             | used                           |
+| [Beat This!](https://github.com/CPJKU/beat_this)                                                  | beats and downbeats                                       | —                                          | **skipped**: not needed (§2.1) |
 
 ## 2. How it was scored
 
@@ -120,6 +125,8 @@ The draft pipeline the workbench should use is in §6.
 | ADTOF, BS-RoFormer drums, kick rule | 97%   | 3%    | 0.97     | 61%            | 200/211      | 235/249      | 1279/1297     | 6/16       |
 | YourMT3+, BS-RoFormer drums         | 29%   | —     | 0.39     | 0%             | 192/211 +211 | 55/249       | 268/1297      | +132 extra |
 | YourMT3+, full mix                  | 23%   | —     | 0.28     | 0%             | 179/211      | 37/249       | 190/1297      | +562 extra |
+| MuScriptor, full mix                | 91%   | 8%    | 0.92     | 29%            | 194/211 +81  | 230/249      | 1182/1297     | 6/16       |
+| MuScriptor, full mix, kick rule     | 91%   | 3%    | 0.94     | 46%            | 194/211      | 230/249      | 1182/1297     | 6/16       |
 
 "+n" is extra hits of that voice. The kick rule removes a kick within 30 ms of a snare.
 
@@ -137,6 +144,11 @@ The draft pipeline the workbench should use is in §6.
   crashes need the ear.
 - **The hand method** gets kicks and snares but only 3% of bars' hats.
 - **YourMT3+** reads the LinnDrum kit as toms.
+- **MuScriptor** hears the kit as a kit, and puts a kick under only a third of the snares. But it
+  misses one hat in eleven, so only 58% of bars have the hats right, against ADTOF's 81%. It does
+  write classes ADTOF lacks: 47 claps and 17 open hats, folded into snare and hats by the scorer
+  and not scored on their own. ADTOF stays the drum drafter, and MuScriptor's claps and open hats
+  could mark where to look.
 
 ### 3.2 Bass
 
@@ -150,6 +162,9 @@ The draft pipeline the workbench should use is in §6.
 | Basic Pitch, full mix (notes up to D3)                        | 154   | 126    | 57    | 415    | 420   | 0.20     | 0%             | 0%                  | 1%           |
 | YourMT3+, BS-RoFormer bass                                    | 122   | 71     | 50    | 509    | 86    | 0.23     | 1%             | 4%                  | 12%          |
 | YourMT3+, full mix                                            | 37    | 56     | 24    | 635    | 56    | 0.08     | 0%             | 0%                  | 1%           |
+| MuScriptor, full mix (its "bass" notes)                       | 623   | 89     | 6     | 34     | 224   | 0.74     | 58%            | 78%                 | 82%          |
+| MuScriptor, BS-RoFormer bass                                  | 652   | 79     | 6     | 15     | 50    | 0.85     | 68%            | 77%                 | 91%          |
+| **… notes within 19 semitones of the bar's lowest**           | 644   | 72     | 1     | 35     | 1     | **0.88** | **77%**        | 84%                 | 86%          |
 
 752 bass notes in the MIDI, bars 0–105.
 
@@ -169,6 +184,15 @@ The draft pipeline the workbench should use is in §6.
     few bars. The cleanup removes most.
 - **YourMT3+ doesn't know this is a bass.** Even on the isolated bass stem it labels the notes a
   piano and strings, and it misses four notes in five.
+- **MuScriptor hears the whole line**, the low roots included: C♯1 117/120, D1 36/36, E1 40/42,
+  and 96–100% of every pitch above. Nearly all its errors are the iv chord's: it hears B1 and B2 where
+  the MIDI writes B0 and B1 (2 of 40 B0s, none of 36 B1s, 35 extra B1s and 36 extra B2s). That is
+  the same octave question, now on both notes of the octave figure. With the B's an octave down,
+  86 of the 102 bars would be identical. Its extras are mostly notes an octave or two above the
+  line (bleed and harmonics on the stem). Keeping only notes within 19 semitones of the bar's
+  lowest removes them without touching the line, here and on Hypnotic Tango (§4.1).
+- On the full mix its "bass" label holds the bass (99% of the bass notes it finds), but with
+  more extras than on the stem.
 
 ### 3.3 The voice
 
@@ -176,12 +200,14 @@ The MIDI's guide melody (channel 3) is written an octave above the sung line: Ba
 match it at the same pitch class one octave down 33% of the time, against 2% at the written
 pitch. So the guide was scored an octave down.
 
-| Tool                             | Found | Pitch errors | Missed | Extra | F        | Onsets F |
-| -------------------------------- | ----- | ------------ | ------ | ----- | -------- | -------- |
-| Basic Pitch, Demucs vocals       | 142   | 49           | 250    | 200   | 0.34     | 0.46     |
-| Basic Pitch, BS-RoFormer vocals  | 151   | 58           | 228    | 176   | 0.36     | 0.52     |
-| **YourMT3+, BS-RoFormer vocals** | 244   | 93           | 107    | 249   | **0.47** | 0.65     |
-| YourMT3+, full mix (its voice)   | 226   | 79           | 138    | 245   | 0.45     | 0.61     |
+| Tool                                 | Found | Pitch errors | Missed | Extra | F        | Onsets F |
+| ------------------------------------ | ----- | ------------ | ------ | ----- | -------- | -------- |
+| Basic Pitch, Demucs vocals           | 142   | 49           | 250    | 200   | 0.34     | 0.46     |
+| Basic Pitch, BS-RoFormer vocals      | 151   | 58           | 228    | 176   | 0.36     | 0.52     |
+| YourMT3+, BS-RoFormer vocals         | 244   | 93           | 107    | 249   | 0.47     | 0.65     |
+| YourMT3+, full mix (its voice)       | 226   | 79           | 138    | 245   | 0.45     | 0.61     |
+| MuScriptor, BS-RoFormer vocals       | 238   | 84           | 122    | 336   | 0.43     | 0.58     |
+| **MuScriptor, full mix (its voice)** | 253   | 34           | 157    | 106   | **0.60** | **0.69** |
 
 444 notes in the guide. Bars come out identical in at most 14%.
 
@@ -189,7 +215,11 @@ pitch. So the guide was scored an octave down.
   transcription of the voice would still disagree with it. The numbers rank the tools rather than
   measure them. In the verse, the tools hear A♭ where the guide writes A, in several bars. That
   is a question for the ear.
-- YourMT3+ is the best of the tools at the voice, and the only part where the user wants it.
+- MuScriptor's "voice" notes on the full mix are the best draft: as many notes found as
+  YourMT3+, with far fewer extras and pitch errors. On the isolated vocal stem it writes half as
+  many notes again as the guide has (ornaments and slides as notes), so the mix is the input to
+  use. Its "voice" label also takes most of the backing "aahs" (§3.4), so the draft's voice
+  needs the backing parts filtered out by register or by section.
 
 ### 3.4 The other parts
 
@@ -197,25 +227,35 @@ Notes found at the exact pitch, plus at the wrong octave, of each part's notes i
 tools write one pool of notes, so precision per part has no meaning. The last row is all these
 parts together.
 
-| Part (MIDI channels)        | BP, Demucs other   | BP, BSR other      | BP, BSR guitar     | BP, BSR other + guitar + piano | YourMT3+, BSR other + guitar + piano | YourMT3+, mix      |
-| --------------------------- | ------------------ | ------------------ | ------------------ | ------------------------------ | ------------------------------------ | ------------------ |
-| Riff (5), 153 notes         | 44% + 7%           | 4% + 19%           | **71% + 3%**       | 59% + 6%                       | 5% + 3%                              | 26% + 7%           |
-| Arpeggios (12, 14), 512     | 32% + 1%           | 39% + 6%           | 24% + 1%           | **46% + 4%**                   | 19% + 1%                             | 26% + 2%           |
-| Chorus comps (11, 13), 2232 | 21% + 13%          | **49% + 21%**      | 7% + 4%            | 41% + 20%                      | 14% + 3%                             | 15% + 4%           |
-| Verse line (6, 10), 192     | 12% + 19%          | 23% + 12%          | 0%                 | 23% + 10%                      | 13% + 8%                             | 3% + 8%            |
-| Pad (2), 276                | 19% + 9%           | 36% + 17%          | 5% + 3%            | 33% + 16%                      | 18% + 8%                             | 13% + 6%           |
-| Backing "aahs" (4, 15), 353 | 6% + 10%           | 16% + 12%          | 3% + 7%            | 12% + 15%                      | 6% + 3%                              | 8% + 6%            |
-| Break chord (8), 26         | 19% + 12%          | 8%                 | 31% + 42%          | 27% + 27%                      | 15%                                  | 42% + 12%          |
-| **All, P / R / F**          | 0.32 / 0.20 / 0.25 | 0.38 / 0.38 / 0.38 | 0.54 / 0.10 / 0.17 | 0.39 / 0.36 / 0.37             | 0.44 / 0.13 / 0.20                   | 0.35 / 0.15 / 0.21 |
+| Part (MIDI channels)        | BP, Demucs other   | BP, BSR other      | BP, BSR guitar     | BP, BSR other + guitar + piano | YourMT3+, BSR other + guitar + piano | YourMT3+, mix      | MuS, BSR other + guitar + piano | MuS, BSR guitar    | MuS, mix               |
+| --------------------------- | ------------------ | ------------------ | ------------------ | ------------------------------ | ------------------------------------ | ------------------ | ------------------------------- | ------------------ | ---------------------- |
+| Riff (5), 153 notes         | 44% + 7%           | 4% + 19%           | 71% + 3%           | 59% + 6%                       | 5% + 3%                              | 26% + 7%           | 78% + 12%                       | **82% + 8%**       | 44% + 25%              |
+| Arpeggios (12, 14), 512     | 32% + 1%           | 39% + 6%           | 24% + 1%           | 46% + 4%                       | 19% + 1%                             | 26% + 2%           | **48% + 5%**                    | 17% + 1%           | 30% + 3%               |
+| Chorus comps (11, 13), 2232 | 21% + 13%          | 49% + 21%          | 7% + 4%            | 41% + 20%                      | 14% + 3%                             | 15% + 4%           | 66% + 16%                       | 34% + 6%           | **78% + 3%**           |
+| Verse line (6, 10), 192     | 12% + 19%          | 23% + 12%          | 0%                 | 23% + 10%                      | 13% + 8%                             | 3% + 8%            | 21% + 11%                       | 0% + 5%            | **26% + 17%**          |
+| Pad (2), 276                | 19% + 9%           | 36% + 17%          | 5% + 3%            | 33% + 16%                      | 18% + 8%                             | 13% + 6%           | 45% + 11%                       | 16% + 4%           | **63% + 18%**          |
+| Backing "aahs" (4, 15), 353 | 6% + 10%           | 16% + 12%          | 3% + 7%            | 12% + 15%                      | 6% + 3%                              | 8% + 6%            | 21% + 14%                       | 10% + 7%           | **31% + 7%**           |
+| Break chord (8), 26         | 19% + 12%          | 8%                 | 31% + 42%          | 27% + 27%                      | 15%                                  | 42% + 12%          | **65% + 15%**                   | 62% + 23%          | 46% + 27%              |
+| **All, P / R / F**          | 0.32 / 0.20 / 0.25 | 0.38 / 0.38 / 0.38 | 0.54 / 0.10 / 0.17 | 0.39 / 0.36 / 0.37             | 0.44 / 0.13 / 0.20                   | 0.35 / 0.15 / 0.21 | 0.44 / 0.53 / 0.48              | 0.76 / 0.27 / 0.40 | **0.60 / 0.59 / 0.59** |
 
-- **BS-RoFormer's guitar stem holds the riff** (71% of its notes, and the break's power chord),
-  so a single-line guitar or synth part with its own stem drafts well. Its "piano" stem was
-  silent: the electric piano went into "other".
-- **Chord parts come out as a cloud.** Half of the comps' notes are there, plus as many extra, at
-  the wrong octave or from the pad and the voice's bleed. Separating comp from pad from arpeggio
-  isn't something these tools do. For chord parts, the useful draft is the chord and its rhythm,
-  with a voicing for the user to fix, not the notes (§4.2).
-- **The verse line and the backing vocals** are mostly missed.
+"MuS" is MuScriptor large. Its mix column leaves out the notes it labels bass or voice.
+
+- **BS-RoFormer's guitar stem holds the riff** (and the break's power chord), so a single-line
+  guitar or synth part with its own stem drafts well: MuScriptor finds 82% of the riff there,
+  Basic Pitch 71%. Its "piano" stem was silent: the electric piano went into "other".
+- **MuScriptor reads the chord parts best from the full mix**, not from the stems: 78% of the
+  comps' notes and 63% of the pad's, with 0.60 precision over all these parts. That's against
+  about half the comps' notes, among as many extras, for Basic Pitch on the "other" stem.
+  It still leaves a quarter to a half of each part unfound, and a third of its notes are wrong.
+- **Its instrument labels don't split the pool into parts.** Of the notes it finds, the bass is
+  99% under "bass", and the riff 62% under "distorted guitar". The guide melody is 60% under
+  "voice", and so are the backing "aahs" (48%). But the comps (52%), the arpeggios (73%) and
+  much of the pad (30%) are all under "clean guitar". The pad's own label, "synth pad", holds
+  only a third of the pad, and the verse line is split between "synth pad" and "organ". So the
+  labels separate the bass, the voices and a distorted riff, but not comp from pad from
+  arpeggio. For chord parts, the useful draft is still the chord and its rhythm, with a voicing
+  for the user to fix (§4.2).
+- **The verse line and the backing vocals** are still mostly missed (a quarter to a third).
 
 ## 4. Hypnotic Tango
 
@@ -225,14 +265,17 @@ bar through the whole record (210 half bars, bars −8 to 96).
 
 ### 4.1 Bass
 
-| Tool                            | Found   | Octave | Missed | Extra | F    | Identical bars: riff | Identical bars: chorus |
-| ------------------------------- | ------- | ------ | ------ | ----- | ---- | -------------------- | ---------------------- |
-| Hand method (pYIN), Demucs bass | 264     | 1      | 69     | 82    | 0.78 | 4%                   | 41%                    |
-| Basic Pitch, Demucs bass        | 317     | 0      | 17     | 149   | 0.79 | 0%                   | 27%                    |
-| Basic Pitch, BS-RoFormer bass   | **334** | 0      | **0**  | 189   | 0.78 | 0%                   | 12%                    |
-| … one note per onset            | 330     | 4      | 0      | 165   | 0.79 | 0%                   | 24%                    |
-| … plus the hand method's notes  | 331     | 3      | 0      | 304   | 0.68 | 0%                   | 20%                    |
-| YourMT3+, BS-RoFormer bass      | 78      | 3      | 253    | 53    | 0.33 | 0%                   | 0%                     |
+| Tool                                          | Found   | Octave | Missed | Extra | F        | Identical bars: riff | Identical bars: chorus |
+| --------------------------------------------- | ------- | ------ | ------ | ----- | -------- | -------------------- | ---------------------- |
+| Hand method (pYIN), Demucs bass               | 264     | 1      | 69     | 82    | 0.78     | 4%                   | 41%                    |
+| Basic Pitch, Demucs bass                      | 317     | 0      | 17     | 149   | 0.79     | 0%                   | 27%                    |
+| Basic Pitch, BS-RoFormer bass                 | **334** | 0      | **0**  | 189   | 0.78     | 0%                   | 12%                    |
+| … one note per onset                          | 330     | 4      | 0      | 165   | 0.79     | 0%                   | 24%                    |
+| … plus the hand method's notes                | 331     | 3      | 0      | 304   | 0.68     | 0%                   | 20%                    |
+| YourMT3+, BS-RoFormer bass                    | 78      | 3      | 253    | 53    | 0.33     | 0%                   | 0%                     |
+| MuScriptor, full mix (its bass)               | 309     | 10     | 15     | 32    | 0.90     | 46%                  | 68%                    |
+| MuScriptor, BS-RoFormer bass                  | 332     | 0      | 1      | 81    | 0.89     | 0%                   | 71%                    |
+| **… within 19 semitones of the bar's lowest** | 332     | 0      | 1      | 33    | **0.95** | **88%**              | **71%**                |
 
 - **Basic Pitch finds every note of the riff and the walk**, at the right octave. This bass sits
   half an octave higher than Self Control's (A♭1 up), above Basic Pitch's blind spot. So the
@@ -246,6 +289,15 @@ bar through the whole record (210 half bars, bars −8 to 96).
   two tools agreeing, it is more likely something on the record: a sequencer echo or ghost notes
   under the main figure. A question for the user's ear on the bass stem, not a tool error.
 - **YourMT3+** misses three notes in four, as on Self Control.
+- **MuScriptor finds all but one of the notes with a third of Basic Pitch's extras**, and with
+  the same ceiling rule as on Self Control (§3.2) 88% of riff bars and 71% of chorus bars come
+  out identical. The extras the rule removes are B♭3 and A♭3 on the "&"s of the riff, the riff
+  synth two octaves up bleeding into the bass stem. What's left in the chorus is a doubled note
+  here and there.
+- **It mostly doesn't hear the riff's disputed 16ths.** On the stem it plays B♭2 on 1a in 2 of
+  the 12 B♭ bars and B♭1 on 3e in 1, where Basic Pitch and the hand method hear them in most
+  bars. So two tools against the best one: still a question for the ear, now leaning towards an
+  artefact of the stem (the held note's attack or smear) rather than notes on the record.
 
 ### 4.2 Chords
 
@@ -254,15 +306,18 @@ on all 12 roots. "Root" counts the right root, "+ mode" also the right major or 
 7ths" the exact chord. The truth's G♭ counts as right as G♭ or G♭maj7 (§3.2 of the analysis left
 it open).
 
-| Read from                                               | Root     | + mode   | With 7ths |
-| ------------------------------------------------------- | -------- | -------- | --------- |
-| **Chroma of the Demucs "other" stem** (the hand method) | **0.86** | **0.71** | 0.30      |
-| Chroma of BS-RoFormer's other + guitar + piano          | 0.84     | 0.70     | **0.43**  |
-| Chroma of the full mix                                  | 0.60     | 0.47     | 0.18      |
-| Basic Pitch notes, Demucs "other"                       | 0.79     | 0.67     | 0.40      |
-| Basic Pitch notes, BS-RoFormer other + bass             | 0.80     | 0.69     | 0.39      |
-| YourMT3+ notes, BS-RoFormer other                       | 0.52     | 0.45     | 0.27      |
-| YourMT3+ notes, full mix                                | 0.50     | 0.37     | 0.24      |
+| Read from                                                   | Root     | + mode   | With 7ths |
+| ----------------------------------------------------------- | -------- | -------- | --------- |
+| **Chroma of the Demucs "other" stem** (the hand method)     | **0.86** | **0.71** | 0.30      |
+| Chroma of BS-RoFormer's other + guitar + piano              | 0.84     | 0.70     | **0.43**  |
+| Chroma of the full mix                                      | 0.60     | 0.47     | 0.18      |
+| Basic Pitch notes, Demucs "other"                           | 0.79     | 0.67     | 0.40      |
+| Basic Pitch notes, BS-RoFormer other + bass                 | 0.80     | 0.69     | 0.39      |
+| YourMT3+ notes, BS-RoFormer other                           | 0.52     | 0.45     | 0.27      |
+| YourMT3+ notes, full mix                                    | 0.50     | 0.37     | 0.24      |
+| MuScriptor notes, full mix (no voice, no drums)             | **0.88** | **0.71** | 0.42      |
+| MuScriptor notes, BS-RoFormer other + guitar + piano        | 0.77     | 0.65     | 0.36      |
+| MuScriptor notes, BS-RoFormer other + guitar + piano + bass | 0.80     | 0.68     | 0.40      |
 
 - **The chorus is solved.** Every chroma reading gets E♭, F7, Gm7 and Dm7 right in all 81 half
   bars, the root and the mode, and mostly the seventh.
@@ -270,8 +325,13 @@ it open).
   (B♭ and F, the D♭ faint), and comes out as B♭ major or B♭7 in about two half bars in three. The
   user confirmed it minor by ear (check 4 of the analysis). The A♭ bars, with B♭ and F held over,
   come out as A♭maj7 or B♭7 a third of the time.
-- **Notes don't beat chroma for chords.** A transcription to notes and back to chords loses
-  ground to reading the stem's chroma directly. YourMT3+'s notes are no better.
+- **Notes don't beat chroma for chords overall.** A transcription to notes and back to chords
+  loses ground to reading the stem's chroma directly. YourMT3+'s notes are no better.
+  MuScriptor's notes on the full mix tie the chroma (root and mode right in 149 of 210 half bars,
+  against 150), but they err in other places. They miss 5 of the chorus's 82 half bars, which
+  the chroma gets all right. They get 32 of the riff's 64 right against the chroma's 26, since
+  the riff's thin chords are where the two readings differ most. So they are a second opinion
+  where the chroma's third is weak, not a replacement.
 - So for chords the existing method stands: chroma of the separated "other" stem, per half bar,
   with Demucs or BS-RoFormer about equal. The draft should flag the half bars where the third is
   weak, for the user to choose major or minor.
@@ -295,8 +355,11 @@ stay local in `inspiration/stems/self-control/transcriptions/renders/`.
 | 4    | YourMT3+ alone on the full mix                                                                                           |
 | 5–8  | each BS-RoFormer stem left, its draft right (drums, bass, voice, riff), bars 4–47                                        |
 | 9    | the drum stem below 110 Hz, verse 1 (the kick question, §3.1)                                                            |
+| 10   | the draft with MuScriptor's parts: ADTOF drums, its bass, riff, voice and the rest from §6, the same synth as clip 1     |
+| 11   | the BS-RoFormer bass stem left, MuScriptor's bass right, bars 4–47 (compare clip 6)                                      |
 
-The user's answers:
+Clips 10 and 11 were rendered after the MuScriptor trial and haven't been heard yet. The user's
+answers on clips 1–9:
 
 - **The draft:** "not super accurate, many off notes and extra notes and inaccurate notes etc, but
   better than nothing to start yeah".
@@ -319,25 +382,36 @@ the user should check first.
    (ADTOF has one hat class), claps (folded into the snare), toms, crashes, percussion such as
    castanets or tambourine (no class at all), and every fill bar. Self Control's draft was 70%
    bars right before any correction.
-4. **Bass note-roll tasks: Basic Pitch on the BS-RoFormer bass stem**, one note per onset (the
-   lowest), notes under D3 only. Where the line goes below about D1 (Self Control), add the hand
-   method's pYIN notes where Basic Pitch has none, and flag the octave of the lowest notes. Flag
-   extra 16ths that recur in the same place every bar: they may be real (Hypnotic Tango's riff)
-   or an artefact, and only the ear can tell.
+4. **Bass note-roll tasks: MuScriptor (large) on the BS-RoFormer bass stem**, its "bass" notes,
+   keeping only notes within 19 semitones of the bar's lowest (that drops bleed from the parts
+   above without touching the line). 77% of bars came out identical on both records. Flag the
+   octave of the lowest notes (Self Control's iv chord). Flag extra 16ths that recur in the same
+   place every bar: they may be real or an artefact, and only the ear can tell. Fallback, if
+   MuScriptor isn't installed or the song needs a draft in seconds: Basic Pitch on the same stem,
+   one note per onset (the lowest), under D3, plus the hand method's pYIN notes where Basic Pitch
+   has none below about D1.
 5. **Chord tasks: chroma of the separated "other" stem per half bar**, as the analyses already
-   do; flag half bars with a weak third. Voicings and the comp's rhythm come from Basic Pitch on
-   the "other" stem only as a hint: half the notes, as many extras.
-6. **A synth riff or guitar line with a stem of its own: Basic Pitch on that stem**
-   (BS-RoFormer's guitar stem held Self Control's riff, 71%). Without its own stem, the line is
-   mixed into "other" and the draft is a sketch.
-7. **The voice's rhythm and register: YourMT3+ on the BS-RoFormer vocal stem** (about half the
-   notes). Its pitches need the ear.
-8. **Pads, arpeggios, counter-lines and backing vocals:** Basic Pitch on "other" finds 15–45% of
-   their notes. Draft them only to show where they play and in which register, and expect the user
-   to rewrite them. This is where a better multi-instrument model would help most (MuScriptor,
-   §7).
+   do; flag half bars with a weak third, and those where MuScriptor's notes on the full mix
+   (step 8) name another chord. Voicings and the comp's rhythm come from those notes as a hint:
+   about three quarters of the comps' notes, a third of them wrong.
+6. **A synth riff or guitar line with a stem of its own: MuScriptor on that stem**
+   (BS-RoFormer's guitar stem held Self Control's riff: 82%, Basic Pitch 71%). Without its own
+   stem, the line is mixed into the rest; MuScriptor on the full mix may still label it (a
+   distorted guitar did), but the draft is a sketch.
+7. **The voice's rhythm and register: MuScriptor on the full mix, its "voice" notes** (57% of
+   the guide's notes, F 0.60, against YourMT3+'s F 0.47 on the vocal stem). Leave out the backing
+   vocals, which share the label, by register or section. Its pitches need the ear.
+8. **Pads, arpeggios, counter-lines and backing vocals: MuScriptor on the full mix**, the notes
+   it doesn't label bass or voice: 78% of Self Control's comps, 63% of its pad, 30% of its
+   arpeggios, 31% of the backing "aahs", among a third wrong notes. The labels don't say which
+   part a note belongs to, so the task shows the pool in the part's register and bars, and the
+   user keeps, moves or deletes. The draft is still to be rewritten, from a fuller start.
 9. **Patches and levels** stay as the workbench plan has them: from the stems' spectra and the
    user's ear. No tool here says anything about sound.
+
+**Running it:** MuScriptor large takes 2–3 minutes for a stem and 10–15 for the full mix on the
+M1 Pro (§7). It runs once per song, in the background, on the mix and the bass and guitar
+stems: about 20 minutes. The vocal stem isn't needed (step 7 reads the mix).
 
 **Order of tasks for a new song:** drums and bass first (cheapest to correct, and they fix the
 grid and the form), then chords, then the riff, then the voice's rhythm, then the rest. The
@@ -349,11 +423,13 @@ Everything is local analysis. Nothing here ships with the app or enters the repo
 report and the scorer.
 
 - **Where:** a separate venv, `inspiration/tools/amt-venv` (Python 3.11, made with `uv`), the
-  separation model in `inspiration/tools/models/`, and the two tools that aren't on PyPI in
+  separation model in `inspiration/tools/models/`, and the three tools that aren't on PyPI in
   `inspiration/tools/src/`. The pinned analysis venv `.venv/` wasn't touched.
-- **Disk:** 2.4 GB in all. The venv is 1.2 GB (PyTorch 2.15 and the rest). BS-Roformer-SW is
+- **Disk:** 7.6 GB in all. The venv is 1.2 GB (PyTorch 2.15 and the rest). BS-Roformer-SW is
   700 MB, from audio-separator's own GitHub release. YourMT3+ is 560 MB (one checkpoint) plus
   1.4 MB of code, from its Hugging Face Space. ADTOF-pytorch is 15 MB with its weights.
+  MuScriptor's code is 6.7 MB in `inspiration/tools/src/muscriptor`; its large weights (5.1 GB)
+  are in the Hugging Face cache (`~/.cache/huggingface/hub`), where `load_model` puts them.
 - **Installs:**
   - `uv pip install audio-separator onnxruntime torch torchaudio librosa mido pretty_midi basic-pitch "setuptools<81"`.
     Basic Pitch 0.4.0 pins an old `resampy` that imports `pkg_resources`, which setuptools 81
@@ -363,22 +439,35 @@ report and the scorer.
     `mc13_256_g4_all_v7_mt3f_sqr_rms_moe_wf4_n8k2_silu_rope_rp_b36_nops/last.ckpt` checkpoint,
     plus `lightning einops transformers==4.45.1 deprecated`. It imports `wandb` for training
     logs only, so the runner stubs that module instead of installing it.
+  - MuScriptor: `git clone https://github.com/muscriptor/muscriptor`, then
+    `uv pip install --no-deps -e ./muscriptor`. Its core needs only `torch`, `einops`, `mido`,
+    `safetensors`, `soundfile` and `huggingface_hub`, all already in the venv. The CLI's and web server's extras
+    (`typer fastapi uvicorn beat-this`) weren't installed; the runner calls the Python API. The
+    weights download on first use once the Hugging Face account has accepted the gate (below).
+  - **MuScriptor on 16 GB:** `load_model("large")` on MPS runs out of GPU memory, because it
+    loads the fp32 weights onto the GPU next to the fp32 model (about 11 GB). The runner loads on
+    the CPU in fp16 and then moves the model to MPS (and the conditioners' `device`). It then
+    uses about 3 GB. Medium (1.2 GB) wasn't needed.
+  - MuScriptor runs with CFG 2 (the paper's setting; it doubles the batch). Its raw note times
+    lag Self Control's MIDI by about 18 ms on the bass and comps. Taking that out scored no better
+    at ±50 ms, so the scores use the raw times.
 - **Speed (M1 Pro):** BS-RoFormer-SW, 4 minutes a song on the GPU (MPS). Basic Pitch, 3–5 s a
   stem. ADTOF, 11 s a song on the CPU. YourMT3+, 30–75 s a stem on MPS, 7.5 minutes for the mix
-  on the CPU.
+  on the CPU. MuScriptor large on MPS, CFG 2: 2.5–3 minutes for the bass, guitar or vocal stem,
+  6–8 minutes for "other", 10–15 minutes for a full mix (Self Control's 4:07 mix took 14 minutes,
+  about 3.5× real time). It loads in 15 s.
 - **Licenses:**
   - audio-separator: MIT. The BS-Roformer-SW weights: CC BY-NC-SA 4.0 (non-commercial).
   - Basic Pitch: Apache-2.0.
   - ADTOF: the original's models are CC BY-NC-SA 4.0 (non-commercial). The PyTorch port ships
     converted weights and states no license of its own.
   - YourMT3+: GPL-3.0 code; the Space states no separate license for the checkpoint.
-  - MuScriptor: MIT code, CC BY-NC 4.0 weights.
+  - MuScriptor: MIT code, CC BY-NC 4.0 weights (Mirelo and Kyutai). The gate's terms add that
+    transcribing music without having the necessary rights to it is prohibited, and that the
+    output comes with no warranty. The user accepted them on their Hugging Face account. The
+    records here aren't ours: whether private, local analysis is covered is the user's judgement,
+    noted here so it isn't lost.
 
   All are fine for local analysis. None could ship in the app, which needs none of them.
 
-- **MuScriptor was skipped.** Its weights on Hugging Face are gated: downloading them needs a
-  Hugging Face account that accepts the authors' terms and shares contact details. That is a step
-  for the user, not a download from the project's repo. Its paper reports a much higher
-  multi-instrument score than YourMT3+, so it is the one tool worth a second trial. It would only
-  matter for the parts that drafted worst here (comps, pads, backing vocals).
 - **Beat This!** wasn't installed. ADTOF's kicks and snares gave the grid (§2.1).

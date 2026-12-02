@@ -41,11 +41,12 @@ that the normal path: Claude drafts, the user corrects the draft directly agains
 
 **Which tools draft the tasks** was tried on Self Control and Hypnotic Tango in
 [`transcription-trial.md`](../references/transcription-trial.md). In short: BS-RoFormer stems;
-ADTOF for the drum grid; Basic Pitch for the bass and a riff with its own stem; stem chroma for
-the chords; YourMT3+ for the voice's rhythm and register; the other parts only as sketches. Its §6
-is the draft pipeline. Two findings change the task files: the grid must be **per-bar times**
-(records are edited together, ±18 ms between sections), and **in mix time**, since the Demucs
-stems run 25 ms late (MP3 encoder delay).
+ADTOF for the drum grid; MuScriptor for the bass and a riff with its own stem (77% of bass bars
+right as drafted); stem chroma for the chords; MuScriptor on the full mix for the voice's rhythm
+and register and as a sketch of the other parts. Its §6 is the draft pipeline. Two findings
+change the task files: the grid must be **per-bar times** (records are edited together, ±18 ms
+between sections), and **in mix time**, since the Demucs stems run 25 ms late (MP3 encoder
+delay).
 
 A side effect worth having: the transcription played through our instruments, against the
 record, isolates the **sound**. The notes are right by construction, so what still differs is the
