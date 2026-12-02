@@ -81,7 +81,9 @@ aside h3 {
 .task .slug {
   display: block;
   padding-left: 3.2rem;
-  font: 0.72rem ui-monospace, monospace;
+  font:
+    0.72rem ui-monospace,
+    monospace;
   color: var(--dim);
 }
 
