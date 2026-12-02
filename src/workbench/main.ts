@@ -85,6 +85,10 @@ async function loadList(): Promise<void> {
       a.className = `task${t.savedAt ? " saved" : ""}${open?.task.id === t.id ? " current" : ""}`;
       a.innerHTML = `<span class="kind">${t.kind === "drums" ? "drums" : "notes"}</span>`;
       a.append(document.createTextNode(t.title));
+      const slug = document.createElement("span");
+      slug.className = "slug";
+      slug.textContent = t.id;
+      a.append(slug);
       if (t.savedAt) a.title = `Answer saved ${new Date(t.savedAt).toLocaleString()}`;
       list.append(a);
     }
@@ -211,7 +215,7 @@ function render(o: Open, answer: WorkbenchAnswer | null): void {
   $<HTMLElement>("title").textContent = task.title;
   const last = task.firstBar + task.bars - 1;
   $<HTMLElement>("meta").textContent =
-    `${task.song} · bars ${task.firstBar} to ${last} · ${o.player.bpm().toFixed(2)} BPM ` +
+    `${task.id} · ${task.song} · bars ${task.firstBar} to ${last} · ${o.player.bpm().toFixed(2)} BPM ` +
     `(per-bar grid in mix time, bar ${task.firstBar} at ${(task.barStarts[0] ?? 0).toFixed(3)} s)`;
   $<HTMLElement>("note").textContent = task.note;
   $<HTMLTextAreaElement>("comment").value = answer?.comment ?? "";

@@ -78,6 +78,13 @@ aside h3 {
   color: var(--dim);
 }
 
+.task .slug {
+  display: block;
+  padding-left: 3.2rem;
+  font: 0.72rem ui-monospace, monospace;
+  color: var(--dim);
+}
+
 .task.saved::after {
   content: " ✓";
   color: #3dffb0;
