@@ -1,6 +1,7 @@
 /**
  * Italo's harmonic analysis (docs/plans/theory-chords.md §4): why The Night's, Get Closer's,
- * Faces' and Self Control's progressions work, as traits that blend over the four references.
+ * Faces', Self Control's and Hypnotic Tango's progressions work, as traits that blend over the five
+ * references (Hypnotic Tango's from my-mine-hypnotic-tango.md §3, weighted by it alone).
  * Written from docs/italo/the-night.md §3–§4 and §9, get-closer.md §2 and §4, faces.md §2.3 and
  * §4, branigan-self-control.md §3, the plans italo-genre.md and euro-disco-genre.md, and the
  * comments on ITALO_BANK (genres.ts). The measured loops stay in the bank; harmony.test.ts checks
@@ -23,6 +24,7 @@ const TN = "the-night";
 const GC = "get-closer";
 const FC = "faces";
 const SC = "self-control";
+const HT = "hypnotic-tango";
 
 // ── Minor: the four records ──────────────────────────────────────────────────────────────────
 
@@ -278,6 +280,27 @@ const MINOR_SCHEMAS: Schema[] = [
     ],
   },
   {
+    name: "Hypnotic Tango's riff",
+    source:
+      "my-mine-hypnotic-tango.md §3.2: B♭m │ A♭, i–♭VII, under the intro, the verses and the " +
+      "interludes",
+    weight: { verse: { by: { [HT]: 1.2 } }, chorus: {} },
+    bars: [fixed("i"), [o("VII", { base: 1 }), o("VI", { base: 0.1 })]],
+  },
+  {
+    name: "Hypnotic Tango's chorus",
+    source:
+      "my-mine-hypnotic-tango.md §3.1–§3.2: the parallel major, E♭–F7 │ Gm7 │ E♭–F7 │ Dm7, IV–V7 " +
+      "│ vi7 │ IV–V7 │ iii7, climbing to V7 and stepping aside, never reaching I",
+    weight: { verse: {}, chorus: { by: { [HT]: 1.4 } } },
+    bars: [
+      [o(["IV", "V7"], { base: 1 }), o(["IV", "V"], { base: 0.3 })],
+      [o("vi7", { base: 1 }), o("vi", { base: 0.3 })],
+      [o(["IV", "V7"], { base: 1 }), o(["IV", "V"], { base: 0.3 })],
+      [o("iii7", { base: 1 }), o("iii", { base: 0.3 }), o("vi7", { base: 0.2 })],
+    ],
+  },
+  {
     name: "Aeolian climb",
     source:
       "genres.ts 'aeolian loop', 'i–VII–VI–VII' and 'relative-major lift': the genre-wide loops " +
@@ -340,6 +363,17 @@ const MINOR_SECTIONS: SectionTraits = {
       { base: 0.1, by: { [SC]: 1.2 } },
       "branigan-self-control.md §3.3: the breaks on F♯m │ C♯m",
       [fixed("i"), [o("v", { base: 1 }), o("v7", { base: 0.2 })]],
+    ),
+    shape(
+      "Hypnotic Tango's hook",
+      { by: { [HT]: 1.2 } },
+      "my-mine-hypnotic-tango.md §3.2: B♭m │ A♭ │ B♭m–G♭ │ A♭, the ♭VI arriving mid-bar",
+      [
+        fixed("i"),
+        [o("VII", { base: 1 })],
+        [o(["i", "VI"], { base: 1 }), o("VI", { base: 0.3 })],
+        [o("VII", { base: 1 })],
+      ],
     ),
     shape("Aeolian", { base: 0.2 }, "genres.ts 'i–VII–VI–VII'", [
       fixed("i"),
@@ -827,6 +861,7 @@ export const ITALO_HARMONY: HarmonyAnalysis = {
         ],
       },
       [SC]: { interlude: [["i"], ["v"]] },
+      [HT]: { interlude: [["i"], ["VII"], ["i", "VI"], ["VII"]] },
     },
   },
   // Self Control's verse is its chorus's loop (genres.ts: the form's `verseOnLoop`, by SC).

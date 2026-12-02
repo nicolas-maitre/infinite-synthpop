@@ -3253,6 +3253,118 @@ exports[`output snapshot > heaven-can-wait 1`] = `
 }
 `;
 
+exports[`output snapshot > hypnotic-tango 1`] = `
+{
+  "bars": "893e17dbef19c690216085",
+  "bassStyle": "tango",
+  "bpm": 119.4,
+  "key": {
+    "mode": "minor",
+    "tonic": 10,
+  },
+  "kit": "dmx",
+  "melodies": "3e95d914396db7bc21037",
+  "motifs": "5586b8e5b963ae3a1939",
+  "progressions": {
+    "bridge": [
+      [
+        "iv",
+      ],
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+      [
+        "i",
+      ],
+    ],
+    "chorus": [
+      [
+        "IV",
+        "V7",
+      ],
+      [
+        "vi7",
+      ],
+      [
+        "IV",
+        "V7",
+      ],
+      [
+        "iii7",
+      ],
+    ],
+    "interlude": [
+      [
+        "i",
+      ],
+      [
+        "VII",
+      ],
+      [
+        "i",
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+    ],
+    "lift": [
+      [
+        "I",
+      ],
+      [
+        "IV",
+      ],
+      [
+        "I",
+      ],
+      [
+        "V",
+      ],
+    ],
+    "turnaround": [
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+    ],
+    "verse": [
+      [
+        "i",
+      ],
+      [
+        "VII",
+      ],
+    ],
+  },
+  "sections": [
+    "intro|Intro · riff|8|10minor|fill=false|i VII|drums=off,bass,riff",
+    "intro|Intro · kick and castanets|8|10minor|fill=true|i VII|drums=kick,bass,riff,castanets",
+    "verse|Verse 1|8|10minor|fill=true|i VII|drums=full,bass,riff,lead=verse",
+    "chorus|Chorus 1|8|10minor|fill=true|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,counter",
+    "interlude|Hook · held chords|4|10minor|fill=false|i VII i-VI VII|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|10minor|fill=true|i VII i-VI VII|drums=tango,bass,riff,leadSynth,castanets",
+    "verse|Verse 2|8|10minor|fill=true|i VII|drums=full,bass,riff,lead=verse",
+    "chorus|Chorus 2|16|10minor|fill=true|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,counter",
+    "interlude|Hook · held chords|4|10minor|fill=false|i VII i-VI VII|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|10minor|fill=false|i VII i-VI VII|drums=tango,bass,riff,leadSynth,castanets",
+    "interlude|Hook · held chords|4|10minor|fill=false|i VII i-VI VII|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|10minor|fill=false|i VII i-VI VII|drums=tango,bass,riff,leadSynth,castanets",
+    "interlude|Hook · title chant|8|10minor|fill=false|i VII i-VI VII|drums=full,bass,pad,riff,lead=verse,titleLine",
+    "interlude|Chorus · instrumental|8|10minor|fill=false|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,counter",
+    "outro|Outro · chorus to fade|16|10minor|fill=false|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,counter",
+  ],
+  "style": 0.5,
+  "title": "Hypnotic Tango",
+  "totalBars": 112,
+}
+`;
+
 exports[`output snapshot > innocent-love 1`] = `
 {
   "bars": "1c4c8aecd6d9ccd6336768",
@@ -3445,6 +3557,129 @@ exports[`output snapshot > innocent-love 1`] = `
 }
 `;
 
+exports[`output snapshot > italo seed 1 weights 0.2/0.2/0.2/0.2/0.2 1`] = `
+{
+  "bars": "eb97079b537c1d54428927",
+  "bassStyle": "night",
+  "bpm": 112.5,
+  "key": {
+    "mode": "minor",
+    "tonic": 2,
+  },
+  "kit": "dmx",
+  "melodies": "be8edc731f9ae97c19311",
+  "motifs": "285d708bea978df31819",
+  "progressions": {
+    "bridge": [
+      [
+        "iv",
+      ],
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+      [
+        "i",
+      ],
+    ],
+    "chorus": [
+      [
+        "III",
+      ],
+      [
+        "VII",
+      ],
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+    ],
+    "interlude": [
+      [
+        "i",
+      ],
+      [
+        "VII",
+      ],
+      [
+        "i",
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+    ],
+    "lift": [
+      [
+        "I",
+      ],
+      [
+        "IV",
+      ],
+      [
+        "I",
+      ],
+      [
+        "V",
+      ],
+    ],
+    "turnaround": [
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+    ],
+    "verse": [
+      [
+        "i",
+      ],
+      [
+        "VII/i",
+      ],
+      [
+        "IV",
+      ],
+      [
+        "VI/VII",
+      ],
+    ],
+  },
+  "sections": [
+    "intro|Intro · riff|8|2minor|fill=false|i VII/i IV VI/VII|drums=off,bass,riff",
+    "intro|Intro · kick and castanets|16|2minor|fill=true|i VII/i IV VI/VII|drums=kick,bass,riff,castanets",
+    "verse|Verse 1|16|2minor|fill=false|i VII/i IV VI/VII|drums=full,bass,pad,lead=verse",
+    "prechorus|Pre-chorus · title line|16|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad,arp,lead=verse,titleLine",
+    "chorus|Chorus|16|2minor|fill=true|III VII VI VII|drums=big,bass,pad,lead=chorus,counter",
+    "interlude|Hook · held chords|4|2minor|fill=true|i VII i-VI VII|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|2minor|fill=false|i VII i-VI VII|drums=tango,bass,riff,leadSynth,castanets",
+    "interlude|Interlude · riff|8|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad,riff,arp",
+    "verse|Verse 2|16|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad,lead=verse",
+    "chorus|Chorus|16|2minor|fill=true|III VII VI VII|drums=big,bass,pad,lead=chorus,counter",
+    "interlude|Hook · held chords|4|2minor|fill=true|i VII i-VI VII|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|2minor|fill=false|i VII i-VI VII|drums=tango,bass,riff,leadSynth,castanets",
+    "intro|Reprise · pedal|4|2minor|fill=false|i VII/i|drums=full,bass,pad",
+    "intro|Intro · riff|4|2minor|fill=false|i VII/i|drums=full,bass,riff",
+    "intro|Intro · bass drop|2|2minor|fill=true|i VII/i|drums=full,riff",
+    "intro|Intro · loop|4|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad",
+    "verse|Verse 3|16|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad,lead=verse",
+    "chorus|Chorus|16|2minor|fill=false|III VII VI VII|drums=big,bass,pad,lead=chorus,counter",
+    "break|Breakdown|16|2minor|fill=true|i VII i-VI VII|drums=full,pad,arp",
+    "interlude|Instrumental|8|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad,riff,arp",
+    "chorus|Chorus · last|16|2minor|fill=false|III VII VI VII|drums=big,bass,pad,lead=chorus,leadDouble,counter",
+    "outro|Outro · chorus to fade|16|2minor|fill=false|III VII VI VII|drums=big,bass,pad,counter",
+  ],
+  "style": 0.5,
+  "title": "Fire in the Moonlight",
+  "totalBars": 230,
+}
+`;
+
 exports[`output snapshot > italo seed 1 weights 0.25/0.25/0.25/0.25 1`] = `
 {
   "bars": "f6f50f7e3ecbcd5b333335",
@@ -3553,6 +3788,121 @@ exports[`output snapshot > italo seed 1 weights 0.25/0.25/0.25/0.25 1`] = `
   "style": 0.5,
   "title": "Fire in the Moonlight",
   "totalBars": 182,
+}
+`;
+
+exports[`output snapshot > italo seed 1 weights 0/0/0/0/1 1`] = `
+{
+  "bars": "2204030dbbe56867349433",
+  "bassStyle": "tango",
+  "bpm": 118,
+  "key": {
+    "mode": "minor",
+    "tonic": 2,
+  },
+  "kit": "dmx",
+  "melodies": "1c62e54ccca9f37617413",
+  "motifs": "53b3bdb075f68eaf1925",
+  "progressions": {
+    "bridge": [
+      [
+        "iv",
+      ],
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+      [
+        "i",
+      ],
+    ],
+    "chorus": [
+      [
+        "IV",
+        "V7",
+      ],
+      [
+        "vi7",
+      ],
+      [
+        "IV",
+        "V7",
+      ],
+      [
+        "iii7",
+      ],
+    ],
+    "interlude": [
+      [
+        "i",
+      ],
+      [
+        "VII",
+      ],
+      [
+        "i",
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+    ],
+    "lift": [
+      [
+        "I",
+      ],
+      [
+        "IV",
+      ],
+      [
+        "I",
+      ],
+      [
+        "V",
+      ],
+    ],
+    "turnaround": [
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+    ],
+    "verse": [
+      [
+        "i",
+      ],
+      [
+        "VII",
+      ],
+    ],
+  },
+  "sections": [
+    "intro|Intro · riff|8|2minor|fill=false|i VII|drums=off,bass,riff",
+    "intro|Intro · kick and castanets|16|2minor|fill=true|i VII|drums=kick,bass,riff,castanets",
+    "verse|Verse 1|8|2minor|fill=true|i VII|drums=full,bass,pad,lead=verse",
+    "chorus|Chorus|16|2minor|fill=true|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,counter",
+    "interlude|Hook · held chords|4|2minor|fill=false|i VII i-VI VII|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|2minor|fill=true|i VII i-VI VII|drums=tango,bass,riff,leadSynth,castanets",
+    "interlude|Interlude · riff|8|2minor|fill=true|i VII|drums=full,bass,pad,riff,arp",
+    "verse|Verse 2|8|2minor|fill=true|i VII|drums=full,bass,pad,lead=verse",
+    "chorus|Chorus|16|2minor|fill=true|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,counter",
+    "interlude|Hook · held chords|4|2minor|fill=false|i VII i-VI VII|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|2minor|fill=true|i VII i-VI VII|drums=tango,bass,riff,leadSynth,castanets",
+    "interlude|Instrumental · riff|16|2minor|fill=true|i VII|drums=full,bass,riff,leadSynth,castanets",
+    "interlude|Hook · held chords|4|2minor|fill=false|i VII i-VI VII|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|2minor|fill=false|i VII i-VI VII|drums=tango,bass,riff,leadSynth,castanets",
+    "interlude|Hook · title chant|8|2minor|fill=false|i VII i-VI VII|drums=full,bass,pad,riff,lead=verse,titleLine",
+    "interlude|Chorus · instrumental|16|2minor|fill=true|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,riff",
+    "chorus|Chorus · last|16|2minor|fill=true|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,leadDouble,counter",
+    "outro|Outro · chorus to fade|16|2minor|fill=false|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,counter",
+  ],
+  "style": 0.5,
+  "title": "Fire in the Moonlight",
+  "totalBars": 176,
 }
 `;
 
@@ -4041,9 +4391,9 @@ exports[`output snapshot > italo seed 1 weights 1/0/0/0 1`] = `
 
 exports[`output snapshot > italo seed 1 weights auto 1`] = `
 {
-  "bars": "481c778e73415b7f342067",
-  "bassStyle": "italo",
-  "bpm": 112.5,
+  "bars": "92b7b3c09e18ff7c310777",
+  "bassStyle": "night",
+  "bpm": 113,
   "key": {
     "mode": "minor",
     "tonic": 2,
@@ -4082,12 +4432,10 @@ exports[`output snapshot > italo seed 1 weights auto 1`] = `
     ],
     "interlude": [
       [
-        "I",
-        "vi7",
+        "i",
       ],
       [
-        "VII",
-        "V7sus4",
+        "v",
       ],
     ],
     "lift": [
@@ -4128,8 +4476,8 @@ exports[`output snapshot > italo seed 1 weights auto 1`] = `
     ],
   },
   "sections": [
-    "intro|Intro|8|2minor|fill=false|i VII/i IV VI/VII|drums=full,bass,pad",
-    "intro|Hook|16|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad,riff",
+    "intro|Intro · pad|4|2minor|fill=false|i7|drums=half,pad",
+    "intro|Intro · riff|4|2minor|fill=true|i v|drums=full,bass,riff",
     "verse|Verse 1|16|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad,lead=verse,bassHeld",
     "chorus|Chorus|16|2minor|fill=true|III VII VI VII|drums=big,bass,pad,lead=chorus,counter",
     "verse|Verse 2|16|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad,lead=verse",
@@ -4140,14 +4488,14 @@ exports[`output snapshot > italo seed 1 weights auto 1`] = `
     "intro|Intro · loop|4|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad",
     "verse|Verse 3|16|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad,lead=verse",
     "chorus|Chorus|16|2minor|fill=true|III VII VI VII|drums=big,bass,pad,lead=chorus,counter",
-    "break|Breakdown|16|2minor|fill=false|I-vi7 VII-V7sus4|drums=full,pad,arp",
+    "break|Breakdown|16|2minor|fill=false|i v|drums=full,pad,arp",
     "interlude|Instrumental|8|2minor|fill=true|i VII/i IV VI/VII|drums=full,bass,pad,riff,arp",
     "chorus|Chorus · last|16|2minor|fill=false|III VII VI VII|drums=big,bass,pad,lead=chorus,leadDouble,counter",
     "outro|Outro · chorus to fade|16|2minor|fill=false|III VII VI VII|drums=big,bass,pad,counter",
   ],
-  "style": 0.6981132075471698,
+  "style": 0.6875000000000001,
   "title": "Fire in the Moonlight",
-  "totalBars": 190,
+  "totalBars": 174,
 }
 `;
 
@@ -4597,6 +4945,116 @@ exports[`output snapshot > italo seed 9 lift 1`] = `
 }
 `;
 
+exports[`output snapshot > italo seed 42 weights 0.2/0.2/0.2/0.2/0.2 1`] = `
+{
+  "bars": "d33f63690bd46acf304241",
+  "bassStyle": "italo",
+  "bpm": 113,
+  "key": {
+    "mode": "minor",
+    "tonic": 2,
+  },
+  "kit": "synth",
+  "melodies": "b0c71f9639895e2e13513",
+  "motifs": "20bacff0e5aa473b1736",
+  "progressions": {
+    "bridge": [
+      [
+        "iv",
+      ],
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+      [
+        "i",
+      ],
+    ],
+    "chorus": [
+      [
+        "IIIadd9",
+      ],
+      [
+        "VI/3",
+      ],
+      [
+        "II",
+      ],
+      [
+        "VII7sus4",
+        "VII7",
+      ],
+    ],
+    "interlude": [
+      [
+        "i",
+      ],
+      [
+        "VII",
+      ],
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+    ],
+    "lift": [
+      [
+        "I",
+      ],
+      [
+        "IV",
+      ],
+      [
+        "I",
+      ],
+      [
+        "V",
+      ],
+    ],
+    "turnaround": [
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+    ],
+    "verse": [
+      [
+        "VImaj7",
+        "VIIsus4",
+      ],
+      [
+        "v7",
+        "i7",
+      ],
+    ],
+  },
+  "sections": [
+    "intro|Intro · pedal|4|2minor|fill=false|i VII/i|drums=full,bass,pad",
+    "intro|Intro · riff|4|2minor|fill=true|i VII/i|drums=full,bass,riff",
+    "intro|Intro · bass drop|2|2minor|fill=false|i VII/i|drums=full,riff",
+    "intro|Intro · loop|4|2minor|fill=true|VImaj7-VIIsus4 v7-i7|drums=full,bass,pad",
+    "verse|Verse 1|16|2minor|fill=true|VImaj7-VIIsus4 v7-i7|drums=full,bass,pad,lead=verse",
+    "chorus|Chorus|16|2minor|fill=false|IIIadd9 VI/3 II VII7sus4-VII7|drums=big,bass,pad,lead=chorus,leadStack,counter",
+    "interlude|Instrumental|8|2minor|fill=true|VImaj7-VIIsus4 v7-i7|drums=full,bass,pad,riff,arp",
+    "verse|Verse 2|16|2minor|fill=true|VImaj7-VIIsus4 v7-i7|drums=full,bass,pad,lead=verse",
+    "chorus|Chorus|16|2minor|fill=true|IIIadd9 VI/3 II VII7sus4-VII7|drums=big,bass,pad,lead=chorus,leadStack,counter",
+    "break|Breakdown|16|2minor|fill=false|i VII VI VII|drums=full,pad,arp",
+    "interlude|Instrumental|16|2minor|fill=true|VImaj7-VIIsus4 v7-i7|drums=full,bass,pad,riff,arp",
+    "chorus|Chorus · last|16|2minor|fill=true|IIIadd9 VI/3 II VII7sus4-VII7|drums=big,bass,pad,lead=chorus,leadDouble,leadStack,counter",
+    "outro|Outro · chorus to fade|16|2minor|fill=false|IIIadd9 VI/3 II VII7sus4-VII7|drums=big,bass,pad,counter",
+  ],
+  "style": 0.5,
+  "title": "Strangers in the Dark",
+  "totalBars": 150,
+}
+`;
+
 exports[`output snapshot > italo seed 42 weights 0.25/0.25/0.25/0.25 1`] = `
 {
   "bars": "226ef9cc3aaf3774293555",
@@ -4724,6 +5182,120 @@ exports[`output snapshot > italo seed 42 weights 0.25/0.25/0.25/0.25 1`] = `
   "style": 0.5,
   "title": "Strangers in the Dark",
   "totalBars": 150,
+}
+`;
+
+exports[`output snapshot > italo seed 42 weights 0/0/0/0/1 1`] = `
+{
+  "bars": "957da2dd425fbd65346554",
+  "bassStyle": "tango",
+  "bpm": 119,
+  "key": {
+    "mode": "minor",
+    "tonic": 2,
+  },
+  "kit": "dmx",
+  "melodies": "c69612e1dd765d6917979",
+  "motifs": "70ca88782aaee57f1895",
+  "progressions": {
+    "bridge": [
+      [
+        "iv",
+      ],
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+      [
+        "i",
+      ],
+    ],
+    "chorus": [
+      [
+        "IV",
+        "V7",
+      ],
+      [
+        "vi7",
+      ],
+      [
+        "IV",
+        "V7",
+      ],
+      [
+        "iii7",
+      ],
+    ],
+    "interlude": [
+      [
+        "i",
+      ],
+      [
+        "VII",
+      ],
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+    ],
+    "lift": [
+      [
+        "I",
+      ],
+      [
+        "IV",
+      ],
+      [
+        "I",
+      ],
+      [
+        "V",
+      ],
+    ],
+    "turnaround": [
+      [
+        "VI",
+      ],
+      [
+        "VII",
+      ],
+    ],
+    "verse": [
+      [
+        "i",
+      ],
+      [
+        "VII",
+      ],
+    ],
+  },
+  "sections": [
+    "intro|Intro · riff|8|2minor|fill=false|i VII|drums=off,bass,riff",
+    "intro|Intro · kick and castanets|16|2minor|fill=true|i VII|drums=kick,bass,riff,castanets",
+    "verse|Verse 1|8|2minor|fill=true|i VII|drums=full,bass,pad,lead=verse",
+    "chorus|Chorus|16|2minor|fill=false|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,counter",
+    "interlude|Hook · held chords|4|2minor|fill=false|i VII VI VII|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|2minor|fill=true|i VII VI VII|drums=tango,bass,riff,leadSynth,castanets",
+    "interlude|Interlude · riff|8|2minor|fill=true|i VII|drums=full,bass,pad,riff,arp",
+    "verse|Verse 2|8|2minor|fill=true|i VII|drums=full,bass,pad,lead=verse",
+    "chorus|Chorus|16|2minor|fill=false|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,counter",
+    "interlude|Hook · held chords|4|2minor|fill=false|i VII VI VII|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|2minor|fill=true|i VII VI VII|drums=tango,bass,riff,leadSynth,castanets",
+    "interlude|Instrumental · riff|16|2minor|fill=false|i VII|drums=full,bass,riff,leadSynth,castanets",
+    "interlude|Hook · held chords|4|2minor|fill=true|i VII VI VII|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|2minor|fill=true|i VII VI VII|drums=tango,bass,riff,leadSynth,castanets",
+    "interlude|Hook · title chant|8|2minor|fill=false|i VII VI VII|drums=full,bass,pad,riff,lead=verse,titleLine",
+    "interlude|Chorus · instrumental|16|2minor|fill=true|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,riff",
+    "chorus|Chorus · last|16|2minor|fill=true|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,leadDouble,counter",
+    "outro|Outro · chorus to fade|16|2minor|fill=false|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,counter",
+  ],
+  "style": 0.5,
+  "title": "Strangers in the Dark",
+  "totalBars": 176,
 }
 `;
 
@@ -5208,7 +5780,7 @@ exports[`output snapshot > italo seed 42 weights auto 1`] = `
 {
   "bars": "aa2e106f78897d0a280938",
   "bassStyle": "italo",
-  "bpm": 111.5,
+  "bpm": 112.5,
   "key": {
     "mode": "minor",
     "tonic": 2,
@@ -5312,7 +5884,7 @@ exports[`output snapshot > italo seed 42 weights auto 1`] = `
     "chorus|Chorus · last|16|2minor|fill=true|i VI/3 VII IV/V-V|drums=big,bass,pad,lead=chorus,leadDouble,counter",
     "outro|Outro · chorus to fade|16|2minor|fill=false|i VI/3 VII IV/V-V|drums=big,bass,pad,counter",
   ],
-  "style": 0.6438356164383562,
+  "style": 0.6060606060606061,
   "title": "Strangers in the Dark",
   "totalBars": 150,
 }
@@ -5320,15 +5892,15 @@ exports[`output snapshot > italo seed 42 weights auto 1`] = `
 
 exports[`output snapshot > italo seed 1234 weights auto 1`] = `
 {
-  "bars": "4cdff766cd2e9213272454",
+  "bars": "ca9b5f51eb0f67cc323036",
   "bassStyle": "night",
-  "bpm": 108.5,
+  "bpm": 112.5,
   "key": {
     "mode": "minor",
     "tonic": 7,
   },
   "kit": "dmx",
-  "melodies": "7c305071385d9a6618517",
+  "melodies": "2a2d20e50e043d5a20329",
   "motifs": "d0b241090d7d88501846",
   "progressions": {
     "bridge": [
@@ -5347,17 +5919,18 @@ exports[`output snapshot > italo seed 1234 weights auto 1`] = `
     ],
     "chorus": [
       [
-        "IIIadd9",
+        "IV",
+        "V7",
       ],
       [
-        "VI/3",
+        "vi7",
       ],
       [
-        "II",
+        "IV",
+        "V7",
       ],
       [
-        "VII7sus4",
-        "VII7",
+        "iii7",
       ],
     ],
     "interlude": [
@@ -5395,25 +5968,7 @@ exports[`output snapshot > italo seed 1234 weights auto 1`] = `
         "i",
       ],
       [
-        "v",
-      ],
-      [
-        "i",
-      ],
-      [
-        "v7",
-      ],
-      [
-        "VII/i",
-      ],
-      [
-        "iv",
-      ],
-      [
-        "VI",
-      ],
-      [
-        "III",
+        "VII",
       ],
     ],
   },
@@ -5421,18 +5976,22 @@ exports[`output snapshot > italo seed 1234 weights auto 1`] = `
     "intro|Intro · pedal|4|7minor|fill=false|i VII/i|drums=full,bass,pad",
     "intro|Intro · riff|4|7minor|fill=false|i VII/i|drums=full,bass,riff",
     "intro|Intro · bass drop|2|7minor|fill=true|i VII/i|drums=full,riff",
-    "intro|Intro · loop|4|7minor|fill=true|i v i v7 VII/i iv VI III|drums=full,bass,pad",
-    "verse|Verse 1|16|7minor|fill=false|i v i v7 VII/i iv VI III|drums=full,bass,pad,lead=verse",
-    "prechorus|Pre-chorus · title line|16|7minor|fill=true|i v i v7 VII/i iv VI III|drums=full,bass,pad,arp,lead=verse,titleLine",
-    "chorus|Chorus|16|7minor|fill=true|IIIadd9 VI/3 II VII7sus4-VII7|drums=big,bass,pad,lead=chorus,counter",
-    "verse|Verse 2|16|7minor|fill=true|i v i v7 VII/i iv VI III|drums=full,bass,pad,lead=verse",
-    "chorus|Chorus|16|7minor|fill=true|IIIadd9 VI/3 II VII7sus4-VII7|drums=big,bass,pad,lead=chorus,counter",
-    "chorus|Chorus · last|16|7minor|fill=false|IIIadd9 VI/3 II VII7sus4-VII7|drums=big,bass,pad,lead=chorus,leadDouble,counter",
-    "outro|Outro · chorus to fade|16|7minor|fill=false|IIIadd9 VI/3 II VII7sus4-VII7|drums=big,bass,pad,counter",
+    "intro|Intro · loop|4|7minor|fill=true|i VII|drums=full,bass,pad",
+    "verse|Verse 1|8|7minor|fill=true|i VII|drums=full,bass,pad,lead=verse",
+    "chorus|Chorus|16|7minor|fill=true|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,counter",
+    "verse|Verse 2|8|7minor|fill=true|i VII|drums=full,bass,pad,lead=verse",
+    "chorus|Chorus|16|7minor|fill=false|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,counter",
+    "interlude|Instrumental · riff|16|7minor|fill=false|i VII|drums=full,bass,riff,leadSynth,castanets",
+    "interlude|Hook · held chords|4|7minor|fill=false|i VII/i|drums=tango,bass,heldChords",
+    "interlude|Hook · lead|4|7minor|fill=false|i VII/i|drums=tango,bass,riff,leadSynth,castanets",
+    "interlude|Hook · title chant|8|7minor|fill=true|i VII/i|drums=full,bass,pad,riff,lead=verse,titleLine",
+    "interlude|Chorus · instrumental|16|7minor|fill=true|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,riff",
+    "chorus|Chorus · last|16|7minor|fill=true|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,lead=chorus,leadDouble,counter",
+    "outro|Outro · chorus to fade|16|7minor|fill=false|IV-V7 vi7 IV-V7 iii7|drums=big,bass,pad,counter",
   ],
   "style": 0,
   "title": "Innocent Heart",
-  "totalBars": 126,
+  "totalBars": 142,
 }
 `;
 

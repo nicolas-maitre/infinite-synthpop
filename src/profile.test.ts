@@ -87,7 +87,7 @@ describe("blends across genres", () => {
     // Each genre reads its own weights normalised to 1.
     expect(p.shares.map((s) => [s.genre.id, s.share, s.weights])).toEqual([
       ["synthpop", 0.5, [1, 0, 0]],
-      ["italo", 0.5, [0, 1, 0, 0]],
+      ["italo", 0.5, [0, 1, 0, 0, 0]],
     ]);
   });
 

@@ -265,6 +265,8 @@ export function partVoices(p: Profiles): Voices {
   if (keys.arp !== undefined) voices.arp = keys.arp;
   if (keys.padTone !== undefined) voices.padTone = keys.padTone;
   if (riff.synthPatch !== undefined) voices.synthPatch = riff.synthPatch;
+  // The voice part's: Hypnotic Tango's title chant.
+  if (p.voice.voices.titleChant) voices.titleChant = true;
   return voices;
 }
 

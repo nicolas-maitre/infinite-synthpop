@@ -47,6 +47,7 @@ import {
   chord,
   chordPitchClasses,
   mod12,
+  nearestWithPc,
   notesInRange,
   scaleForChord,
   type Chord,
@@ -66,21 +67,26 @@ export type SectionKind =
 /** "groove": TF's busy intro pattern (kick runs, ghost snares, toms). "breakdown": You Came's
  * breakdown and bridge, no snare and the kick on 1 for three bars. "hats16": the full kit with
  * 16th hats whatever the song's hat pattern (You Came's break and instrumental). "stab": one hit on
- * beat 2 of every bar, kick and snare together (Self Control's breaks).
+ * beat 2 of every bar, kick and snare together (Self Control's breaks). "tango": the kick on every
+ * beat and no snare, hats on beats 2–4, open hats on 1, 3& and 4& (Hypnotic Tango's instrumental
+ * hooks, my-mine-hypnotic-tango.md §5).
  * A backbeat kit (genres.ts `Grooves`, Euro-disco) reads them its own way: "full" plays the verse
  * or pre-chorus pattern, "big" the chorus's, "hats16" the intro's (16th hats, no kick), "half" a
  * hat on each beat (Innocent Love's chorus stop), and "groove" a kick on every beat with open hats
  * on the "&"s (Innocent Love's instrumental link). */
 export type DrumMode =
-  "off" | "kick" | "half" | "full" | "big" | "groove" | "breakdown" | "hats16" | "stab";
+  "off" | "kick" | "half" | "full" | "big" | "groove" | "breakdown" | "hats16" | "stab" | "tango";
 export type KitName = "sp12" | "linndrum" | "dmx" | "synth";
 /** "ds" and "tf" play the songs' signature bass figure (arranger.ts `figure`), in DS's
  * articulation (16th pickups, approach notes) or TF's (dotted 8ths). "yc" is You Came's root 8ths
  * with a same-note 16th on 4a (arranger.ts `ycBassLine`). The Italo ones (arranger.ts
  * `italoBassLine`, `facesBassLine`): "italo" is Get Closer's plain plucked root 8ths, "night" The
  * Night's root 8ths with octave lifts, "faces" Faces' staccato on-beat/off-beat figure. "sc" is
- * Self Control's staccato root quarters, very low (arranger.ts `scBassLine`). */
-export type BassStyle = "ds" | "tf" | "yc" | "italo" | "night" | "faces" | "sc" | EuroBassStyle;
+ * Self Control's staccato root quarters, very low (arranger.ts `scBassLine`). "tango" is Hypnotic
+ * Tango's two-bar octave riff with rests, its walking chorus and its hook (arranger.ts
+ * `tangoBassLine`). */
+export type BassStyle =
+  "ds" | "tf" | "yc" | "italo" | "night" | "faces" | "sc" | "tango" | EuroBassStyle;
 /** The Euro-disco riff basses (arranger.ts `euroBassLine`), each with a verse, pre-chorus and
  * chorus figure: Innocent Love's pedal and slurred chorus figure, Heaven Can Wait's two riffs that
  * rest on beat 2, Crazy Juliet's re-struck held root and legato chorus line. */
@@ -95,6 +101,7 @@ export const BASS_STYLES: readonly (readonly [BassStyle, string])[] = [
   ["italo", "Get Closer"],
   ["faces", "Faces"],
   ["sc", "Self Control"],
+  ["tango", "Hypnotic Tango"],
   ["innocent", "Innocent Love"],
   ["heaven", "Heaven Can Wait"],
   ["juliet", "Crazy Juliet"],
@@ -149,6 +156,12 @@ export interface Layers {
    * and louder (a bare verse into a busier pre-chorus or chorus, in a form across genres). Only
    * set when on. */
   padSwell?: boolean;
+  /** Hypnotic Tango's castanets: a 16th figure on the rim click, in its intro and the second half
+   * of its hooks (by ear, 2026-12-01). Only set when on. */
+  castanets?: boolean;
+  /** Quiet chords held through each bar on the stab track, not the pads (the first half of
+   * Hypnotic Tango's hooks, by ear 2026-12-01). Only set when on. */
+  heldChords?: boolean;
 }
 
 export interface Section {
@@ -637,6 +650,7 @@ export function compose(opts: ComposeOptions): Song {
       ref?.melodies,
       leadRanges,
       g.voices.synthPatch,
+      g.voices.titleChant,
     ),
     counter,
     sectionCounters: sectionCounters(root, sections, key, progressions.chorus, counter),
@@ -697,6 +711,7 @@ function sectionMelodies(
   custom: Record<string, CustomMelody> = {},
   ranges: Record<MelodyKind, readonly [number, number]> = LEAD_RANGES,
   synthPatch?: Voices["synthPatch"],
+  titleChant?: boolean,
 ): (Melody | null)[] {
   const written = new Map<string, Melody>();
   const piano = synthPatch === "piano";
@@ -733,6 +748,7 @@ function sectionMelodies(
           Math.round((ranges.verse[1] + ranges.chorus[1]) / 2),
         ] as const;
         melody = generateMelody(root.fork(`melody-${id}`), section.key, section.progression, range);
+        if (titleChant) melody = chant(melody, section.key, ranges.verse[0] + 5);
         written.set(id, melody);
       }
       return melody;
@@ -752,6 +768,28 @@ function sectionMelodies(
     }
     return melody;
   });
+}
+
+/**
+ * Hypnotic Tango's title chant (my-mine-hypnotic-tango.md §6): the line's rhythm on one note, the
+ * tonic nearest `around`, its lowest notes dipping to the 6th and the 5th below (B♭3, G3, F3 on the
+ * record).
+ */
+function chant(line: Melody, key: Key, around: number): Melody {
+  const tonic = nearestWithPc(key.tonic, around);
+  const pitches = line.bars
+    .flat()
+    .map((n) => n.midi)
+    .sort((a, b) => a - b);
+  const median = pitches[Math.floor(pitches.length / 2)] ?? tonic;
+  return {
+    bars: line.bars.map((bar) =>
+      bar.map((n) => ({
+        ...n,
+        midi: n.midi < median - 4 ? tonic - 5 : n.midi < median - 1 ? tonic - 3 : tonic,
+      })),
+    ),
+  };
 }
 
 /** A custom melody as bars of notes in `key`. */

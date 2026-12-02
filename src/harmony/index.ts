@@ -67,11 +67,18 @@ export interface TheoryOptions {
   prechorus: boolean;
 }
 
-const bankOf = (genres: readonly Genre[]) =>
+/** References added to a genre after its theory chords were approved by ear. Their bank entries
+ * count against a candidate only while they're in the blend, so adding one leaves every other
+ * song as it was (the others' entries count at any weight, as they always have). */
+const LATE_REFERENCES: ReadonlySet<ReferenceId> = new Set(["hypnotic-tango"]);
+
+const bankOf = (genres: readonly { genre: Genre; at: (b: Blend) => number }[]) =>
   new Set(
-    genres.flatMap((g) =>
+    genres.flatMap(({ genre, at }) =>
       (["verse", "chorus", "prechorus"] as const).flatMap((k) =>
-        g.bank[k].map((e) => progressionText(e.bars)),
+        genre.bank[k]
+          .filter((e) => !e.ref || !LATE_REFERENCES.has(e.ref) || at({ by: { [e.ref]: 1 } }) > 0)
+          .map((e) => progressionText(e.bars)),
       ),
     ),
   );
@@ -90,13 +97,18 @@ export function harmonyContext(p: HarmonyBlend, mode: Mode): HarmonyContext | nu
       analysis: mergeAnalyses(parts),
       mode,
       at: (b) => b.base ?? 0,
-      bank: bankOf(p.shares.map((s) => s.genre)),
+      bank: bankOf(
+        p.shares.map((s) => ({
+          genre: s.genre,
+          at: (b: Blend) => blend(s.genre, b, s.weights),
+        })),
+      ),
       fits: fitsMerged,
     };
   }
   const analysis = HARMONY[p.genre.id];
   if (!analysis) return null;
-  return { analysis, mode, at: p.at, bank: bankOf([p.genre]) };
+  return { analysis, mode, at: p.at, bank: bankOf([{ genre: p.genre, at: p.at }]) };
 }
 
 /** The reference with the most weight among those in the song's key mode (a minor song can't

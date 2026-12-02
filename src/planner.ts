@@ -364,12 +364,20 @@ function italoPlan(c: Ctx, genre: Genre, rng: Rng, at: (b: Blend) => number): Ge
   const halfVerse = chance(odds.halfVerse);
   const backing = chance(odds.backing);
   const vampOutro = chance(odds.vampOutro);
+  // Hypnotic Tango's draws, on a stream of their own so the others' stay where they were.
+  const rngHt = rng.fork("hypnotic-tango");
+  const htChance = (b: Blend | undefined) => !!b && rngHt.chance(at(b));
+  const shortVerses = htChance(odds.shortVerses);
+  const tangoHooks = htChance(odds.tangoHooks);
+  const chantHook = !short && htChance(odds.chantHook);
+  const verseBlock = shortVerses ? 8 : block;
   const openings = (
     [
       ["pedal", at(odds.pedalIntro)],
       ["build", at(odds.buildIntro)],
       ["hook", at(odds.hookIntro)],
       ["riff", at(odds.riffIntro)],
+      ["drumless", at(odds.drumlessIntro ?? {})],
     ] as const
   ).filter(([, w]) => w > 0);
   const opening = openings.length ? rng.weighted(openings) : "hook";
@@ -419,10 +427,26 @@ function italoPlan(c: Ctx, genre: Genre, rng: Rng, at: (b: Blend) => number): Ge
       ...verseWorld,
     });
   const lastChorus = () => c.chorus("Chorus · last", 4, { leadDouble: true });
+  // Hypnotic Tango's hook: 4 bars of quiet held chords with the snare out, then the instrumental
+  // lead over the riff, with the castanets.
+  const tangoHook = () => {
+    add("interlude", "Hook · held chords", 4, p.interlude, {
+      drums: "tango",
+      bass: true,
+      heldChords: true,
+    });
+    add("interlude", "Hook · lead", 4, p.interlude, {
+      drums: "tango",
+      bass: true,
+      riff: true,
+      leadSynth: true,
+      castanets: true,
+    });
+  };
 
   return {
     verse: (label, n, extra = {}) => {
-      add("verse", label, n === 2 && halfVerse ? block / 2 : block, p.verse, {
+      add("verse", label, n === 2 && halfVerse ? verseBlock / 2 : verseBlock, p.verse, {
         drums: "full",
         bass: true,
         pad: true,
@@ -471,6 +495,14 @@ function italoPlan(c: Ctx, genre: Genre, rng: Rng, at: (b: Blend) => number): Ge
           stabs: true,
           held: true,
         });
+      } else if (opening === "drumless") {
+        add("intro", "Intro · riff", short ? 4 : 8, p.verse, { bass: true, riff: true });
+        add("intro", "Intro · kick and castanets", short ? 8 : 16, p.verse, {
+          drums: "kick",
+          bass: true,
+          riff: true,
+          castanets: true,
+        });
       } else if (opening === "riff") {
         add("intro", "Intro · pad", 4, [[c.major ? "I" : "i7"]], { drums: "half", pad: true });
         add("intro", "Intro · riff", 4, vamp, { drums: "full", bass: true, riff: true });
@@ -480,9 +512,14 @@ function italoPlan(c: Ctx, genre: Genre, rng: Rng, at: (b: Blend) => number): Ge
       }
     },
     after: (n) => {
+      if (n === 2 && tangoHooks) tangoHook();
       if (n !== 1) return;
       if (stabBreak) breakBlock(true);
       if (afterChorus) instrumental("Instrumental", 8);
+      if (tangoHooks) {
+        tangoHook();
+        if (!short) instrumental("Interlude · riff", 8);
+      }
     },
     middle: () => {
       if (!reprise) return false;
@@ -498,6 +535,30 @@ function italoPlan(c: Ctx, genre: Genre, rng: Rng, at: (b: Blend) => number): Ge
       c.chorus("Chorus", 3);
     },
     late: () => {
+      if (chantHook) {
+        add("interlude", "Instrumental · riff", 16, p.verse, {
+          drums: "full",
+          bass: true,
+          riff: true,
+          leadSynth: true,
+          castanets: true,
+        });
+        tangoHook();
+        add("interlude", "Hook · title chant", 8, p.interlude, {
+          drums: "full",
+          bass: true,
+          pad: true,
+          riff: true,
+          lead: "verse",
+          titleLine: true,
+        });
+        add("interlude", "Chorus · instrumental", block, p.chorus, {
+          drums: "big",
+          bass: true,
+          pad: true,
+          riff: true,
+        });
+      }
       if (!breakdown) return;
       add("break", "Breakdown", 16, p.interlude, { drums: "full", pad: true, arp: true });
       instrumental("Instrumental", rng.pick([8, 16]));

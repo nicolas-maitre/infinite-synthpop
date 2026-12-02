@@ -29,7 +29,12 @@ import type { Key } from "../theory";
  * chorus (one stab on beat 2, the voice) with 2 bars of drums and voice after the first, a
  * half-length second verse, stacked voices in the choruses, and an i–v vamp to fade in place of the
  * last chorus, the riff back for its second half.
- * The kick never stops: every section has the drums.
+ * Hypnotic Tango's devices (my-mine-hypnotic-tango.md §2) draw from a stream of their own too:
+ * its opening (the bass riff and its sequencer without drums, then the kick and hats without the
+ * snare), 8-bar verses, an 8-bar instrumental hook without the snare after each chorus (a riff
+ * interlude after the first), and in a full-length song a riff instrumental, the 16-bar hook where
+ * the title is chanted and an instrumental chorus before the last chorus.
+ * The kick never stops: every section has the drums (but Hypnotic Tango's opening).
  */
 export function planItalo(
   rng: Rng,
@@ -73,6 +78,13 @@ export function planItalo(
   const halfVerse = scChance(odds.halfVerse);
   const backing = scChance(odds.backing);
   const vampOutro = ending === "fade" && scChance(odds.vampOutro);
+  // Hypnotic Tango's choices.
+  const rngHt = rng.fork("hypnotic-tango");
+  const htChance = (b: Blend | undefined) => !!b && rngHt.chance(g.at(b));
+  const shortVerses = htChance(odds.shortVerses);
+  const tangoHooks = htChance(odds.tangoHooks);
+  const chantHook = form !== "short" && htChance(odds.chantHook);
+  const verseBlock = shortVerses ? 8 : block;
 
   const openings = (
     [
@@ -80,6 +92,7 @@ export function planItalo(
       ["build", g.at(odds.buildIntro)],
       ["hook", g.at(odds.hookIntro)],
       ["riff", g.at(odds.riffIntro)],
+      ["drumless", g.at(odds.drumlessIntro ?? {})],
     ] as const
   ).filter(([, w]) => w > 0);
   const opening = openings.length ? rng.weighted(openings) : "hook";
@@ -177,6 +190,15 @@ export function planItalo(
       stabs: true,
       held: true,
     });
+  } else if (opening === "drumless") {
+    // Hypnotic Tango: the bass riff and its sequencer alone, then with the kick and hats.
+    add("intro", "Intro · riff", short ? 4 : 8, p.verse, { bass: true, riff: true });
+    add("intro", "Intro · kick and castanets", short ? 8 : 16, p.verse, {
+      drums: "kick",
+      bass: true,
+      riff: true,
+      castanets: true,
+    });
   } else if (opening === "riff") {
     // Self Control: a pad on i7 over the percussion, then the riff in unison with the bass.
     add("intro", "Intro · pad", 4, [[key.mode === "major" ? "I" : "i7"]], {
@@ -189,7 +211,23 @@ export function planItalo(
     add("intro", "Intro", short ? 4 : 8, p.verse, { drums: "full", bass: true, pad: true });
     add("intro", "Hook", block, p.verse, { drums: "full", bass: true, pad: true, riff: true });
   }
-  verse("Verse 1", block, bareFirstVerse ? { bassHeld: true } : {});
+  // Hypnotic Tango's hook: 4 bars of quiet held chords with the snare out, then the instrumental
+  // lead over the riff, with the castanets.
+  const tangoHook = () => {
+    add("interlude", "Hook · held chords", 4, p.interlude, {
+      drums: "tango",
+      bass: true,
+      heldChords: true,
+    });
+    add("interlude", "Hook · lead", 4, p.interlude, {
+      drums: "tango",
+      bass: true,
+      riff: true,
+      leadSynth: true,
+      castanets: true,
+    });
+  };
+  verse("Verse 1", verseBlock, bareFirstVerse ? { bassHeld: true } : {});
   if (preChorus) {
     add("prechorus", "Pre-chorus · title line", block, p.verse, {
       drums: "full",
@@ -206,17 +244,48 @@ export function planItalo(
   chorus("Chorus");
   if (stabBreak) breakBlock(true);
   if (afterChorus) instrumental("Instrumental", 8);
-  verse("Verse 2", halfVerse ? block / 2 : block);
+  if (tangoHooks) {
+    tangoHook();
+    if (!short) instrumental("Interlude · riff", 8);
+  }
+  verse("Verse 2", halfVerse ? verseBlock / 2 : verseBlock);
   chorus("Chorus");
+  if (tangoHooks) tangoHook();
   if (reprise) {
     // The Night's second half: the pedal block and the lead synth again, a verse, a chorus.
     pedalBlock("Reprise · pedal");
     afterPedal();
-    verse("Verse 3", block);
+    verse("Verse 3", verseBlock);
     chorus("Chorus");
   } else if (form === "long") {
-    verse("Verse 3", block);
+    verse("Verse 3", verseBlock);
     chorus("Chorus");
+  }
+  if (chantHook) {
+    // Hypnotic Tango's late hook: the riff with a lead on top, the title chanted over the hook
+    // loop, then the chorus without the voice.
+    add("interlude", "Instrumental · riff", 16, p.verse, {
+      drums: "full",
+      bass: true,
+      riff: true,
+      leadSynth: true,
+      castanets: true,
+    });
+    tangoHook();
+    add("interlude", "Hook · title chant", 8, p.interlude, {
+      drums: "full",
+      bass: true,
+      pad: true,
+      riff: true,
+      lead: "verse",
+      titleLine: true,
+    });
+    add("interlude", "Chorus · instrumental", block, p.chorus, {
+      drums: "big",
+      bass: true,
+      pad: true,
+      riff: true,
+    });
   }
   if (breakdown) {
     add("break", "Breakdown", 16, p.interlude, { drums: "full", pad: true, arp: true });

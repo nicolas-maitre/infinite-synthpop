@@ -1,7 +1,7 @@
 /**
  * The originals as songs for the same engine: the measured form, chords per section, key, tempo,
  * drum machine and bass figure (docs/analysis.md §1–§3 and, for You Came, §2 and §6; the Italo
- * records from docs/italo/ and docs/references/branigan-self-control.md, the Euro-disco ones from
+ * records from docs/italo/, docs/references/branigan-self-control.md and my-mine-hypnotic-tango.md, the Euro-disco ones from
  * docs/references/sandra-*.md; section lengths rounded to whole phrases). The lead melodies, riffs and melodic bass are generated, not transcribed: those are
  * the copyrighted compositions, while harmony, form and groove are what the generator studies.
  */
@@ -19,6 +19,7 @@ export type ReferenceId =
   | "get-closer"
   | "faces"
   | "self-control"
+  | "hypnotic-tango"
   | "innocent-love"
   | "heaven-can-wait"
   | "crazy-juliet";
@@ -178,6 +179,31 @@ const band = { drums: "full", bass: true, pad: true } as const;
 // the outro on i–v.
 const SC_LOOP: Progression = [["i"], ["v"], ["i"], ["v"], ["VII"], ["iv"], ["VI"], ["III"]];
 const SC_VAMP: Progression = [["i"], ["v"]];
+
+// My Mine's Hypnotic Tango (docs/references/my-mine-hypnotic-tango.md §2–§3), in B♭ minor: the
+// riff's i–♭VII under the intro and the verses, the chorus in the parallel major (IV–V7 │ vi7 │
+// IV–V7 │ iii7, never reaching I), and the hook's i │ ♭VII │ i–♭VI │ ♭VII.
+const HT_RIFF: Progression = [["i"], ["VII"]];
+const HT_CHORUS: Progression = [["IV", "V7"], ["vi7"], ["IV", "V7"], ["iii7"]];
+const HT_HOOK: Progression = [["i"], ["VII"], ["i", "VI"], ["VII"]];
+/** Hypnotic Tango's 8-bar hook (by ear, 2026-12-01): 4 bars of quiet held chords, the snare out,
+ * then the instrumental lead over the riff, with the castanets. */
+const htHook = (): ReferenceSection[] => [
+  {
+    kind: "interlude",
+    label: "Hook · held chords",
+    bars: 4,
+    progression: HT_HOOK,
+    layers: { drums: "tango", bass: true, heldChords: true },
+  },
+  {
+    kind: "interlude",
+    label: "Hook · lead",
+    bars: 4,
+    progression: HT_HOOK,
+    layers: { drums: "tango", bass: true, riff: true, leadSynth: true, castanets: true },
+  },
+];
 
 // The three Sandra records (docs/references/sandra-*.md §3–§4), as the Euro-disco genre's bank
 // reads them (genres.ts).
@@ -1071,6 +1097,92 @@ export const REFERENCES: Record<ReferenceId, ReferenceSong> = {
         bars: 8,
         progression: SC_VAMP,
         layers: { ...band, drums: "big", counter: true, riff: true, stabs: true, lead: "chorus" },
+      },
+    ],
+  },
+
+  // The 7″ (my-mine-hypnotic-tango.md §2.2), 106 bars at 119.36 BPM: the riff without drums, then
+  // with the kick and hats; short verses, the first chorus at half length, an instrumental hook
+  // without the snare after each chorus, the 16-bar hook where the title is chanted, an
+  // instrumental chorus, and the chorus to the fade. The intro's spoken phrase isn't played.
+  "hypnotic-tango": {
+    title: "Hypnotic Tango",
+    style: 0.5,
+    key: { tonic: 10, mode: "minor" },
+    bpm: 119.4,
+    kit: "dmx",
+    bassStyle: "tango",
+    verse: HT_RIFF,
+    chorus: HT_CHORUS,
+    sections: [
+      {
+        kind: "intro",
+        label: "Intro · riff",
+        bars: 8,
+        progression: HT_RIFF,
+        layers: { drums: "off", bass: true, riff: true },
+      },
+      {
+        kind: "intro",
+        label: "Intro · kick and castanets",
+        bars: 8,
+        progression: HT_RIFF,
+        layers: { drums: "kick", bass: true, riff: true, castanets: true },
+      },
+      {
+        kind: "verse",
+        label: "Verse 1",
+        bars: 8,
+        progression: HT_RIFF,
+        layers: { drums: "full", bass: true, riff: true, lead: "verse" },
+      },
+      {
+        kind: "chorus",
+        label: "Chorus 1",
+        bars: 8,
+        progression: HT_CHORUS,
+        layers: { ...band, drums: "big", lead: "chorus", counter: true },
+        fill: true,
+      },
+      ...htHook(),
+      {
+        kind: "verse",
+        label: "Verse 2",
+        bars: 8,
+        progression: HT_RIFF,
+        layers: { drums: "full", bass: true, riff: true, lead: "verse" },
+      },
+      {
+        kind: "chorus",
+        label: "Chorus 2",
+        bars: 16,
+        progression: HT_CHORUS,
+        layers: { ...band, drums: "big", lead: "chorus", counter: true },
+        fill: true,
+      },
+      ...htHook(),
+      // The long hook: 8 bars as the others, then the title chanted (§2.1, 12″ bars 104–119).
+      ...htHook(),
+      {
+        kind: "interlude",
+        label: "Hook · title chant",
+        bars: 8,
+        progression: HT_HOOK,
+        layers: { ...band, riff: true, lead: "verse", titleLine: true },
+      },
+      {
+        kind: "interlude",
+        label: "Chorus · instrumental",
+        bars: 8,
+        progression: HT_CHORUS,
+        layers: { ...band, drums: "big", counter: true },
+      },
+      {
+        kind: "outro",
+        label: "Outro · chorus to fade",
+        bars: 16,
+        progression: HT_CHORUS,
+        layers: { ...band, drums: "big", lead: "chorus", counter: true },
       },
     ],
   },

@@ -6,7 +6,8 @@
 An endless generative 1987–89 synth-pop machine for the browser, in the style of New Order's
 "True Faith", Peter Schilling's "The Different Story (World of Lust and Crime)" and Kim Wilde's
 "You Came", with a second genre, Italo, after Valerie Dore's "The Night" and "Get Closer",
-Clio's "Faces" and Laura Branigan's "Self Control", and a third, Euro-disco, after Sandra's
+Clio's "Faces", Laura Branigan's "Self Control" and My Mine's "Hypnotic Tango", and a third,
+Euro-disco, after Sandra's
 "Innocent Love", "Heaven Can Wait" and "Crazy Juliet". Every song is composed from a seed. When it
 ends, the next one starts.
 
@@ -134,12 +135,14 @@ plays instead. The line under the drum-machine picker says which. So a deploy wi
   page) or **WAV**. Audio exports stop playback while they render.
 - **Originals:** play _True Faith_, _The Different Story_ or _You Came_ (album version, E major),
   or the Italo records _The Night_ (Original Mix), _Get Closer_ (the single), _Faces_ (the 12″
-  mix) and _Self Control_ (the single, F♯ minor), and the Euro-disco records _Innocent Love_,
+  mix), _Self Control_ (the single, F♯ minor) and _Hypnotic Tango_ (the 7″, B♭ minor), and the
+  Euro-disco records _Innocent Love_,
   _Heaven Can Wait_ and _Crazy Juliet_ (the album versions), through the same engine, at their
   measured form, chords, key, tempo, drum machine and bass figure, with their genre's parts and
   sounds. The melodies and riffs stay generated. Heaven Can Wait plays at one tempo, 118.5, between
   the record's two clocks. Links: `#ref=true-faith`, `#ref=different-story`, `#ref=you-came`,
-  `#ref=the-night`, `#ref=get-closer`, `#ref=faces`, `#ref=self-control`, `#ref=innocent-love`,
+  `#ref=the-night`, `#ref=get-closer`, `#ref=faces`, `#ref=self-control`, `#ref=hypnotic-tango`,
+  `#ref=innocent-love`,
   `#ref=heaven-can-wait`, `#ref=crazy-juliet`.
   Generated songs follow when one ends.
 - **Follow MIDI…:** pick a MIDI file to drive the current original. Each mixer row then gets a
@@ -158,14 +161,19 @@ plays instead. The line under the drum-machine picker says which. So a deploy wi
   _The Night_ (110 BPM, a tonic-pedal intro, root 8ths with octave lifts, a relative-major chorus,
   not one fill), _Get Closer_ (112 BPM, a 16th-line hook, plucked root 8ths under slash-chord pads),
   _Faces_ (120 BPM, a build from bass and kick, gated stabs, a staccato on-beat/off-beat bass,
-  a parallel-major chorus with galloping hats, a breakdown) and _Self Control_ (107 BPM, the
+  a parallel-major chorus with galloping hats, a breakdown), _Self Control_ (107 BPM, the
   glossiest: one Aeolian loop under every sung section, the kick on 1 and 3, a very low bass
   bouncing between root and octave, a slow glockenspiel line in the verse, a pre-chorus on the title line
   over paired 16ths, claps on 4 and 3e and chord comps in the chorus, 4-bar breaks on one stab, an
   i–v vamp to fade, all checked against a MIDI transcription;
-  [docs/references/branigan-self-control.md](docs/references/branigan-self-control.md)). Its
-  songs keep the kick going from the first bar to the fade. All four records also play as
-  originals. Euro-disco ([docs/plans/euro-disco-genre.md](docs/plans/euro-disco-genre.md)) blends
+  [docs/references/branigan-self-control.md](docs/references/branigan-self-control.md)) and
+  _Hypnotic Tango_ (119 BPM, the earliest, 1983: a two-bar octave bass riff with rests, doubled two
+  octaves up by a sequencer, 16th hats that skip the 16th after each snare, an intro of the riff
+  alone, short verses, a chorus in the parallel major that never reaches its I, an instrumental
+  hook without the snare after each chorus, and late in the song a hook where the title is chanted
+  on one note; [docs/references/my-mine-hypnotic-tango.md](docs/references/my-mine-hypnotic-tango.md)).
+  Its songs keep the kick going from the first bar to the fade, but for Hypnotic Tango's opening.
+  All five records also play as originals. Euro-disco ([docs/plans/euro-disco-genre.md](docs/plans/euro-disco-genre.md)) blends
   three Michael Cretu
   productions for Sandra: _Innocent Love_ (115 BPM, E♭ minor, a bass pedal on the v in the verse
   and a slurred syncopated riff in the chorus, chord stabs on the bass's rhythm, a stop before
@@ -183,11 +191,11 @@ plays instead. The line under the drum-machine picker says which. So a deploy wi
   an edge a blend of two, the centre an equal mix; most of the triangle leans clearly to one or
   two of them. Drag the point (or tap where it should go), or focus it and use the arrow keys
   (Shift for bigger steps), Home or a double-click to centre it, and 1–3 to jump to a corner.
-  Italo's is a square, 1–4: The Night and Get Closer along the bottom, Faces and Self Control on
-  top. Auto (a new point each song) or fixed. Settings saved with the old slider carry over.
+  Italo's is a pentagon, 1–5: The Night and Get Closer along the bottom, then Faces, Self
+  Control and Hypnotic Tango round the top. Auto (a new point each song) or fixed. Settings saved with the old slider carry over.
 - **Tempo:** auto (synthpop 116–121 BPM, the originals measure 117, 119.8 and 119.0; Italo 106–122,
   centred on the blend: The Night 110.3, Get Closer 111.8, Faces 120.1, Self Control 106.7, which
-  alone reaches below 108; Euro-disco 113–125: Innocent Love 115.2, Heaven Can Wait 118.5, Crazy
+  alone reaches below 108, Hypnotic Tango 119.4; Euro-disco 113–125: Innocent Love 115.2, Heaven Can Wait 118.5, Crazy
   Juliet 123.0) or fixed.
 - **Key:** auto or a fixed minor key.
 - **Progressions:** how generated songs pick their chords. **theory** (the default) builds them
@@ -198,7 +206,8 @@ plays instead. The line under the drum-machine picker says which. So a deploy wi
   lift against them. Synthpop reads True Faith, The Different Story and You Came (a turnaround
   leads into the verse, the song's colour chords recur, the lift is in the major key a fourth up);
   Italo reads The Night's tonic pedal and relative-major chorus, Get Closer's two-layer loop,
-  Faces' royal road and parallel-major chorus and Self Control's one loop; Euro-disco reads the
+  Faces' royal road and parallel-major chorus, Self Control's one loop and Hypnotic Tango's riff,
+  parallel-major chorus and hook; Euro-disco reads the
   Sandra records' verses over a pedal, their turning or stopping pre-choruses and their 10- and
   14-bar choruses. A blend across genres mixes the genres' traits by their shares. About 1 song in
   10 quotes a record's own loop. A change
@@ -284,8 +293,8 @@ The code is under the [MIT License](LICENSE). It does not cover these:
 - **MP3 encoder.** [@breezystack/lamejs](https://www.npmjs.com/package/@breezystack/lamejs) (a
   JavaScript port of LAME) stays under LGPL-3.0. It's installed as a dependency and loaded as its
   own file, only when you export an MP3.
-- **The seven songs.** "True Faith", "The Different Story", "You Came", "The Night", "Get Closer",
-  "Faces" and "Self Control" belong to their writers and publishers. The app uses only what the analysis measured: chord progressions, form,
+- **The eight songs.** "True Faith", "The Different Story", "You Came", "The Night", "Get Closer",
+  "Faces", "Self Control" and "Hypnotic Tango" belong to their writers and publishers. The app uses only what the analysis measured: chord progressions, form,
   tempo and groove. It contains none of their recordings, melodies or lyrics. A MIDI file you load is read in
   your browser and never stored.
 - **Music you make with it.** The songs you generate, create or export are yours.

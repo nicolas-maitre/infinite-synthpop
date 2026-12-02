@@ -186,31 +186,38 @@ export function arrangeBar(song: Song, bar: number): BarEvents {
         ? song.bassStyle === "sc"
           ? breakBass(key, slots)
           : []
-        : song.bassStyle === "sc"
-          ? unison && section.kind === "intro"
-            ? motifNotes(song.riff, barInSection, key, slots, "scale", 36, 0.95)
-            : scBassLine(figureContext("bass"))
-          : song.bassStyle === "yc"
-            ? ycBassLine(figureContext("bass"), rng.fork("bass"), section.kind !== "prechorus")
-            : song.bassStyle === "italo" || song.bassStyle === "night"
-              ? italoBassLine(figureContext("bass"), song.bassStyle === "night", barInSection)
-              : song.bassStyle === "faces"
-                ? facesBassLine(
-                    figureContext("bass"),
-                    barInSection,
-                    section.kind === "chorus" || !!L.bassHeld,
-                  )
-                : isEuroBass(song.bassStyle)
-                  ? euroBassLine(song.bassStyle, figureContext("bass"), {
-                      figure: euroFigure(section.kind),
+        : song.bassStyle === "tango"
+          ? tangoBassLine(
+              figureContext("bass"),
+              tangoFigure(section),
+              barInSection,
+              tangoTied(section, barInSection),
+            )
+          : song.bassStyle === "sc"
+            ? unison && section.kind === "intro"
+              ? motifNotes(song.riff, barInSection, key, slots, "scale", 36, 0.95)
+              : scBassLine(figureContext("bass"))
+            : song.bassStyle === "yc"
+              ? ycBassLine(figureContext("bass"), rng.fork("bass"), section.kind !== "prechorus")
+              : song.bassStyle === "italo" || song.bassStyle === "night"
+                ? italoBassLine(figureContext("bass"), song.bassStyle === "night", barInSection)
+                : song.bassStyle === "faces"
+                  ? facesBassLine(
+                      figureContext("bass"),
                       barInSection,
-                      sameChord:
-                        barInSection > 0 &&
-                        section.progression[(barInSection - 1) % section.progression.length]?.at(
-                          -1,
-                        ) === section.progression[barInSection % section.progression.length]?.[0],
-                    })
-                  : bassLine(song.bassStyle, figureContext("bass")),
+                      section.kind === "chorus" || !!L.bassHeld,
+                    )
+                  : isEuroBass(song.bassStyle)
+                    ? euroBassLine(song.bassStyle, figureContext("bass"), {
+                        figure: euroFigure(section.kind),
+                        barInSection,
+                        sameChord:
+                          barInSection > 0 &&
+                          section.progression[(barInSection - 1) % section.progression.length]?.at(
+                            -1,
+                          ) === section.progression[barInSection % section.progression.length]?.[0],
+                      })
+                    : bassLine(song.bassStyle, figureContext("bass")),
     hook: L.hook
       ? motifNotes(
           song.hook,
@@ -258,15 +265,24 @@ export function arrangeBar(song: Song, bar: number): BarEvents {
                 )
               : voices.riff === "run"
                 ? runRiff(song.riff, barInSection, key)
-                : motifNotes(
-                    song.riff,
-                    barInSection,
-                    key,
-                    slots,
-                    "chord",
-                    song.riffHigh ? 79 : 67,
-                    0.85,
-                  ),
+                : voices.riff === "octave"
+                  ? tangoRiff(
+                      tangoBassLine(
+                        figureContext("bass"),
+                        tangoFigure(section),
+                        barInSection,
+                        tangoTied(section, barInSection),
+                      ),
+                    )
+                  : motifNotes(
+                      song.riff,
+                      barInSection,
+                      key,
+                      slots,
+                      "chord",
+                      song.riffHigh ? 79 : 67,
+                      0.85,
+                    ),
     lead: [],
     leadOct: [],
     counter: [],
@@ -277,24 +293,26 @@ export function arrangeBar(song: Song, bar: number): BarEvents {
         : voices.arp === "pairs"
           ? pairedArp(song.arp, barInSection, key, slots)
           : motifNotes(song.arp, barInSection, key, slots, "chord", 72, 0.5),
-    stab: !L.stabs
-      ? []
-      : L.drums === "stab"
-        ? breakStab(key, slots)
-        : voices.stabPatch === "glockenspiel"
-          ? // Self Control's verse line, in the verses and with the riff in the outro.
-            section.kind === "verse" || (section.kind === "outro" && L.riff)
-            ? verseLine(key, slots, barInSection)
-            : []
-          : parts?.stabs === "gated8"
-            ? voices.stabPatch === "pluck"
-              ? pluckedStabs(key, slots, section.kind === "chorus" || section.kind === "outro")
-              : gatedStabs(key, slots)
-            : parts?.stabs === "follow"
-              ? followStabs(key, slots)
-              : barInSection % 4 === 0
-                ? stabChord(key, slots)
-                : [],
+    stab: L.heldChords
+      ? heldChords(key, slots)
+      : !L.stabs
+        ? []
+        : L.drums === "stab"
+          ? breakStab(key, slots)
+          : voices.stabPatch === "glockenspiel"
+            ? // Self Control's verse line, in the verses and with the riff in the outro.
+              section.kind === "verse" || (section.kind === "outro" && L.riff)
+              ? verseLine(key, slots, barInSection)
+              : []
+            : parts?.stabs === "gated8"
+              ? voices.stabPatch === "pluck"
+                ? pluckedStabs(key, slots, section.kind === "chorus" || section.kind === "outro")
+                : gatedStabs(key, slots)
+              : parts?.stabs === "follow"
+                ? followStabs(key, slots)
+                : barInSection % 4 === 0
+                  ? stabChord(key, slots)
+                  : [],
     seq: L.seq ? sequenceLine(song, key) : [],
     guitar: L.guitar ? guitarStrums(key, slots) : [],
     synth: [],
@@ -361,6 +379,7 @@ export function arrangeBar(song: Song, bar: number): BarEvents {
       vel: n.vel,
     }));
   }
+  if (L.counter && voices.countervoice === "plucks") notes.counter = chorusPlucks(key, slots);
   if (L.counter && voices.countervoice === "arp8") {
     const next = bar + 1 < song.totalBars ? arrangeTarget(song, bar + 1) : undefined;
     notes.counter = arpCountervoice(key, slots, next?.slots[0], rng.fork("counter"));
@@ -395,6 +414,7 @@ export function arrangeBar(song: Song, bar: number): BarEvents {
         fill: section.fill && isLastBar,
         intoChorus: song.sections[sectionIndex + 1]?.kind === "chorus",
         stop: !!L.stop && isLastBar,
+        castanets: !!L.castanets,
       });
 
   // Both songs end on a fade: ramp everything down over the final section's last 8 bars.
@@ -427,8 +447,11 @@ function bassRoot(style: BassStyle, key: Key, c: Chord): number {
           : // Self Control's is the lowest of all, C♯1–B1 (branigan-self-control.md §4.2).
             style === "sc"
             ? [25, 36]
-            : // The Italo basses: The Night E♭1–G♭2, Get Closer A1–E2, Faces E1–A1.
-              [28, 40];
+            : // Hypnotic Tango's riff, G♭1–F2 (my-mine-hypnotic-tango.md §4.4).
+              style === "tango"
+              ? [30, 41]
+              : // The Italo basses: The Night E♭1–G♭2, Get Closer A1–E2, Faces E1–A1.
+                [28, 40];
   let root = nearestWithPc(mod12(key.tonic + (c.bass ?? c.root)), (lo + hi) / 2);
   while (root > hi) root -= 12;
   while (root < lo) root += 12;
@@ -688,6 +711,150 @@ function scBassLine(ctx: FigureContext): Note[] {
     const up = step % 4 === 2;
     // Each note rings to the next, its filter struck open and darkening (the tone's sweep).
     out.push({ step, dur: 1.8, midi: up ? root + 12 : root, vel: 0.95 });
+  }
+  if (ctx.short) for (const n of out) n.dur = Math.min(0.9, n.dur);
+  return out;
+}
+
+/** Hypnotic Tango's riff, part of the bass (by ear, 2026-12-01): its line doubled at B♭3, two
+ * octaves up, with the 5th above each note, into the riff patch's echo. */
+function tangoRiff(bass: readonly Note[]): Note[] {
+  return bass.flatMap((n) => [
+    { ...n, midi: n.midi + 24, vel: n.vel * 0.8 },
+    { ...n, midi: n.midi + 31, vel: n.vel * 0.55 },
+  ]);
+}
+
+/** Quiet chords held through each chord of the bar, around C4–C5 (Hypnotic Tango's hooks). */
+function heldChords(key: Key, slots: readonly ChordSlot[]): Note[] {
+  return slots.flatMap((s) =>
+    voiceChord(chordPitchClasses(key, s.chord), 66).map((midi) => ({
+      step: s.step,
+      dur: s.length - 0.1,
+      midi,
+      vel: 0.4,
+    })),
+  );
+}
+
+/** Hypnotic Tango's chorus plucks: the chord voiced around C5–C6, short, on 1, 1a, 3, 3a and 4e. */
+function chorusPlucks(key: Key, slots: readonly ChordSlot[]): Note[] {
+  return [0, 3, 8, 11, 13].flatMap((step) => {
+    const slot = slotAt(slots, step);
+    if (!slot) return [];
+    return voiceChord(chordPitchClasses(key, slot.chord), 79).map((midi) => ({
+      step,
+      dur: 0.9,
+      midi,
+      vel: step % 8 === 0 ? 0.6 : 0.5,
+    }));
+  });
+}
+
+/** Which of Hypnotic Tango's bass figures a section plays: the walk in its choruses, the hook's
+ * held bars in its instrumental hooks, the riff everywhere else. */
+function tangoFigure(section: Section): TangoFigure {
+  if (section.kind === "chorus" || section.kind === "outro" || section.kind === "prechorus")
+    return "walk";
+  return section.layers.drums === "tango" ? "hook" : "riff";
+}
+
+type TangoFigure = "riff" | "walk" | "hook";
+
+/** Whether the bar before, in the same section, split into two chords: the walk then held its
+ * octave over the bar line. */
+function tangoTied(section: Section, barInSection: number): boolean {
+  if (barInSection === 0) return false;
+  const p = section.progression;
+  return (p[(barInSection - 1) % p.length]?.length ?? 0) > 1;
+}
+
+/**
+ * Hypnotic Tango's bass (my-mine-hypnotic-tango.md §4): the root and its octave in fixed,
+ * syncopated figures with rests and held notes, never running 8ths.
+ * - The riff, two bars: the root on 1, the octave on 2, the root on 2& held to 3a, the root on 4,
+ *   the octave on 4&; then the root held for a quarter, the octave on 2 and on 3, the root on 3&
+ *   held, a rest on 4a.
+ * - The hook: the riff's first bar, then the root held through the bar.
+ * - The chorus's walk: a two-chord bar plays the root on 1 and 1&, its octave on 2&, the second
+ *   root on 3 and 4 and its octave on 4&, held over the bar line, so a one-chord bar after it
+ *   enters on 1&: the root, again on 2, the octave on 3, the step above the next root on 3&, and
+ *   the next root on 4. The walk sits higher, D2–G2.
+ * A chord change inside a riff bar cuts the held note and strikes the new root there.
+ *
+ *            1  e  &  a  2  e  &  a  3  e  &  a  4  e  &  a
+ *   riff A   R  -  .  .  R8 -  R  -  -  -  -  -  R  -  R8 -
+ *   riff B   R  -  -  -  R8 -  .  .  R8 -  R  -  -  -  -  .
+ *   walk 2   R  -  R  -  -  -  R8 -  S  -  -  -  S  -  S8 ~
+ *   walk 1   ~  ~  R  -  R  -  -  -  R8 -  A  -  N  -  -  -
+ */
+function tangoBassLine(
+  ctx: FigureContext,
+  figure: TangoFigure,
+  barInSection: number,
+  tied: boolean,
+): Note[] {
+  const { key, slots } = ctx;
+  const [first, second] = slots;
+  if (!first) return [];
+  const walk = figure === "walk";
+  const root = (slot: ChordSlot) => {
+    const r = bassRoot("tango", key, slot.chord);
+    // The walk's register: E♭2–G2 over the riff's A♭1–B♭1.
+    return walk && r < 37 ? r + 12 : r;
+  };
+  const out: Note[] = [];
+  const note = (step: number, dur: number, midi: number, vel = 0.95) =>
+    out.push({ step, dur: dur - 0.15, midi, vel });
+  if (walk) {
+    if (second) {
+      const a = root(first);
+      const b = root(second);
+      const at = second.step;
+      note(0, 2, a);
+      note(2, Math.min(4, at - 2), a);
+      if (at > 6) note(6, at - 6, a + 12, 0.9);
+      note(at, Math.min(4, 16 - at), b);
+      if (at <= 8) note(12, 2, b);
+      note(14, ctx.next ? 4 : 2, b + 12, 0.9);
+    } else {
+      const r = root(first);
+      const nextRoot = ctx.next ? root(ctx.next) : r;
+      const scale = notesInRange(scaleForChord(key, first.chord), nextRoot + 1, nextRoot + 3);
+      if (!tied) note(0, 2, r);
+      note(2, 2, r);
+      note(4, 4, r);
+      note(8, 2, r + 12, 0.9);
+      note(10, 2, scale[0] ?? nextRoot + 2, 0.9);
+      note(12, 4, nextRoot);
+    }
+    if (ctx.short) for (const n of out) n.dur = Math.min(0.9, n.dur);
+    return out;
+  }
+  const odd = barInSection % 2 === 1;
+  if (odd && (figure === "hook" || !second)) {
+    const r = root(first);
+    if (figure === "hook") note(0, 16, r, 0.9);
+    else {
+      note(0, 4, r);
+      note(4, 2, r + 12, 0.9);
+      note(8, 2, r + 12, 0.9);
+      note(10, 5, r);
+    }
+  } else {
+    // Riff bar A, with a held note cut where a second chord comes in.
+    const r = (step: number) => root(slotAt(slots, step) ?? first);
+    for (const [step, dur, up] of [
+      [0, 2, 0],
+      [4, 2, 12],
+      [6, 6, 0],
+      [12, 2, 0],
+      [14, 2, 12],
+    ] as const) {
+      const change = second && second.step > step && second.step < step + dur ? second.step : 16;
+      note(step, Math.min(dur, change - step), r(step) + up, up ? 0.9 : 0.95);
+      if (change < 16 && second) note(change, step + dur - change, root(second));
+    }
   }
   if (ctx.short) for (const n of out) n.dur = Math.min(0.9, n.dur);
   return out;
@@ -1563,6 +1730,8 @@ interface DrumBarContext {
   intoChorus: boolean;
   /** The bar stops (a stop bar, `Layers.stop`). */
   stop: boolean;
+  /** Hypnotic Tango's castanets (`Layers.castanets`). */
+  castanets?: boolean;
 }
 
 function drumBar(mode: DrumMode, rng: Rng, traits: DrumTraits, ctx: DrumBarContext): DrumHit[] {
@@ -1581,7 +1750,13 @@ function drumBar(mode: DrumMode, rng: Rng, traits: DrumTraits, ctx: DrumBarConte
   const fills = traits.fills ?? "random";
   const fill =
     ctx.fill && mode !== "groove" && !phraseFill && (fills === "random" || fills === "snare");
-  const pickup8 = fills === "pickup8" && kitMode && (ctx.fill || barInSection % 8 === 7);
+  // Hypnotic Tango's section ends roll instead (below).
+  const tangoRoll = fills === "pickup8-3" && ctx.fill;
+  const pickup8 =
+    (fills === "pickup8" || fills === "pickup8-3") &&
+    kitMode &&
+    !tangoRoll &&
+    (ctx.fill || barInSection % 8 === 7);
   const fillFrom = fill ? (intoChorus ? 8 : 12) : 16;
   const evenBar = barInSection % 2 === 0;
 
@@ -1697,9 +1872,19 @@ function drumBar(mode: DrumMode, rng: Rng, traits: DrumTraits, ctx: DrumBarConte
       else hit("hat", s + humanise(s), 0.5 + rng.next() * 0.06);
     }
   }
+  // Hypnotic Tango's hooks (drum mode "tango"): no snare, closed hats on beats 2–4, open ones on
+  // 1, 3& and 4& (my-mine-hypnotic-tango.md §5).
+  const tangoHats = mode === "tango";
+  if (tangoHats) {
+    for (const s of [4, 8, 12]) hit("hat", s + humanise(s), 0.55 + rng.next() * 0.06);
+    for (const s of [0, 10, 14]) if (s < fillFrom) hit("openhat", s, 0.5);
+  }
+  // Hypnotic Tango's hats: closed on the "&"s (its 16ths are castanets, `ctx.castanets`).
+  const gapHats = traits.hats === "offbeat" && !tangoHats && mode !== "stab";
+  if (gapHats) for (let s = 2; s < fillFrom; s += 4) hit("hat", s, 0.6 + rng.next() * 0.06);
   // The Italo 8th hats: nothing on the "e" and "a" (Faces' verses open the 3a).
   const hats8 = traits.hats === "8ths" || traits.hats === "8ths-open3a";
-  for (let s = 0; s < 16 && !ycHats && !gallop && !scHats; s++) {
+  for (let s = 0; s < 16 && !ycHats && !gallop && !scHats && !tangoHats && !gapHats; s++) {
     if (s >= fillFrom) break;
     if (hats8 && s % 2 === 1 && mode !== "hats16") {
       if (traits.hats === "8ths-open3a" && s === 11 && mode === "full") hit("openhat", s, 0.5);
@@ -1735,10 +1920,25 @@ function drumBar(mode: DrumMode, rng: Rng, traits: DrumTraits, ctx: DrumBarConte
   // …and its pickup snare on 4& in a third of the other bars.
   else if (traits.snarePickup && snare && rng.chance(0.35)) hit("snare", 14, 0.7);
 
-  // Faces: snare on 3&, 4 and 4&.
+  // Hypnotic Tango's section end: a loud snare and clap on every 16th from 3& (its 7″, bars 7 and
+  // 23; by ear, 2026-12-01).
+  if (tangoRoll)
+    for (let s = 10; s < 16; s++) {
+      hit("snare", s, 0.8 + (s - 10) * 0.04);
+      hit("clap", s, 0.75 + (s - 10) * 0.04);
+    }
+  // Hypnotic Tango's castanets: every 16th on the rim click, the "&"s and beats louder.
+  if (ctx.castanets)
+    for (let s = 0; s < (tangoRoll ? 10 : 16); s++)
+      hit(
+        "rim",
+        s + humanise(s),
+        (s % 4 === 2 ? 0.5 : s % 2 === 0 ? 0.42 : 0.32) + rng.next() * 0.06,
+      );
+  // Faces: snare on 3&, 4 and 4&; Hypnotic Tango's on 3, 4 and 4&.
   if (pickup8)
     for (const [s, v] of [
-      [10, 0.6],
+      [fills === "pickup8-3" ? 8 : 10, 0.6],
       [12, 1],
       [14, 0.8],
     ] as const)

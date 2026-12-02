@@ -40,6 +40,8 @@ export const RECORD_COLOURS: Record<ReferenceId, { field: string; ink: string }>
   faces: { field: "#e5477f", ink: "#2f5fc8" },
   // The black dress and the sunlit rock.
   "self-control": { field: "#1d1513", ink: "#cf8a5e" },
+  // Off-white paper and the dancer's green dress.
+  "hypnotic-tango": { field: "#f3eee2", ink: "#4e8a52" },
   // The red bars over grey paper.
   "innocent-love": { field: "#b02a5e", ink: "#eee4df" },
   // Lemon yellow and the bronze hair.

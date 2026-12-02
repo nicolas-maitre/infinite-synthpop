@@ -49,8 +49,10 @@ export interface DrumTraits {
   /** The hats: every 16th (TF, DS), or on the beat, the "&" and the "a" with the "a" open in about
    * a third of the bars (You Came, §6.4), or 8ths (The Night, Get Closer), with an open hat on 3a
    * (Faces' verses), or Self Control's: quiet 8ths in the verses, 16ths from the pre-chorus on
-   * with an open 4a every other big bar, 8ths in the intro. The breaks' `hats16` mode always plays 16ths. */
-  hats: "16ths" | "beat-and-a" | "8ths" | "8ths-open3a" | "quiet-verse";
+   * with an open 4a every other big bar, 8ths in the intro; or Hypnotic Tango's: every 16th but the
+   * closed hats on the "&"s alone, with 16ths only where the kick plays without the snare (its
+   * intro). The breaks' `hats16` mode always plays 16ths. */
+  hats: "16ths" | "beat-and-a" | "8ths" | "8ths-open3a" | "quiet-verse" | "offbeat";
   /** You Came's fill: snare on every 8th but the downbeats, hats down to 8ths, in the last bar of
    * every 8-bar phrase, then a crash on the next phrase's 1 (the hats skip it). Otherwise fills
    * come only at section ends, as one of the random snare, tom or flam fills. */
@@ -69,9 +71,10 @@ export interface DrumTraits {
   /** A crash opens each section (unset: yes). The Night and Faces have none. */
   crashes?: boolean;
   /** Section-end fills: the random snare, tom or flam fills (unset), snare 16ths only (Get
-   * Closer), none (The Night: not one in 5:46), or Faces' 3&–4–4& snare pickup closing every 8
-   * bars. */
-  fills?: "random" | "snare" | "none" | "pickup8";
+   * Closer), none (The Night: not one in 5:46), Faces' 3&–4–4& snare pickup closing every 8
+   * bars, or Hypnotic Tango's: a loud snare-and-clap 16th on every step from 3& in a section's
+   * last bar, and 3, 4 and 4& closing the 8-bar phrases inside it. */
+  fills?: "random" | "snare" | "none" | "pickup8" | "pickup8-3";
   /** Big sections' claps: with the snare on 2 and 4 (unset), or Self Control's: one on 4, and every
    * other bar a syncopated one on 3e; in the outro, on 2 alone. */
   bigClaps?: "4-and-3e";
@@ -137,8 +140,9 @@ export interface Voices {
    * D4–B4 that a dotted-8th echo spins out (composer.ts `generateEchoHook`); or The Night's two-note
    * figure, the tonic and the 7th below in 16ths, every other bar (the-night.md §7); or Self
    * Control's syncopated riff (1, 1a, 2&, then a step or two), played in unison by the bass
-   * (branigan-self-control.md §4.1). */
-  riff: "motif" | "echo" | "pair" | "unison" | "sync" | "run";
+   * (branigan-self-control.md §4.1); or Hypnotic Tango's, part of the bass: its line doubled at
+   * B♭3 with the 5th above. */
+  riff: "motif" | "echo" | "pair" | "unison" | "sync" | "run" | "octave";
   /** The riff's sound: the FM bell layered with a saw pluck (synthpop); The Night's bright, nearly
    * unfiltered saw (the-night.md §10.3); or Get Closer's gated 12% pulse with a darkening
    * dotted-8th echo and a stereo chorus (get-closer.md §10); or Self Control's saw with its 2–4
@@ -149,8 +153,10 @@ export interface Voices {
    * up and down the chord from beat 2, in C6–B6 (get-closer.md §10), both on Get Closer's soft,
    * near-sine voice (docs/italo/mix.md); or Self Control's bright chorus comp: close chords around
    * E4–C♯5, syncopated in one bar and on the 8ths in the next (branigan-self-control.md §11,
-   * §12). */
-  countervoice: "none" | "pluck8" | "arp8" | "comp";
+   * §12); or a high generated line above the voice, on the counter track's electric piano; or
+   * Hypnotic Tango's chorus plucks: the chord voiced in C5–C6, plucked on 1, 1a, 3, 3a and 4e
+   * (by ear and the synth stem's onsets, 2026-12-01). */
+  countervoice: "none" | "pluck8" | "arp8" | "comp" | "line" | "plucks";
   /** Pads: one close voicing (synthpop, Get Closer); the triad stacked an octave up too (The
    * Night's span C4–A♭6); or Faces' open voicings, the root in octave 3, the 7th in the middle
    * (faces.md §10.3). */
@@ -178,6 +184,9 @@ export interface Voices {
    * a piano drowned in reverb, in A♭4–A♭5 phrases of three bars and a rest (Innocent Love's
    * instrumental verse, sandra-innocent-love.md §12). */
   synthPatch?: "fm" | "saw" | "piano";
+  /** The title line as a chant: the line's rhythm on one note, the tonic, dipping to the 5th and
+   * 6th below (Hypnotic Tango's hook, my-mine-hypnotic-tango.md §6). Unset: a melody of its own. */
+  titleChant?: boolean;
 }
 
 /** Synthpop's parts and sounds, for every genre that doesn't say otherwise. */
@@ -228,6 +237,19 @@ export interface ItaloForm {
   backing: Blend;
   /** A song to fade ends on the i–v vamp after its second chorus, not on a last chorus. */
   vampOutro: Blend;
+  // Hypnotic Tango's (my-mine-hypnotic-tango.md §2), each drawn from its own random stream. Unset:
+  // never.
+  /** The opening: the bass riff and its sequencer without drums, then with the kick and hats and
+   * no snare. */
+  drumlessIntro?: Blend;
+  /** 8-bar verses in a 16-bar song. */
+  shortVerses?: Blend;
+  /** An 8-bar instrumental hook on the interlude loop after each chorus, the snare out (drum mode
+   * `tango`), and a riff interlude after the first. */
+  tangoHooks?: Blend;
+  /** In a full-length song, before the last chorus: a riff instrumental, a 16-bar hook where the
+   * lead chants the title line, and an instrumental chorus. */
+  chantHook?: Blend;
 }
 
 /** The Euro-disco planner's odds (composer.ts `planEuro`). */
@@ -606,10 +628,15 @@ const TN = "the-night";
 const GC = "get-closer";
 const FC = "faces";
 const SC = "self-control";
+const HT = "hypnotic-tango";
 
 /** Self Control's one loop, under its verse, pre-chorus and chorus (branigan-self-control.md §3.2):
  * i–v–i–v–♭VII–iv–♭VI–♭III, pure Aeolian, the minor v throughout. */
 const SC_LOOP: Progression = [["i"], ["v"], ["i"], ["v"], ["VII"], ["iv"], ["VI"], ["III"]];
+
+/** Hypnotic Tango's chorus (my-mine-hypnotic-tango.md §3.2): the parallel major, IV–V7 │ vi7 │
+ * IV–V7 │ iii7, never reaching its I. */
+const HT_CHORUS: Progression = [["IV", "V7"], ["vi7"], ["IV", "V7"], ["iii7"]];
 
 /** Measured from the Italo records (docs/italo/the-night.md §4 and §9, get-closer.md §4 and §9,
  * faces.md §4 and §9), all written in the minor key: Faces' A major chorus is read from A minor
@@ -654,6 +681,8 @@ const ITALO_BANK: Record<ProgressionKind, readonly BankEntry[]> = {
       ref: FC,
     },
     { name: "SC loop (measured)", bars: SC_LOOP, ref: SC, weight: 2 },
+    // Hypnotic Tango: the two-bar riff, B♭m │ A♭.
+    { name: "HT riff (measured)", bars: [["i"], ["VII"]], ref: HT, weight: 2 },
     { name: "aeolian loop", bars: [["i"], ["VI"], ["VII"], ["i"]], weight: 0.5 },
     { name: "i–VII–VI–VII", bars: [["i"], ["VII"], ["VI"], ["VII"]], weight: 0.5 },
   ],
@@ -697,6 +726,7 @@ const ITALO_BANK: Record<ProgressionKind, readonly BankEntry[]> = {
     },
     // Self Control: the chorus is the verse's loop; the louder parts set it apart.
     { name: "SC loop (measured)", bars: SC_LOOP, ref: SC, weight: 2 },
+    { name: "HT chorus (measured)", bars: HT_CHORUS, ref: HT, weight: 2 },
     { name: "relative-major lift", bars: [["III"], ["VII"], ["VI"], ["VII"]], weight: 0.5 },
   ],
   // The breakdowns and instrumentals that don't run on the verse loop.
@@ -713,6 +743,8 @@ const ITALO_BANK: Record<ProgressionKind, readonly BankEntry[]> = {
     },
     // Self Control's breaks and outro.
     { name: "SC i–v vamp (measured)", bars: [["i"], ["v"]], ref: SC },
+    // Hypnotic Tango's hook, the ♭VI arriving mid-bar.
+    { name: "HT hook (measured)", bars: [["i"], ["VII"], ["i", "VI"], ["VII"]], ref: HT },
     { name: "i–VII–VI–VII", bars: [["i"], ["VII"], ["VI"], ["VII"]], weight: 0.5 },
   ],
   // Not measured: Italo's turnarounds, bridges and lifts aren't played by its planner, but the
@@ -1262,17 +1294,20 @@ export const GENRES: Record<GenreId, Genre> = {
     title: italoTitle,
     // The two Valerie Dore records share the bottom edge; Faces, the brighter DJ record, and Self
     // Control, the slowest and glossiest, the top: Self Control between Faces and The Night.
-    references: [TN, GC, FC, SC],
+    // Hypnotic Tango comes last, so old links' weights keep their order: between Self Control and
+    // The Night.
+    references: [TN, GC, FC, SC, HT],
     // 110.3 (The Night), 111.8 (Get Closer), 120.1 (Faces), 106.7 (Self Control): the centre
     // follows the blend. Only Self Control's weight opens the range below 108.
     tempo: {
       range: [106, 122],
       floor: { base: 108, by: { [SC]: -2 } },
-      center: { by: { [TN]: 110.3, [GC]: 111.8, [FC]: 120.1, [SC]: 106.7 } },
-      note: "Self Control runs at 106.7, Valerie Dore at 110–112, Faces at 120",
+      center: { by: { [TN]: 110.3, [GC]: 111.8, [FC]: 120.1, [SC]: 106.7, [HT]: 119.4 } },
+      note: "Self Control runs at 106.7, Valerie Dore at 110–112, Hypnotic Tango at 119, Faces at 120",
     },
     planner: "italo",
-    // E minor (Get Closer), F minor (The Night), A minor (Faces).
+    // E minor (Get Closer), F minor (The Night), A minor (Faces). Not B♭ minor (Hypnotic Tango):
+    // the key weights don't blend, so adding it would move every Italo song's key.
     keyWeights: [
       [4, 3],
       [5, 3],
@@ -1301,8 +1336,9 @@ export const GENRES: Record<GenreId, Genre> = {
     // with the drier sample machines for Get Closer's short kick and long snare, and Self Control's
     // dead kick and clean clap (most likely a LinnDrum, branigan-self-control.md §5.1).
     kits: [
-      ["synth", { base: 0.8, by: { [TN]: 0.6, [FC]: 0.8, [SC]: -0.6 } }],
-      ["dmx", { base: 0.3, by: { [GC]: 0.8, [TN]: 0.3 } }],
+      ["synth", { base: 0.8, by: { [TN]: 0.6, [FC]: 0.8, [SC]: -0.6, [HT]: -0.6 } }],
+      // Hypnotic Tango's machine isn't measured: the DMX until it's checked by ear.
+      ["dmx", { base: 0.3, by: { [GC]: 0.8, [TN]: 0.3, [HT]: 1.5 } }],
       ["linndrum", { base: 0.3, by: { [GC]: 0.3, [SC]: 1.5 } }],
       ["sp12", { base: 0.1 }],
     ],
@@ -1311,6 +1347,7 @@ export const GENRES: Record<GenreId, Genre> = {
       ["night", { by: { [TN]: 2 } }],
       ["faces", { by: { [FC]: 2 } }],
       ["sc", { by: { [SC]: 2 } }],
+      ["tango", { by: { [HT]: 2 } }],
     ],
     liftEnding: {},
     counter: {},
@@ -1321,20 +1358,24 @@ export const GENRES: Record<GenreId, Genre> = {
       buildIntro: { by: { [FC]: 1 } },
       hookIntro: { by: { [GC]: 1 } },
       leadSection: { by: { [TN]: 1 } },
-      breakdown: { base: 0.2, by: { [FC]: 0.8, [GC]: 0.5, [SC]: -0.2 } },
+      breakdown: { base: 0.2, by: { [FC]: 0.8, [GC]: 0.5, [SC]: -0.2, [HT]: -0.2 } },
       reprise: { by: { [TN]: 0.7 } },
       // None measured: The Night's "arpeggio" was its lead synth (the-night.md §10.3).
       verseArp: {},
       // Faces' gated stabs, Self Control's verse line.
-      stabs: { base: 0.1, by: { [FC]: 0.9, [SC]: 0.9 } },
+      stabs: { base: 0.1, by: { [FC]: 0.9, [SC]: 0.9, [HT]: -0.1 } },
       bareFirstVerse: { by: { [FC]: 0.7 } },
-      afterChorus: { base: 0.2, by: { [FC]: 0.8, [GC]: 0.6, [SC]: -0.2 } },
+      afterChorus: { base: 0.2, by: { [FC]: 0.8, [GC]: 0.6, [SC]: -0.2, [HT]: -0.2 } },
       riffIntro: { by: { [SC]: 1 } },
       preChorus: { by: { [SC]: 1 } },
       stabBreak: { by: { [SC]: 1 } },
       halfVerse: { by: { [SC]: 1 } },
       backing: { by: { [SC]: 1 } },
       vampOutro: { by: { [SC]: 1 } },
+      drumlessIntro: { by: { [HT]: 1 } },
+      shortVerses: { by: { [HT]: 1 } },
+      tangoHooks: { by: { [HT]: 1 } },
+      chantHook: { by: { [HT]: 1 } },
     },
     parts: { stabs: "gated8" },
     voices: {
@@ -1386,6 +1427,18 @@ export const GENRES: Record<GenreId, Genre> = {
         arpPatch: "bell",
         arp: "pairs",
       },
+      // The riff is part of the bass: its line doubled at B♭3 with the 5th above, through an echo;
+      // high plucked chords in the chorus (by ear and the stems, 2026-12-01); the title chanted on
+      // one note (my-mine-hypnotic-tango.md §6).
+      [HT]: {
+        riff: "octave",
+        riffPatch: "pulse",
+        countervoice: "plucks",
+        pad: "close",
+        stabPatch: "pluck",
+        arpPatch: "pluck",
+        titleChant: true,
+      },
     },
     // The verses sit low (Faces C4–E4, Get Closer G3–A4), the choruses a 5th or so higher (Faces
     // C♯4–B4, Get Closer D4–B4, The Night A♭4–E♭5): the lift that sets the chorus apart.
@@ -1410,6 +1463,10 @@ export const GENRES: Record<GenreId, Genre> = {
         kick: "1-and-3",
         kickWeight: 10,
       },
+      // The kick on every beat, closed hats on the "&"s (16ths only in its intro: by ear, and the
+      // hat band's level by position, 2026-12-01), the 3–4–4& snare pickup every 8 bars, no
+      // crashes (my-mine-hypnotic-tango.md §5).
+      [HT]: { ...ITALO_DRUMS, hats: "offbeat", fills: "pickup8-3" },
     },
     // The Night's bass is dark and octave-layered, legato; Get Closer's plucked (16 dB down per
     // 8th) and dark; Faces' a bright, plucky saw with its octave partial above the fundamental.

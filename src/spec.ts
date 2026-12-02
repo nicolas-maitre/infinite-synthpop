@@ -80,6 +80,7 @@ export const DRUM_MODES: readonly DrumMode[] = [
   "breakdown",
   "hats16",
   "stab",
+  "tango",
 ];
 export const KITS: readonly KitName[] = ["sp12", "linndrum", "dmx", "synth"];
 

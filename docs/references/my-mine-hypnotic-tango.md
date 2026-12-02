@@ -415,8 +415,10 @@ couldn't be transcribed: the "other" stem is too dense for pYIN.
    3& and 4&; a snare fill on 3–4–4& every 8 bars; no toms.
 6. **Voice roles:** a half-spoken low verse (B♭2–G3), a high chorus line (B♭3–F4), and a
    **one-note title chant** (B♭3) in the hook.
-7. **Polygon order:** TN, GC, FC, **HT**, SC, so that Hypnotic Tango neighbours Faces and Self
-   Control. Old Italo links would decode with its weight 0, as was done for Self Control.
+7. **Polygon order:** ideally TN, GC, FC, **HT**, SC, so that Hypnotic Tango neighbours Faces and
+   Self Control. As built, it comes last (TN, GC, FC, SC, **HT**), between Self Control and The
+   Night: link weights are positional, and old Italo links decode with its weight 0
+   ([`italo-genre.md`](../plans/italo-genre.md) phase 6).
 
 ## 10. Ear check
 

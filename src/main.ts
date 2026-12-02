@@ -998,6 +998,7 @@ const BASS_LABELS: Record<BassStyle, string> = {
   night: "The Night root-8ths bass",
   faces: "Faces staccato bass",
   sc: "Self Control staccato quarters",
+  tango: "Hypnotic Tango octave riff",
   innocent: "Innocent Love pedal and slurred riff",
   heaven: "Heaven Can Wait riff bass",
   juliet: "Crazy Juliet syncopated bass",
@@ -1454,6 +1455,7 @@ const DRUM_LABELS: Record<DrumMode, string> = {
   breakdown: "breakdown drums (no snare)",
   hats16: "drums with 16th hats",
   stab: "one stab on beat 2",
+  tango: "hook drums (no snare)",
 };
 
 function renderSectionDetail(song: Song, index: number): void {

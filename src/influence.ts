@@ -49,6 +49,11 @@ export const RECORDS: Record<ReferenceId, RecordInfo> = {
     year: 1984,
     releaseGroup: "7e836549-1631-43ea-8b26-7df7cb4183c4",
   },
+  "hypnotic-tango": {
+    artist: "My Mine",
+    year: 1983,
+    releaseGroup: "a39d7f34-d410-3b22-9d1d-d67efbc788d5",
+  },
   "innocent-love": {
     artist: "Sandra",
     year: 1986,

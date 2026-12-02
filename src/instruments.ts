@@ -1227,7 +1227,7 @@ export class Instruments {
         break;
       case "counter": {
         const voice =
-          this.voices.countervoice === "pluck8"
+          this.voices.countervoice === "pluck8" || this.voices.countervoice === "plucks"
             ? this.counterSoftNight
             : this.voices.countervoice === "arp8"
               ? this.counterSoft

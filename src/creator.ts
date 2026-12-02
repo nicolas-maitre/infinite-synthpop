@@ -91,6 +91,7 @@ const DRUM_LABELS: Record<string, string> = {
   full: "Full",
   big: "Big (chorus)",
   groove: "Intro groove",
+  tango: "No snare (hook)",
 };
 /** The instruments a section can play, in lane order, and their names. */
 const LANE_ORDER: readonly LaneId[] = [

@@ -126,9 +126,16 @@ const CASES: [string, ComposeOptions][] = [
 /** The Italo and Euro-disco songs, locked before cross-genre blending (docs/plans/
  * cross-genre-blend.md) so that refactor can't move them: seeds at each corner, the centre and a
  * random point, short and long forms, and every original. */
+/** How many references each genre had when its cases were locked. A reference added since plays
+ * these cases at weight 0 (its weights pad the case's), so they keep their names and songs, and
+ * its own corner and original are cases of their own. */
+const LOCKED_REFERENCES = { italo: 4, euro: 3 } as const;
+
 const GENRE_CASES: [string, ComposeOptions][] = (["italo", "euro"] as const).flatMap((genre) => {
-  const n = GENRES[genre].references.length;
-  const corners = GENRES[genre].references.map((_, i) =>
+  const all = GENRES[genre].references.length;
+  const n = LOCKED_REFERENCES[genre];
+  const pad = (w: readonly number[]) => [...w, ...Array.from({ length: all - n }, () => 0)];
+  const corners = Array.from({ length: n }, (_, i) =>
     Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)),
   );
   const centre = Array.from({ length: n }, () => Math.round(100 / n) / 100);
@@ -136,7 +143,7 @@ const GENRE_CASES: [string, ComposeOptions][] = (["italo", "euro"] as const).fla
     ...[...corners, centre].flatMap((weights) =>
       [1, 42].map((seed): [string, ComposeOptions] => [
         `${genre} seed ${seed} weights ${weights.join("/")}`,
-        { seed, genre, weights },
+        { seed, genre, weights: pad(weights) },
       ]),
     ),
     ...[1, 42, 1234].map((seed): [string, ComposeOptions] => [
@@ -145,12 +152,23 @@ const GENRE_CASES: [string, ComposeOptions][] = (["italo", "euro"] as const).fla
     ]),
     ...(["short", "long"] as const).map((form): [string, ComposeOptions] => [
       `${genre} seed 7 ${form}`,
-      { seed: 7, genre, weights: centre, form },
+      { seed: 7, genre, weights: pad(centre), form },
     ]),
     ...(["lift", "hold"] as const).map((ending): [string, ComposeOptions] => [
       `${genre} seed 9 ${ending}`,
-      { seed: 9, genre, weights: centre, ending },
+      { seed: 9, genre, weights: pad(centre), ending },
     ]),
+    // The references added since: their corners and an equal share with the others.
+    ...GENRES[genre].references.slice(n).flatMap((_, k) => {
+      const corner = Array.from({ length: all }, (_, j) => (j === n + k ? 1 : 0));
+      const even = Array.from({ length: all }, () => Math.round(100 / all) / 100);
+      return [corner, even].flatMap((weights) =>
+        [1, 42].map((seed): [string, ComposeOptions] => [
+          `${genre} seed ${seed} weights ${weights.join("/")}`,
+          { seed, genre, weights },
+        ]),
+      );
+    }),
     ...GENRES[genre].references.map((reference): [string, ComposeOptions] => [
       reference,
       { seed: 5, reference },

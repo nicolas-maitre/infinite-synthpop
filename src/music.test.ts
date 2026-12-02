@@ -416,11 +416,12 @@ describe("references", () => {
 
   it.each([
     // id, key, bpm, kit, bass style, bars, weights in Italo's order (The Night, Get Closer, Faces,
-    // Self Control)
-    ["the-night", { tonic: 5, mode: "minor" }, 110.3, "synth", "night", 152, [1, 0, 0, 0]],
-    ["get-closer", { tonic: 4, mode: "minor" }, 112.3, "dmx", "italo", 96, [0, 1, 0, 0]],
-    ["faces", { tonic: 9, mode: "minor" }, 120.1, "synth", "faces", 168, [0, 0, 1, 0]],
-    ["self-control", { tonic: 6, mode: "minor" }, 106.7, "linndrum", "sc", 106, [0, 0, 0, 1]],
+    // Self Control, Hypnotic Tango)
+    ["the-night", { tonic: 5, mode: "minor" }, 110.3, "synth", "night", 152, [1, 0, 0, 0, 0]],
+    ["get-closer", { tonic: 4, mode: "minor" }, 112.3, "dmx", "italo", 96, [0, 1, 0, 0, 0]],
+    ["faces", { tonic: 9, mode: "minor" }, 120.1, "synth", "faces", 168, [0, 0, 1, 0, 0]],
+    ["self-control", { tonic: 6, mode: "minor" }, 106.7, "linndrum", "sc", 106, [0, 0, 0, 1, 0]],
+    ["hypnotic-tango", { tonic: 10, mode: "minor" }, 119.4, "dmx", "tango", 112, [0, 0, 0, 0, 1]],
   ] as const)(
     "plays %s in Italo at its measured key, tempo, kit, bass and length",
     (id, key, bpm, kit, bassStyle, bars, weights) => {
@@ -437,11 +438,13 @@ describe("references", () => {
       ]);
       expect(song.weights).toEqual(weights);
       expect(song.sections.at(-1)?.fade).toBe(true);
-      // Every bar arranges, chords and all, and the kick never stops.
+      // Every bar arranges, chords and all, and the kick never stops (once Hypnotic Tango's
+      // drumless opening is over).
       for (let bar = 0; bar < song.totalBars; bar++) {
         const ev = arrangeBar(song, bar);
         expect(ev.chords.length).toBeGreaterThan(0);
-        expect(ev.drums.some((h) => h.voice === "kick")).toBe(true);
+        if (ev.section.layers.drums !== "off")
+          expect(ev.drums.some((h) => h.voice === "kick")).toBe(true);
         for (const track of MELODIC_TRACKS) {
           for (const n of ev.notes[track]) expect(Number.isFinite(n.midi)).toBe(true);
         }
@@ -914,10 +917,11 @@ describe("genre auto", () => {
 describe("italo genre", () => {
   const italo = GENRES.italo;
   const corners = [
-    [1, 0, 0, 0],
-    [0, 1, 0, 0],
-    [0, 0, 1, 0],
-    [0, 0, 0, 1],
+    [1, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0],
+    [0, 0, 1, 0, 0],
+    [0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 1],
   ] as const;
 
   it("writes songs in 4-, 8-, 12- and 16-bar blocks (The Night's 2-bar drop) that never drop the kick", () => {
@@ -927,9 +931,10 @@ describe("italo genre", () => {
       expect(song.key.mode).toBe("minor");
       expect(song.bpm).toBeGreaterThanOrEqual(106);
       expect(song.bpm).toBeLessThanOrEqual(122);
-      expect(["italo", "night", "faces", "sc"]).toContain(song.bassStyle);
+      expect(["italo", "night", "faces", "sc", "tango"]).toContain(song.bassStyle);
       for (const s of song.sections) {
-        expect(s.layers.drums).not.toBe("off");
+        // Only Hypnotic Tango's opening starts without drums.
+        if (s.label !== "Intro · riff" || s.startBar !== 0) expect(s.layers.drums).not.toBe("off");
         expect([2, 4, 8, 12, 16]).toContain(s.bars);
       }
       expect(["Outro · chorus to fade", "Outro · vamp and riff"]).toContain(
@@ -938,7 +943,8 @@ describe("italo genre", () => {
       // Every bar arranges, chords and all.
       for (let bar = 0; bar < song.totalBars; bar++) {
         const ev = arrangeBar(song, bar);
-        expect(ev.drums.some((h) => h.voice === "kick")).toBe(true);
+        if (ev.section.layers.drums !== "off")
+          expect(ev.drums.some((h) => h.voice === "kick")).toBe(true);
       }
     }
   });
@@ -951,9 +957,22 @@ describe("italo genre", () => {
     expect(tempo(corners[0])).toBeLessThan(113);
     expect(tempo(corners[2])).toBeGreaterThan(118);
     expect(tempo(corners[3])).toBeLessThan(108.5);
+    expect(tempo(corners[4])).toBeGreaterThan(117);
     const intros = corners.map((w) => at(w, 7).sections[0]?.label);
-    expect(intros).toEqual(["Intro · pedal", "Intro", "Intro · bass and kick", "Intro · pad"]);
-    expect(corners.map((w) => at(w, 3).bassStyle)).toEqual(["night", "italo", "faces", "sc"]);
+    expect(intros).toEqual([
+      "Intro · pedal",
+      "Intro",
+      "Intro · bass and kick",
+      "Intro · pad",
+      "Intro · riff",
+    ]);
+    expect(corners.map((w) => at(w, 3).bassStyle)).toEqual([
+      "night",
+      "italo",
+      "faces",
+      "sc",
+      "tango",
+    ]);
   });
 
   it("plays 8th hats, Faces' gallop in its choruses, and The Night without crashes or fills", () => {
@@ -1126,8 +1145,9 @@ describe("italo genre", () => {
     expect(spec.genre).toBe("italo");
     const back = decodeCreation(encodeCreation({ seed: 9, spec }));
     expect(back?.spec.genre).toBe("italo");
-    // Links made before Self Control joined decode with its weight 0, and play as they did.
-    expect(back?.spec.weights).toEqual([0.2, 0.3, 0.5, 0]);
+    // Links made before Self Control and Hypnotic Tango joined decode with their weights 0, and
+    // play as they did.
+    expect(back?.spec.weights).toEqual([0.2, 0.3, 0.5, 0, 0]);
     if (!back) throw new Error("no link");
     const padded = compose({ seed: 9, custom: back.spec });
     const three = compose({ seed: 9, custom: { ...back.spec, weights: [0.2, 0.3, 0.5] } });
@@ -1143,11 +1163,104 @@ describe("italo genre", () => {
       "Get Closer",
       "Faces",
       "Self Control",
+      "Hypnotic Tango",
     ]);
     for (const kind of ["verse", "chorus", "interlude", "turnaround", "bridge", "lift"] as const) {
       expect(italo.bank[kind].length).toBeGreaterThan(0);
       for (const e of italo.bank[kind]) for (const bar of e.bars) for (const n of bar) chord(n);
     }
+  });
+});
+
+describe("hypnotic tango in italo", () => {
+  const ht = compose({ seed: 1984, reference: "hypnotic-tango" });
+  const steps = (bar: number) =>
+    arrangeBar(ht, bar).notes.bass.map((n) => [n.step, n.midi] as const);
+  const sectionAt = (label: string) => ht.sections.find((s) => s.label === label);
+
+  it("plays the 7″ as an original: B♭ minor, 119.4 BPM, the riff alone first", () => {
+    expect(ht.genre).toBe("italo");
+    expect(ht.weights).toEqual([0, 0, 0, 0, 1]);
+    expect(ht.sections.map((s) => s.bars)).toEqual([8, 8, 8, 8, 4, 4, 8, 16, 4, 4, 4, 4, 8, 8, 16]);
+    expect(ht.sections.map((s) => s.layers.drums)).toEqual([
+      "off",
+      "kick",
+      "full",
+      "big",
+      "tango",
+      "tango",
+      "full",
+      "big",
+      "tango",
+      "tango",
+      "tango",
+      "tango",
+      "full",
+      "big",
+      "big",
+    ]);
+    expect(ht.progressions.chorus).toEqual([["IV", "V7"], ["vi7"], ["IV", "V7"], ["iii7"]]);
+    expect(ht.sections.at(-1)?.fade).toBe(true);
+  });
+
+  it("plays the octave riff with its rests, and walks the chorus tied over the bar line", () => {
+    // B♭1 on 1, B♭2 on 2, B♭1 on 2&, 4, B♭2 on 4&; then A♭1 on 1, A♭2 on 2 and 3, A♭1 on 3&
+    // (my-mine-hypnotic-tango.md §4.1).
+    expect(steps(0)).toEqual([
+      [0, 34],
+      [4, 46],
+      [6, 34],
+      [12, 34],
+      [14, 46],
+    ]);
+    expect(steps(1)).toEqual([
+      [0, 32],
+      [4, 44],
+      [8, 44],
+      [10, 32],
+    ]);
+    // The chorus's Gm7 bar enters on 1& after the F3 held over: G2 G2 G3 F2 E♭2 (§4.2).
+    const chorus = sectionAt("Chorus 1")?.startBar ?? 0;
+    expect(steps(chorus + 1)).toEqual([
+      [2, 43],
+      [4, 43],
+      [8, 55],
+      [10, 41],
+      [12, 39],
+    ]);
+    // The riff is part of the bass: its line at B♭3 with the 5th above (by ear, 2026-12-01).
+    const riff = arrangeBar(ht, 0).notes.riff.map((n) => [n.step, n.midi]);
+    for (const [step, midi] of steps(0)) {
+      expect(riff).toContainEqual([step, midi + 24]);
+      expect(riff).toContainEqual([step, midi + 31]);
+    }
+  });
+
+  it("plays off-beat hats, castanets in its intro, a roll into its hooks, no snare in them", () => {
+    const at = (bar: number, voice: string) =>
+      arrangeBar(ht, bar)
+        .drums.filter((h) => h.voice === voice)
+        .map((h) => Math.round(h.step));
+    const verse = sectionAt("Verse 1")?.startBar ?? 0;
+    expect(at(verse, "snare")).toEqual([4, 12]);
+    expect(at(verse, "hat")).toEqual([2, 6, 10, 14]);
+    expect(at(sectionAt("Intro · kick and castanets")?.startBar ?? 0, "rim")).toHaveLength(16);
+    // Chorus 1's last bar rolls on every 16th from 3& into the hook.
+    const roll = (sectionAt("Verse 2")?.startBar ?? 0) - 9;
+    expect(at(roll, "clap")).toEqual(expect.arrayContaining([10, 11, 12, 13, 14, 15]));
+    const hook = sectionAt("Hook · held chords")?.startBar ?? 0;
+    expect(at(hook, "snare")).toEqual([]);
+    expect(at(hook, "kick")).toEqual([0, 4, 8, 12]);
+    expect(arrangeBar(ht, hook).notes.stab.length).toBeGreaterThan(0);
+  });
+
+  it("chants the title on the tonic, dipping to the 6th and 5th below", () => {
+    const i = ht.sections.findIndex((s) => s.label === "Hook · title chant");
+    const pcs = new Set(
+      ht.sectionMelodies[i]?.bars.flat().map((n) => mod12(n.midi - ht.key.tonic)) ?? [],
+    );
+    expect([...pcs].every((pc) => [0, 7, 9].includes(pc))).toBe(true);
+    expect(pcs.has(0)).toBe(true);
   });
 });
 
@@ -1331,7 +1444,7 @@ describe("self control in italo", () => {
   it("plays the single as an original: F♯ minor, 106.7 BPM, 106 bars", () => {
     const sc = compose({ seed: 1984, reference: "self-control" });
     expect(sc.genre).toBe("italo");
-    expect(sc.weights).toEqual([0, 0, 0, 1]);
+    expect(sc.weights).toEqual([0, 0, 0, 1, 0]);
     expect(sc.key).toEqual({ tonic: 6, mode: "minor" });
     expect([sc.bpm, sc.kit, sc.bassStyle, sc.totalBars]).toEqual([106.7, "linndrum", "sc", 106]);
     expect(sc.sections.map((s) => s.bars)).toEqual([4, 4, 16, 16, 16, 4, 2, 8, 16, 4, 8, 8]);

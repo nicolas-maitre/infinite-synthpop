@@ -46,7 +46,7 @@ const MIXES: Record<MixId, Omit<Station, "id">> = {
 
 const GENRE_LINES: Record<GenreId, string> = {
   synthpop: "New Order, Peter Schilling, Kim Wilde",
-  italo: "Valerie Dore, Clio, Laura Branigan",
+  italo: "Valerie Dore, Clio, Laura Branigan, My Mine",
   euro: "Sandra, 1986–88",
 };
 
