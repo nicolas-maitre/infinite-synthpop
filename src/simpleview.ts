@@ -85,7 +85,12 @@ export interface SimpleSettings {
 export interface SimpleView {
   renderSong(song: Song): void;
   /** A bar starts being heard (or the position moved while stopped). */
-  renderBar(song: Song, bar: number, mixOut: { from: number; swap: number } | null): void;
+  renderBar(
+    song: Song,
+    bar: number,
+    mixOut: { from: number; swap: number } | null,
+    mixIn: { to: number } | null,
+  ): void;
   renderPlayState(state: { playing: boolean } | { loading: string }): void;
   renderMix(text: string | null): void;
   renderBuffer(status: { text: string; waiting: boolean } | null): void;
@@ -182,6 +187,7 @@ export function mountSimpleView(root: HTMLElement, actions: SimpleViewActions): 
     total: el(root, "s-total"),
     seek: el<HTMLInputElement>(root, "s-seek"),
     mixOut: el(root, "s-mixout"),
+    mixIn: el(root, "s-mixin"),
     played: el(root, "s-played"),
     buffered: el(root, "s-buffered"),
     repeat: el<HTMLButtonElement>(root, "s-repeat"),
@@ -586,15 +592,20 @@ export function mountSimpleView(root: HTMLElement, actions: SimpleViewActions): 
       ui.total.textContent = clock(songSeconds(next));
     },
 
-    renderBar(next, bar, mixOut) {
+    renderBar(next, bar, mixOut, mixIn) {
       if (next !== song) this.renderSong(next);
       heard = { bar, at: performance.now(), seconds: barSeconds(next) };
       showPosition(bar);
+      const total = next.totalBars;
       ui.mixOut.hidden = !mixOut;
       if (mixOut) {
-        const total = next.totalBars;
         ui.mixOut.style.left = `${(mixOut.from / total) * 100}%`;
         ui.mixOut.style.width = `${(Math.max(1, mixOut.swap - mixOut.from) / total) * 100}%`;
+      }
+      ui.mixIn.hidden = !mixIn;
+      if (mixIn) {
+        ui.mixIn.style.left = "0%";
+        ui.mixIn.style.width = `${(mixIn.to / total) * 100}%`;
       }
     },
 

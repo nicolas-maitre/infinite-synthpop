@@ -49,6 +49,7 @@ import {
   MORPH_BARS,
   nextKey,
   nextTempo,
+  outgoingBars,
   swapBar,
   PAD_FADE_BARS,
   TAIL_BARS,
@@ -127,6 +128,8 @@ interface SongMeta {
    * the transition piece (a groove through a beatless start, pitch to match's shift). */
   entry?: TransitionStyle;
   entryShift?: Trick["shift"];
+  /** DJ mode: its first bars the outgoing song still played under (the seek bar's start mix). */
+  entryBars?: number;
 }
 
 /** DJ mode: where a song hands over (the next song's bar 0 starts at its bar `swap`), and the next
@@ -258,6 +261,9 @@ export class Engine {
   private djPlans = new WeakMap<Song, DjPlan>();
   /** The song a transition being heard mixes into. */
   private mixing: Song | null = null;
+  /** The playing song's first bars a DJ transition mixed it in over (its serial's, the meta's
+   * entryBars). */
+  private entered: { serial: number; bars: number } | null = null;
   /** A song plays again when it ends instead of moving on (the DJ doesn't mix out). */
   private repeat = false;
   /** Paused: the audio context is suspended. */
@@ -604,6 +610,17 @@ export class Engine {
     if (!plan) return null;
     const window = plan.style === "morph" ? MORPH_BARS : plan.intro;
     return { from: Math.max(0, plan.swap - window), swap: plan.swap };
+  }
+
+  /**
+   * DJ mode: where the playing song was mixed in, in its bars (from its bar 0 to `to`, the end of
+   * the outgoing song's part under it); null when it didn't come in through a transition.
+   */
+  get mixIn(): { to: number } | null {
+    const entered = this.entered;
+    if (!this.player || this.custom || entered?.serial !== this.serial) return null;
+    const to = Math.min(entered.bars, this.song.totalBars);
+    return to > 0 ? { to } : null;
   }
 
   /**
@@ -1290,6 +1307,10 @@ export class Engine {
           tempo: glideShape(from, next.bpm, next.totalBars),
           entry: style,
           entryShift: style === "crossfade" ? trick.shift : undefined,
+          entryBars:
+            style === "morph"
+              ? Math.min(swap + PAD_FADE_BARS, song.totalBars) - swap
+              : outgoingBars(trick),
         },
       },
     };
@@ -1645,6 +1666,8 @@ export class Engine {
       this.replay = deck.meta.replay ?? null;
       this.fixed = deck.meta.fixed;
       this.tempo = deck.meta.tempo;
+      const bars = deck.meta.entryBars;
+      this.entered = bars ? { serial: this.serial, bars } : null;
       // Serials only grow: the songs before this one are behind.
       for (const serial of this.followers.keys()) {
         if (serial < this.serial) this.followers.delete(serial);

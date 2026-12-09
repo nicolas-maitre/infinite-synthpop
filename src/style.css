@@ -1673,7 +1673,8 @@ html[data-view="advanced"] #simple-view {
   display: none;
 }
 
-/* Where the DJ mixes into the next song: the band from the mix's first bar to the next song's. */
+/* Where the DJ mixes into the next song: the band from the mix's first bar to the next song's.
+   And where it mixed the playing song in: from its bar 0 to the end of the outgoing song's part. */
 .seek-mix {
   position: absolute;
   top: 50%;

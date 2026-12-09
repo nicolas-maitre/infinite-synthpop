@@ -1390,7 +1390,7 @@ qualitySelect.addEventListener("change", () => {
 
 function renderBar(song: Song, bar: number): void {
   media.setPosition(song, bar);
-  simple.renderBar(song, bar, engine.mixOut);
+  simple.renderBar(song, bar, engine.mixOut, engine.mixIn);
   const sectionIndex = song.sections.findIndex(
     (s) => bar >= s.startBar && bar < s.startBar + s.bars,
   );

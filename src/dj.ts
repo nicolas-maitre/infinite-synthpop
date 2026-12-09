@@ -545,6 +545,12 @@ export interface Handoff {
   tail: number;
 }
 
+/** Bars past the swap a crossfade's outgoing deck plays with `trick`, under the incoming song:
+ * its pads' fade, or an acapella bridge's voice. */
+export function outgoingBars(trick: Trick): number {
+  return trick.id === "acapella" ? ACAPELLA_BARS : PAD_FADE_BARS;
+}
+
 /** A crossfade with `trick` from `song` into `next`, the incoming song's bar 0 at `swap`, after a
  * mix-in intro of `intro` bars. */
 export function handoff(
@@ -559,7 +565,7 @@ export function handoff(
   const plain: Handoff = {
     outgoing: handOver(song, swap, next, { shift: shift?.by ?? 0 }),
     incoming,
-    outgoingBars: PAD_FADE_BARS,
+    outgoingBars: outgoingBars(trick),
     tail: TAIL_BARS,
   };
   switch (trick.id) {
@@ -604,7 +610,7 @@ export function handoff(
           return { ...ev, notes };
         },
         effects: (bar) => (bar === end - 1 ? { echoOut: ECHO_OUT } : null),
-        outgoingBars: ACAPELLA_BARS,
+        outgoingBars: outgoingBars(trick),
         tail: ACAPELLA_BARS + ECHO_TAIL_BARS,
       };
     }
